@@ -1,0 +1,413 @@
+================================================================================
+          SPORTS AI — COMPREHENSIVE ARCHITECTURE & TECHNICAL GUIDE
+    HOW THE APP WORKS, TCN MODEL INGESTION & METRICS, SPORTS RECOMMENDATION
+================================================================================
+Generated for: Sports AI / Sadhaka AI Platform
+Authoritative Documentation: Architecture, Biomechanics, Neural Inference & Scoring
+
+================================================================================
+TABLE OF CONTENTS
+================================================================================
+1. Overall App Architecture & Workflow (How the App Works)
+2. Computer Vision & Landmark Extraction Pipeline (MediaPipe Pose)
+3. Temporal Convolutional Network (TCN) — Architecture, Inputs & Metrics
+4. Hybrid Biomechanical Safety Rules & FSM Repetition Engines
+5. Sports Recommendation Engine (MAUT & SAI TID Multi-Sport Matching)
+6. Data Flow & Local-First Offline Synchronization Lifecycle
+7. Key Codebase References & File Structure
+
+================================================================================
+1. OVERALL APP ARCHITECTURE & WORKFLOW (HOW THE APP WORKS)
+================================================================================
+Sports AI (branded as Sadhaka AI) is a mobile-first athletic talent assessment 
+and physical biomechanics analytics platform built to identify athletic potential,
+measure exercise form in real time, and recommend suitable Olympic/national sports
+based on standardized physical fitness batteries (aligned with the Sports 
+Authority of India - SAI TID and Khelo India protocols).
+
+The platform consists of two main subsystems:
+A. FRONTEND (React Native / Expo mobile application):
+   - Real-time camera feed processing with MediaPipe Pose keypoint tracking.
+   - Rule-based Finite State Machines (FSMs) for real-time rep counting and hold
+     timer accumulation.
+   - Pure JavaScript TCN Neural Network Runner for on-device repetition quality
+     scoring (Zero native ML dependencies; runs in React Native, Web, Node.js).
+   - Local-First SQLite Database: Stores all athlete profiles, assessments,
+     repetition traces, and recommendations locally on device.
+   - Real-Time Telemetry HUD: Live audio-visual feedback, angle gauges, depth
+     progress bars, and coaching cues during exercise.
+
+B. BACKEND (FastAPI / Python service):
+   - Secure REST API with JWT authentication and Firebase Auth integration.
+   - Server-side SQLite/PostgreSQL storage with complete user data isolation.
+   - Cloud session synchronization with deterministic idempotency keys (client_uuid).
+   - High-resolution video trial storage (MP4 video uploads linked to session UUIDs).
+   - Identical parity Python recommendation engine matching the mobile TypeScript/JS
+     evaluator 100%.
+
+End-to-End User Journey:
+1. Registration & Profiling:
+   - Athlete inputs demographic data (age, biological sex, height, weight).
+   - Anthropometric indices such as BMI and Body Composition are computed.
+2. Battery / Test Selection:
+   - Athlete selects an assessment: Repetition tests (Squats, Push-Ups, Sit-Ups,
+     Lunges, Jumping Jacks), Timed Holds (Plank), Jump Tests (Standing Long Jump,
+     Vertical Jump), Gait & Speed (30m Sprint, Shuttle Runs), or Flexibility/Balance.
+3. Live AI Camera Assessment:
+   - Athlete positions phone ~2-3 meters away.
+   - Body orientation detector confirms view profile (Side view vs Front view).
+   - 3-2-1 countdown begins; live 30 FPS landmark stream starts tracking.
+   - Visual telemetry HUD renders live joint angles, depth bars, and form alerts.
+4. Repetition & Form Completion:
+   - FSM detects full rep cycles (Descent -> Bottom turn -> Ascent -> Lockout).
+   - TCN model evaluates the temporal kinematics window of each repetition.
+   - Safety veto rules enforce strict standards (depth, spine sag, trunk lean).
+5. Result & Scoring:
+   - Instant performance breakdown: valid reps, incorrect reps, peak power/jump
+     height, hold duration, form issues, and SAI tier benchmarks.
+   - Results are written immediately to local SQLite and queued for cloud sync.
+6. Sports Talent Recommendation:
+   - Multi-Attribute Utility Theory (MAUT) processes all personal bests across
+     all 6 physical fitness domains to generate ranked sports matches.
+
+================================================================================
+2. COMPUTER VISION & LANDMARK EXTRACTION PIPELINE
+================================================================================
+The app captures video frames through the smartphone camera and runs MediaPipe
+BlazePose to detect 33 spatial landmarks in normalized coordinates [0.0, 1.0]:
+- Key Joints Utilized:
+  * Upper Body: Nose (0), Left/Right Shoulders (11, 12), Left/Right Elbows (13, 14),
+    Left/Right Wrists (15, 16)
+  * Core & Torso: Left/Right Hips (23, 24)
+  * Lower Body: Left/Right Knees (25, 26), Left/Right Ankles (27, 28)
+
+Preprocessing & Noise Reduction:
+1. Visibility Gate:
+   - Each landmark contains an (x, y, z) coordinate and a visibility score [0, 1].
+   - If key joint visibility falls below threshold (e.g. 0.15 - 0.25), occluded
+     noise handling or bilateral joint fallback takes effect.
+2. Bilateral / Best-Side Profile Selection:
+   - When viewing an athlete from the side, the far arm/leg is often occluded.
+   - The system dynamically compares arm and leg visibility:
+     `rVis = (vis(Sho) + vis(Elb) + vis(Wri)) / 3.0`
+     `lVis = (vis(Sho) + vis(Elb) + vis(Wri)) / 3.0`
+   - It selects the clean facing side (left or right) instead of taking the
+     minimum angle, preventing occlusion collapse bugs.
+3. Exponential Moving Average (EMA) Smoothing:
+   - Raw landmark jitter from 30 FPS mobile video is filtered through a 1st-order
+     recursive filter:
+     `S_t = alpha * X_t + (1 - alpha) * S_{t-1}`
+   - Joint angles use tuned alphas (e.g., 0.50 for responsive push-up tracking,
+     0.40 for squats).
+
+================================================================================
+3. TEMPORAL CONVOLUTIONAL NETWORK (TCN) — ARCHITECTURE, INPUTS & METRICS
+================================================================================
+Instead of relying on isolated single-frame snapshots, Sports AI utilizes a
+Temporal Convolutional Network (TCN). A repetition in physical training is a
+continuous time-series kinematic trajectory. The TCN evaluates the entire motion
+curve over time to judge exercise form and posture quality.
+
+A. INPUT KINEMATIC FEATURE VECTORS (Per-Frame Extracted Metrics):
+For every camera frame during an active repetition, a specialized feature vector
+is computed based on joint kinematics:
+
+1. Squat Feature Vector (8 Metrics per frame):
+   [0] r_knee_angle:       Right knee flexion (Hip - Knee - Ankle angle in degrees)
+   [1] l_knee_angle:       Left knee flexion (Hip - Knee - Ankle angle in degrees)
+   [2] knee_diff:          Absolute difference |r_knee - l_knee| (knee asymmetry/valgus)
+   [3] r_hip_angle:        Right hip angle (Shoulder - Hip - Knee in degrees)
+   [4] l_hip_angle:        Left hip angle (Shoulder - Hip - Knee in degrees)
+   [5] trunk_lean:         Torso vector lean angle relative to vertical (degrees)
+   [6] pelvis_tilt:        Vertical hip disparity (r_hip.y - l_hip.y) * 640
+   [7] running_min_knee:   Lowest knee angle recorded so far in this rep
+
+2. Push-Up Feature Vector (8 Metrics per frame):
+   [0] r_elbow_angle:      Right elbow flexion (Shoulder - Elbow - Wrist in degrees)
+   [1] l_elbow_angle:      Left elbow flexion (Shoulder - Elbow - Wrist in degrees)
+   [2] elbow_diff:         Absolute difference |r_elbow - l_elbow| (arm asymmetry)
+   [3] r_shoulder_angle:   Right shoulder angle (Elbow - Shoulder - Hip in degrees)
+   [4] l_shoulder_angle:   Left shoulder angle (Elbow - Shoulder - Hip in degrees)
+   [5] trunk_lean:         Trunk vector angle relative to horizontal ground
+   [6] hip_height_norm:    Normalized vertical distance of hip from shoulder
+   [7] running_min_elbow:  Lowest elbow angle recorded so far in this rep
+
+3. Sit-Up Feature Vector (6 Metrics per frame):
+   [0] trunk_flexion:      Angle of torso vector (midHip to midShoulder) relative to mat
+   [1] shoulder_hip_dist:  Euclidean distance from midShoulder to midHip (normalized)
+   [2] pelvis_tilt:        Disparity in hip landmark Y-coordinates
+   [3] r_hip_angle:        Right hip flexion (Shoulder - Hip - Knee)
+   [4] l_hip_angle:        Left hip flexion (Shoulder - Hip - Knee)
+   [5] rise_progress:      Fractional ascent progress towards knee line [0.0, 1.0]
+
+4. Lunge Feature Vector (7 Metrics) & Jumping Jack Vector (8 Metrics):
+   - Lunges: lead knee angle, trail knee angle, knee diff, min knee, trunk lean,
+     pelvis tilt, stride ankle distance.
+   - Jumping Jacks: wrist distance, ankle distance, arm overhead angle, arm
+     symmetry, leg abduction angle, leg symmetry.
+
+B. TEMPORAL WINDOW PREPARATION & NORMALIZATION (prepareNormalizedWindow):
+1. Fixed Time Horizon: T = 30 frames (~1.0 second of motion at 30 FPS).
+2. Dynamic Padding / Slicing:
+   - If rep frame count T < 30: Zero-pads (30 - T) frames in front of the buffer.
+   - If rep frame count T >= 30: Slices the trailing 30 frames containing the
+     critical bottom turnaround and ascent.
+3. Z-Score Standardization (StandardScaler):
+   Every feature j at time t is standardized using pre-calculated training
+   distribution statistics from `norm_stats.json`:
+   `Z[t, j] = (X[t, j] - mean[j]) / std[j]`
+   This makes the model invariant to camera distance, athlete body size, and scale.
+
+C. NEURAL NETWORK ARCHITECTURE (Pure JS & PyTorch Parity):
+The model is a 1D Causal Dilated Temporal Convolutional Network:
+1. Input Layer: Tensor shape [Batch, Channels=F, Time=30].
+2. Four Causal Residual Blocks with Exponential Dilations:
+   - Block 1: Dilation = 1,  Kernel = 3, Channels = 64
+   - Block 2: Dilation = 2,  Kernel = 3, Channels = 64
+   - Block 3: Dilation = 4,  Kernel = 3, Channels = 64
+   - Block 4: Dilation = 8,  Kernel = 3, Channels = 64
+   * Causal Convolution: Only past and present time steps are sampled
+     (`in_t = t - (K - 1 - k) * dilation`), ensuring zero future leakage.
+   * Receptive Field: Expands to span the entire 30-frame sequence.
+   * GroupNorm(1, 64): Normalizes across channel dimensions at each time step
+     for stable inference.
+   * ReLU Activation: Non-linear feature representation.
+   * Residual 1x1 Conv Skip Connection: Matches channels and prevents gradient
+     degradation or representation loss.
+3. Global Average Pooling (GAP):
+   - Averages the 64 feature channels across all 30 time steps:
+     `h = mean(channels, dim=time) -> shape [64]`
+4. Linear Fully Connected Classifier:
+   - Linear layer projecting 64 latent features to 2 output logits:
+     `logits = W * h + b -> shape [2]`
+5. Softmax Layer:
+   - Computes class probabilities:
+     `P(Class 0: NEEDS_IMPROVEMENT), P(Class 1: GOOD)`
+
+D. HYBRID INFERENCE & BIOMECHANICAL VETO GATE:
+Machine learning models alone can suffer from false positives on edge cases.
+Sports AI implements a Hybrid Architecture:
+- Step 1: TCN model executes forward pass and computes P(GOOD).
+- Step 2: Biomechanical Safety Rules evaluate the physical telemetry of the rep:
+  * Squats: Minimum knee depth <= 122°, torso lean <= 62°, heel lift <= 25%.
+  * Push-Ups: Minimum elbow angle <= 125°, spine collinearity >= 120° (no core sag).
+  * Plank: Continuous horizontal spine collinearity >= 115°, hip deviation <= 0.10.
+- Step 3: Final Verdict:
+  A rep is ONLY awarded as "CORRECT" if BOTH the TCN model classifies it as GOOD
+  AND no hard biomechanical safety rules are violated. If a safety rule fails,
+  it executes an immediate VETO, overrides the verdict to "NEEDS_IMPROVEMENT",
+  and outputs the exact corrective coaching cue (e.g., "Lower chest closer to floor").
+
+================================================================================
+4. RULE-BASED BIOMECHANICAL ENGINES & FINITE STATE MACHINES
+================================================================================
+For live telemetry HUD rendering and deterministic repetition counting, dedicated
+engines run synchronously per camera frame:
+
+A. Push-Up Engine (PushupEngine.js):
+   - State Machine:
+     * WAIT_START: Detects horizontal prone plank on floor. Automatically
+       transitions into DESCENT if the athlete begins pushing down immediately.
+     * READY: Lockout held (elbow >= 138°). Armed for next repetition.
+     * DESCENDING: Elbow bends below 132°. Tracks minAngleThisRep.
+     * BOTTOM: Elbow reaches <= 95° (full depth) or turns around <= 125°.
+     * ASCENDING: Driving upward. Completes cycle when elbow returns >= 135°.
+   - Depth Tiers:
+     * Full Depth: <= 95°
+     * Good Depth: <= 112°
+     * Moderate Depth: <= 125° (Accepted as CORRECT)
+     * Shallow: > 125° (Counted as INCORRECT)
+
+B. Plank Hold FSM (fsmRepetitionTracker.js):
+   - Tracks horizontal floor alignment across time.
+   - Spine Angle: Computed between Shoulder, Hip, and Ankle (with automatic
+     fallback to Knee if ankles are occluded or off-camera).
+   - Deviation Check: Measures perpendicular hip height deviation from the
+     straight line connecting shoulders and feet.
+   - Timer Accumulation: When in proper hold (spine >= 115°, no sag or pike),
+     `properHoldMs += dt` accumulates continuously.
+   - Sag & Pike Pause: If hips drop > 0.10 toward floor (SAG) or pike > 0.10
+     toward ceiling (PIKE), timer immediately pauses and prompts athlete.
+
+C. Squat Engine (SquatEngine.js):
+   - Standing lockout (knee >= 158°).
+   - Turnaround gate at <= 122° knee angle.
+   - Multi-metric tracking: knee flexion, torso lean from vertical, heel lift
+     fraction, knee-over-toe translation.
+
+D. Jump & Gait Engines:
+   - Standing Long Jump (broadJumpEngine.js): Pre-jump squat depth, launch
+     velocity, flight duration, landing landmark displacement in meters.
+   - Vertical Jump (verticalJumpEngine.js): Countermovement jump (CMJ) apex
+     displacement in cm, flight time, peak power output via Sayers Equation.
+   - Running Gait Engine (runningGaitEngine.js): Step cadence (SPM), ground
+     contact time (ms), foot strike classification (Forefoot, Midfoot, Heel).
+
+================================================================================
+5. SPORTS RECOMMENDATION ENGINE (HOW SPORTS RECOMMENDATION WORKS)
+================================================================================
+The Sports Recommendation Engine matches an athlete's physical profile to the
+most suitable Olympic and national sports using Multi-Attribute Utility Theory (MAUT).
+It operates with 100% mathematical parity across the mobile TypeScript frontend
+and FastAPI Python backend.
+
+A. THE 6 PHYSICAL ATHLETIC DOMAINS:
+Every assessment maps to one of six core physiological performance domains:
+1. Speed & Acceleration: 30m Sprint, 50m Sprint
+2. Explosive Power: Standing Broad Jump, Vertical Jump, Medicine Ball Throw
+3. Muscular Strength & Endurance: Push-Ups, Squats, Sit-Ups, 600m Run, 1.6km Run,
+   Beep Test
+4. Agility & Coordination: 5-10-5 Pro Agility Shuttle Run, 4x10m Shuttle,
+   Jumping Jacks, Lateral Side-Step
+5. Core Stability & Posture: Forearm Plank Hold, Partial Curl-Up
+6. Balance & Mobility: Single-Leg Balance (Flamingo), Sit & Reach Flexibility,
+   Shoulder Back Scratch
+
+B. DIRECTIONALITY & MEASUREMENT VALIDATION:
+- Higher-is-Better Metrics: Push-up reps, squat reps, jump distance (meters),
+  jump height (cm), plank hold duration (seconds), sit & reach reach (cm).
+- Lower-is-Better Metrics: 30m sprint time (seconds), 50m sprint time, 5-10-5
+  shuttle time, 600m run time, 1.6km run time, reaction time (ms).
+- Integrity Checks: Timed tests must be strictly positive (> 0s); impossible or
+  negative scores are rejected before scoring.
+
+C. UTILITY NORMALIZATION (Scale [30, 99]):
+Raw measurements are mapped into standard utility scores using age- and
+gender-specific benchmark norms (derived from Khelo India & SAI TID 2021 standards):
+- Norms define three benchmark tiers: `excellent`, `good`, `average`.
+- Interpolation Formula:
+  * For Lower-is-Better (e.g. 30m sprint: excellent=4.2s, good=4.8s, average=5.4s):
+    - Score <= excellent: utility = min(99, 95 + ratio * 5)
+    - Score <= good:      utility = 80 + ratio * 15
+    - Score <= average:   utility = 65 + ratio * 15
+    - Score > average:    utility = max(30, 65 - excess * 20)
+  * For Higher-is-Better (e.g. Push-ups: excellent=25, good=18, average=10):
+    - Score >= excellent: utility = min(99, 90 + ratio * 10)
+    - Score >= good:      utility = 80 + ratio * 10
+    - Score >= average:   utility = 65 + ratio * 15
+    - Score < average:    utility = max(30, ratio * 60)
+This normalizes disparate units (seconds, centimeters, repetitions) into a
+universal, comparable [30, 99] athletic utility rating.
+
+D. DATA SUFFICIENCY RULE:
+To prevent speculative, biased, or premature recommendations from a single test:
+- The athlete must complete at least 2 distinct tests across at least 2 distinct
+  athletic domains (e.g. Speed + Explosive Power, or Strength + Core).
+- If insufficient, the engine returns `status: "insufficient_data"` and clearly
+  prompts which tests to perform next, preventing speculative matching.
+
+E. MULTI-ATTRIBUTE UTILITY THEORY (MAUT) SPORT MATCHING:
+The catalog contains 11 canonical Olympic/competitive sports:
+- Athletics (Sprints), Football / Soccer, Basketball, Badminton, Cricket,
+  Boxing, Swimming, Lawn Tennis, Field Hockey, Wrestling, Volleyball.
+
+Each sport defines:
+1. Attribute Weighting Vector (summing to 1.0):
+   Example — Athletics (Sprints):
+   * 30m / 50m Sprint: 0.35 (Speed)
+   * Standing Broad Jump: 0.25 (Explosive Power)
+   * Vertical Jump: 0.15 (Power)
+   * 5-10-5 Shuttle: 0.15 (Agility)
+   * Push-Ups: 0.10 (Upper-body drive)
+   Example — Football (Soccer):
+   * 30m Sprint: 0.25
+   * 5-10-5 Shuttle / Agility: 0.25
+   * 600m / 1.6km Endurance: 0.20
+   * Vertical Jump: 0.15
+   * Core Plank: 0.15
+2. Essential Tests: Specific benchmark tests that a sport cannot do without
+   (e.g., sprint time for Track Sprints, vertical jump for Basketball/Volleyball).
+
+Scoring Algorithm:
+1. Raw Sport Utility:
+   `rawUtility = (sum(weight_i * utility_i)) / coveredWeight`
+2. Completeness Adjustment:
+   `completeness = coveredWeight / totalTargetWeight`
+3. Essential Test Coverage Penalty:
+   Missing an essential test incurs a strict 15% penalty:
+   `essentialRatio = (essentialTests - missingEssential) / essentialTests`
+4. Provisional Fit Score (Bounded [35, 98]):
+   `adjustedScore = rawUtility * (0.80 + 0.20 * completeness) * (0.85 + 0.15 * essentialRatio)`
+   `fitScore = clamp(35, 98, round(adjustedScore))`
+   (Clamping at 98 prevents misleading 100% Olympic guarantees).
+
+F. MATCH CATEGORIZATION TIERS:
+- Fit Score >= 88: "High Potential Match" (Tier 1 Primary Recommendation)
+- Fit Score 78 - 87: "Moderate Potential Match" (Tier 2 Strong Contender)
+- Fit Score 65 - 77: "Developing Candidate" (Tier 3 Feasible with focused training)
+- Fit Score < 65:  "General Fitness Baseline"
+
+Explainability Output:
+For each ranked sport, the engine returns:
+- `strengths`: Tests where athlete scored utility >= 78 with actual values.
+- `missingAttributes`: Tests yet to be taken that would increase score confidence.
+- `trainingTips`: Specific biomechanical recommendations to reach the next tier.
+
+================================================================================
+6. DATA FLOW & LOCAL-FIRST OFFLINE SYNCHRONIZATION
+================================================================================
+Sports AI uses an Offline-First, Conflict-Free Data Architecture:
+
+1. Local Capture & Evaluation:
+   - When an assessment completes on the camera screen, the trial report is
+     generated with client timestamps and a unique UUID: `client_uuid = uuidv4()`.
+   - The result is immediately committed to SQLite table `assessment_sessions`.
+   - Personal bests in table `athlete_progress` are updated atomically.
+   - The recommendation engine recalculates sports matches locally in < 15ms.
+2. Background Sync Queue:
+   - A pending sync entry is written to SQLite table `sync_queue`.
+   - A mutex lock (`syncLock`) prevents concurrent background processes from
+     duplicating network requests.
+   - When online, the background worker sends `POST /api/v1/sessions/` with the
+     `client_uuid`.
+   - Idempotency Guarantee: If network drops during upload and retries later,
+     the backend detects the existing `client_uuid` and updates instead of
+     creating duplicate records.
+3. Media & Video Upload:
+   - Recorded MP4 video clips are stored in device cache.
+   - Once session sync succeeds and returns `serverSessionId`, the video upload
+     worker streams the MP4 file to `/api/v1/sessions/{id}/video` and attaches
+     cloud video URLs to the local SQLite record.
+
+================================================================================
+7. KEY CODEBASE REFERENCES & FILE STRUCTURE
+================================================================================
+Frontend (sports-ai/):
+- Camera & Live HUD:
+  `src/screens/CameraScreen.js`             (Camera view, countdown, visual HUD)
+  `src/assessment/useExerciseTracker.js`    (Custom React hook orchestrating engines)
+- Kinematics & TCN Pipeline:
+  `src/assessment/geometry.js`              (2D joint angles, vectors, orientation)
+  `src/assessment/featureExtractor.js`      (Kinematic feature extraction, windowing)
+  `src/assessment/normStats.js`             (Feature standardization means & stds)
+  `src/assessment/tcnPureJsRunner.js`       (Pure JS 4-block causal dilated TCN runner)
+  `src/assessment/postureEvaluator.js`      (Model inference + Safety vetoes)
+- Biomechanical Exercise Engines:
+  `src/services/pushupEngine.js`            (Push-up FSM, depth, and lockout logic)
+  `src/assessment/fsmRepetitionTracker.js`  (FSM tracker for Plank, Sit-Ups, Pushups)
+  `src/services/squatEngine.js`             (Squat depth, torso lean, heel lift FSM)
+  `src/services/broadJumpEngine.js`         (Standing long jump apex & distance)
+  `src/services/verticalJumpEngine.js`      (Vertical jump flight time & power)
+  `src/services/runningGaitEngine.js`       (Cadence, contact time, strike type)
+- Talent Recommendation:
+  `src/services/recommendationEngine.js`    (MAUT algorithm, utility normalization)
+  `src/data/sportsRecommendationRulesData.js` (Canonical sport weights & norms)
+  `src/data/testDefinitionsData.json`       (Test protocols, instructions, benchmarks)
+- Local Storage & Sync:
+  `src/models/DatabaseModel.js`             (SQLite database schema & queries)
+  `src/services/sessionSync.js`             (Idempotent background cloud sync)
+  `src/screens/AssessmentResultsScreen.js`  (Post-workout results & visual analytics)
+  `src/screens/SportsRecommendationScreen.js` (Top sports matches & explanation)
+
+Backend (backend/):
+- API Routers:
+  `src/routers/sessions.py`                 (Session upload, video ingestion, idempotency)
+  `src/routers/auth.py`                     (Athlete registration & JWT verification)
+  `src/routers/recommendations.py`          (Cloud recommendation endpoint)
+- Python Services:
+  `src/services/recommendation_engine.py`   (FastAPI Python parity engine)
+  `src/services/database.py`                (SQLAlchemy DB session & models)
+
+================================================================================
+                              END OF SPECIFICATION
+================================================================================

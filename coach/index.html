@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Saadhaka Sports AI — Modern Coach Dashboard</title>
+  <meta name="description" content="Saadhaka Sports AI Talent Assessment System Coach Dashboard. Biomechanical analytics, AI recommendations, and athlete monitoring.">
+
+  <!-- Material Symbols Outlined font -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS v3 with Plugins -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="tailwind-config.js"></script>
+
+  <!-- Chart.js for High-Fidelity Sports Visualizations -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <!-- Custom Styles for Modals, Transitions & Component Hooks -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-background text-on-surface antialiased min-h-screen flex flex-col font-body-md text-body-md selection:bg-secondary-fixed selection:text-on-secondary-fixed">
+
+  <!-- ========================================================================= -->
+  <!-- SHARED COMPONENT 1: SideNavBar                                            -->
+  <!-- ========================================================================= -->
+  <aside class="fixed top-0 bottom-0 left-0 w-64 flex flex-col z-40 bg-primary-container border-r border-outline-variant/20 text-on-primary select-none transition-all duration-200" id="sidebar">
+    <div class="h-full flex flex-col justify-between py-6 px-4 overflow-y-auto">
+      
+      <!-- Top Branding & Navigation -->
+      <div class="flex flex-col gap-6">
+        <!-- Brand Header -->
+        <div class="flex items-center justify-between px-2">
+          <div class="flex items-center gap-3">
+            <img src="logo.png" alt="Saadhaka Logo" class="w-10 h-10 rounded-lg object-cover shadow-sm" />
+            <div class="flex flex-col">
+              <span class="text-headline-sm font-headline-sm font-bold text-on-primary tracking-tight">Saadhaka AI</span>
+              <span class="text-[10px] uppercase font-bold text-on-primary-container tracking-wider">Coach Portal</span>
+            </div>
+          </div>
+          <button class="md:hidden p-1.5 rounded-lg text-on-primary-container hover:text-on-primary" id="sidebar-toggle-btn" aria-label="Toggle Navigation">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+
+        <!-- Quick Action Button -->
+        <button class="w-full bg-secondary hover:bg-secondary/90 text-on-secondary py-2.5 px-3 rounded-lg flex items-center justify-center gap-2 font-title text-title shadow-sm transition-colors duration-150" type="button" data-nav="athletes">
+          <span class="material-symbols-outlined text-[20px]">add</span>
+          <span>Assign Protocol</span>
+        </button>
+
+        <!-- Navigation Tabs List -->
+        <nav class="flex flex-col gap-1" id="main-nav">
+          <!-- 1. Dashboard -->
+          <button class="nav-item active w-full text-left bg-secondary/20 text-secondary-fixed border-l-2 border-secondary-fixed font-semibold px-3 py-2.5 rounded-lg flex items-center gap-3 transition-colors duration-150" data-page="dashboard">
+            <span class="material-symbols-outlined text-[20px]">dashboard</span>
+            <span class="text-body-md font-body-md">Dashboard</span>
+          </button>
+
+          <!-- 2. My Athletes -->
+          <button class="nav-item w-full text-left text-on-primary-container hover:text-on-primary hover:bg-on-primary-fixed-variant/40 px-3 py-2.5 rounded-lg flex items-center justify-between font-normal transition-colors duration-150" data-page="athletes">
+            <div class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px]">groups</span>
+              <span class="text-body-md font-body-md">My Athletes</span>
+            </div>
+            <span class="px-2 py-0.5 text-xs font-bold rounded-full bg-surface-container-high text-on-surface" id="nav-athlete-count">7</span>
+          </button>
+
+          <!-- 3. Performance Analytics -->
+          <button class="nav-item w-full text-left text-on-primary-container hover:text-on-primary hover:bg-on-primary-fixed-variant/40 px-3 py-2.5 rounded-lg flex items-center gap-3 font-normal transition-colors duration-150" data-page="analytics">
+            <span class="material-symbols-outlined text-[20px]">monitoring</span>
+            <span class="text-body-md font-body-md">Performance Analytics</span>
+          </button>
+
+          <!-- 4. Sports Recommendations -->
+          <button class="nav-item w-full text-left text-on-primary-container hover:text-on-primary hover:bg-on-primary-fixed-variant/40 px-3 py-2.5 rounded-lg flex items-center gap-3 font-normal transition-colors duration-150" data-page="recommendations">
+            <span class="material-symbols-outlined text-[20px]">recommend</span>
+            <span class="text-body-md font-body-md">Sports Recommendations</span>
+          </button>
+
+          <!-- 5. Assessment History -->
+          <button class="nav-item w-full text-left text-on-primary-container hover:text-on-primary hover:bg-on-primary-fixed-variant/40 px-3 py-2.5 rounded-lg flex items-center gap-3 font-normal transition-colors duration-150" data-page="history">
+            <span class="material-symbols-outlined text-[20px]">history</span>
+            <span class="text-body-md font-body-md">Assessment History</span>
+          </button>
+
+          <!-- 6. Sports Directory -->
+          <button class="nav-item w-full text-left text-on-primary-container hover:text-on-primary hover:bg-on-primary-fixed-variant/40 px-3 py-2.5 rounded-lg flex items-center gap-3 font-normal transition-colors duration-150" data-page="sports-directory">
+            <span class="material-symbols-outlined text-[20px]">sports</span>
+            <span class="text-body-md font-body-md">Sports Directory</span>
+          </button>
+
+          <!-- 7. Assessment Directory -->
+          <button class="nav-item w-full text-left text-on-primary-container hover:text-on-primary hover:bg-on-primary-fixed-variant/40 px-3 py-2.5 rounded-lg flex items-center gap-3 font-normal transition-colors duration-150" data-page="assessment-directory">
+            <span class="material-symbols-outlined text-[20px]">folder_shared</span>
+            <span class="text-body-md font-body-md">Assessment Directory</span>
+          </button>
+
+          <!-- 8. Feedback & Reviews -->
+          <button class="nav-item w-full text-left text-on-primary-container hover:text-on-primary hover:bg-on-primary-fixed-variant/40 px-3 py-2.5 rounded-lg flex items-center justify-between font-normal transition-colors duration-150" data-page="feedback">
+            <div class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px]">rate_review</span>
+              <span class="text-body-md font-body-md">Feedback &amp; Reviews</span>
+            </div>
+            <span class="px-2 py-0.5 text-xs font-bold rounded-full bg-secondary text-on-secondary" id="pending-feedback-count">2</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Footer Section: Coach Profile & Logout -->
+      <div class="flex flex-col gap-1 border-t border-outline-variant/20 pt-4">
+        <a href="/admin/" class="w-full text-left text-secondary-fixed hover:text-on-primary hover:bg-on-primary-fixed-variant/40 px-3 py-2 rounded-lg flex items-center gap-3 font-semibold transition-colors duration-150" id="sidebar-link-admin" title="Open Admin Portal">
+          <span class="material-symbols-outlined text-[20px]">admin_panel_settings</span>
+          <span class="text-body-md font-body-md">Admin Portal</span>
+        </a>
+        <button class="nav-item w-full text-left text-on-primary-container hover:text-on-primary hover:bg-on-primary-fixed-variant/40 px-3 py-2 rounded-lg flex items-center gap-3 font-normal transition-colors duration-150" data-page="profile">
+          <span class="material-symbols-outlined text-[20px]">account_circle</span>
+          <span class="text-body-md font-body-md">Coach Profile</span>
+        </button>
+        <button class="w-full text-left text-on-primary-container hover:text-error-container hover:bg-on-primary-fixed-variant/40 px-3 py-2 rounded-lg flex items-center gap-3 font-normal transition-colors duration-150" id="btn-logout">
+          <span class="material-symbols-outlined text-[20px]">logout</span>
+          <span class="text-body-md font-body-md">Logout</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ========================================================================= -->
+  <!-- SHARED COMPONENT 2: TopNavBar                                             -->
+  <!-- ========================================================================= -->
+  <header class="sticky top-0 z-30 w-full pl-64 shadow-sm bg-surface-container-lowest border-b border-outline-variant/40">
+    <div class="flex justify-between items-center w-full px-8 py-3.5 bg-surface-container-lowest">
+      
+      <!-- Left: Title, Subtitle & Global Athlete Search -->
+      <div class="flex items-center gap-6">
+        <button class="md:hidden p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low" id="menu-mobile-btn" aria-label="Open Mobile Menu">
+          <span class="material-symbols-outlined text-[24px]">menu</span>
+        </button>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-headline-sm font-headline-sm font-bold text-on-surface" id="header-greeting">Good morning, Coach</h1>
+            <span class="inline-flex items-center px-2 py-0.5 rounded text-label-sm font-label-sm bg-secondary-container text-on-secondary-container font-semibold">
+              AI Analytics Active
+            </span>
+          </div>
+          <p class="text-body-sm font-body-sm text-on-surface-variant">Track athlete progress and performance.</p>
+        </div>
+
+        <!-- Global Search Input -->
+        <div class="relative hidden lg:block w-72">
+          <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-outline">
+            <span class="material-symbols-outlined text-[18px]">search</span>
+          </span>
+          <input class="w-full h-9 pl-9 pr-12 bg-surface text-on-surface border border-outline-variant/80 rounded-lg text-body-sm font-body-sm focus:outline-none focus:border-secondary transition-colors" id="global-athlete-search" placeholder="Search athletes, IDs, tests..." type="text">
+          <span class="absolute inset-y-0 right-0 pr-2.5 flex items-center pointer-events-none">
+            <kbd class="px-1.5 py-0.5 text-[10px] font-semibold text-outline bg-surface-container-low border border-outline-variant rounded">⌘K</kbd>
+          </span>
+        </div>
+      </div>
+
+      <!-- Right: Live Status, Date Filter, Alerts, Profile -->
+      <div class="flex items-center gap-4">
+        <!-- Live API Connectivity Indicator -->
+        <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200" id="api-status-badge" title="FastAPI Backend Status">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span id="api-status-text">FastAPI Sync</span>
+        </div>
+
+        <!-- Coach Switcher Dropdown (Role-Based Access Isolation) -->
+        <div class="hidden sm:flex items-center bg-surface-container-low px-2 py-1 rounded-lg border border-outline-variant/60 gap-1 text-label-md" title="Switch active Coach account">
+          <span class="material-symbols-outlined text-[16px] text-secondary">sports</span>
+          <select id="header-coach-switcher" class="bg-transparent border-none text-xs font-semibold text-on-surface focus:ring-0 cursor-pointer outline-none">
+            <option value="coach_satpal">Coach Satpal Singh (Wrestling)</option>
+            <option value="coach_ananya">Coach Ananya Deshmukh (Athletics)</option>
+            <option value="coach_praveen">Coach Praveen Nair (Badminton)</option>
+            <option value="coach_meenakshi">Coach Meenakshi Sundaram (Swimming)</option>
+            <option value="coach_harpreet">Coach Harpreet Kaur (Boxing)</option>
+          </select>
+        </div>
+
+        <!-- Date Range Filter Pill Selector -->
+        <div class="hidden md:flex items-center bg-surface-container-low p-1 rounded-lg border border-outline-variant/60 gap-1 text-label-md font-label-md">
+          <select id="header-date-range" class="bg-transparent border-none text-xs font-semibold text-on-surface focus:ring-0 cursor-pointer py-1 px-2 outline-none">
+            <option value="7d">Last 7 days</option>
+            <option value="30d" selected>Last 30 days</option>
+            <option value="90d">Last 90 days</option>
+            <option value="custom">Custom Range</option>
+          </select>
+        </div>
+
+        <!-- Notification Bell -->
+        <div class="relative">
+          <button class="p-2 hover:bg-surface-container-low rounded-lg transition-colors relative" id="notification-btn" aria-label="Notifications" title="Recent Alerts & Updates">
+            <span class="material-symbols-outlined text-[22px]">notifications</span>
+            <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-secondary rounded-full" id="notification-badge"></span>
+          </button>
+          <div class="hidden absolute right-0 mt-2 w-80 bg-surface-container-lowest rounded-xl shadow-lg border border-outline-variant/40 p-3 z-50" id="notification-dropdown">
+            <div class="flex items-center justify-between pb-2 mb-2 border-b border-outline-variant/30">
+              <span class="font-semibold text-body-sm text-on-surface">System Alerts</span>
+              <span class="text-label-sm font-semibold text-secondary">Live Telemetry</span>
+            </div>
+            <div class="space-y-2 max-h-64 overflow-y-auto" id="notification-list">
+              <!-- Injected via app.js -->
+            </div>
+          </div>
+        </div>
+
+        <!-- User Profile Anchor -->
+        <div class="relative">
+          <button class="flex items-center gap-3 pl-2 border-l border-outline-variant/30 text-left focus:outline-none" id="coach-profile-btn">
+            <div class="hidden sm:flex flex-col text-right">
+              <span class="text-body-sm font-body-sm font-semibold text-on-surface leading-tight" id="header-coach-name">Coach Satpal Singh</span>
+              <span class="text-label-sm font-label-sm text-secondary font-medium">Head Track &amp; Field</span>
+            </div>
+            <div class="w-9 h-9 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-bold text-body-sm border border-outline-variant shadow-sm" id="header-coach-avatar">
+              SS
+            </div>
+          </button>
+          
+          <div class="hidden absolute right-0 mt-2 w-64 bg-surface-container-lowest rounded-xl shadow-lg border border-outline-variant/40 p-3 z-50 space-y-2 text-body-sm" id="coach-dropdown">
+            <div class="pb-2 border-b border-outline-variant/30">
+              <div class="font-bold text-on-surface" id="dropdown-coach-name">Coach Satpal Singh</div>
+              <div class="text-xs text-on-surface-variant truncate" id="dropdown-coach-email">satpal.singh@sportsai.gov.in</div>
+            </div>
+            <a href="/admin/" class="w-full text-left py-1.5 px-2 rounded-lg hover:bg-surface-container flex items-center gap-2 text-secondary font-semibold" id="dropdown-link-admin">
+              <span class="material-symbols-outlined text-[18px]">admin_panel_settings</span>
+              <span>Admin Portal</span>
+            </a>
+            <button class="w-full text-left py-1.5 px-2 rounded-lg hover:bg-surface-container flex items-center gap-2" data-nav="profile">
+              <span class="material-symbols-outlined text-[18px]">account_circle</span>
+              <span>View Profile</span>
+            </button>
+            <button class="w-full text-left py-1.5 px-2 rounded-lg hover:bg-surface-container flex items-center gap-2 text-error" id="dropdown-btn-logout">
+              <span class="material-symbols-outlined text-[18px]">logout</span>
+              <span>Sign Out</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================= -->
+  <!-- MAIN WORKSPACE VIEWPORT CANVAS (pl-64 offset for persistent SideNavBar)  -->
+  <!-- ========================================================================= -->
+  <main class="pl-64 flex-1 min-h-[calc(100vh-61px)] bg-background pb-16" id="page-container">
+
+    <!-- ======================================================================= -->
+    <!-- VIEW 1: COACH DASHBOARD MAIN OVERVIEW                                   -->
+    <!-- ======================================================================= -->
+    <section class="page-view active p-8 space-y-6 max-w-[1600px] mx-auto" id="view-dashboard">
+      
+      <!-- Top Bento KPI Summary Tiles (4 Cards) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- KPI 1: Assigned Athletes -->
+        <div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-5 shadow-sm flex flex-col justify-between">
+          <div class="flex items-center justify-between text-label-md font-label-md text-on-surface-variant">
+            <span class="uppercase tracking-wider font-bold">Total Assigned Athletes</span>
+            <div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-secondary">
+              <span class="material-symbols-outlined text-[20px]">groups</span>
+            </div>
+          </div>
+          <div class="my-3">
+            <span class="text-metric-xl font-metric-xl text-on-surface" id="kpi-total-athletes">7</span>
+            <span class="text-label-sm font-label-sm text-secondary font-semibold ml-2 inline-flex items-center">
+              <span class="material-symbols-outlined text-sm">arrow_upward</span> +2 this month
+            </span>
+          </div>
+          <div class="pt-2 border-t border-outline-variant/20 text-xs text-on-surface-variant" id="kpi-disciplines-subtitle">
+            Across 4 Olympic disciplines
+          </div>
+        </div>
+
+        <!-- KPI 2: Completed Assessments -->
+        <div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-5 shadow-sm flex flex-col justify-between">
+          <div class="flex items-center justify-between text-label-md font-label-md text-on-surface-variant">
+            <span class="uppercase tracking-wider font-bold">Assessments Completed</span>
+            <div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]">check_circle</span>
+            </div>
+          </div>
+          <div class="my-3">
+            <span class="text-metric-xl font-metric-xl text-on-surface" id="kpi-assessments-completed">14</span>
+            <span class="text-label-sm font-label-sm text-secondary font-semibold ml-2 inline-flex items-center" id="kpi-assessments-sub">
+              <span class="material-symbols-outlined text-sm">trending_up</span> +18.4% vs prev
+            </span>
+          </div>
+          <div class="pt-2 border-t border-outline-variant/20 text-xs text-on-surface-variant">
+            100% verified computer vision
+          </div>
+        </div>
+
+        <!-- KPI 3: Athletes Improving -->
+        <div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-5 shadow-sm flex flex-col justify-between">
+          <div class="flex items-center justify-between text-label-md font-label-md text-on-surface-variant">
+            <span class="uppercase tracking-wider font-bold">Athletes Improving</span>
+            <div class="w-8 h-8 rounded-lg bg-teal-50 text-teal-700 flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]">trending_up</span>
+            </div>
+          </div>
+          <div class="my-3">
+            <span class="text-metric-xl font-metric-xl text-on-surface" id="kpi-athletes-improving">5</span>
+            <span class="text-label-sm font-label-sm text-secondary font-semibold ml-2" id="kpi-improving-pct">
+              75% cohort progression
+            </span>
+          </div>
+          <div class="pt-2 border-t border-outline-variant/20 text-xs text-on-surface-variant">
+            Positive velocity &amp; force trajectory
+          </div>
+        </div>
+
+        <!-- KPI 4: Attention Flagged -->
+        <div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-5 shadow-sm flex flex-col justify-between">
+          <div class="flex items-center justify-between text-label-md font-label-md text-on-surface-variant">
+            <span class="uppercase tracking-wider font-bold">Needs Attention</span>
+            <div class="w-8 h-8 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]">warning</span>
+            </div>
+          </div>
+          <div class="my-3">
+            <span class="text-metric-xl font-metric-xl text-amber-700" id="kpi-athletes-attention">1</span>
+            <span class="text-label-sm font-label-sm text-amber-800 font-medium ml-2" id="kpi-attention-sub">
+              Overdue trial flagged
+            </span>
+          </div>
+          <div class="pt-2 border-t border-outline-variant/20 text-xs text-on-surface-variant">
+            1 inactive &gt; 14 days
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Visualizations Bento Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        
+        <!-- Chart 1: Overall Performance Progression (2 Cols Desktop) -->
+        <div class="lg:col-span-2 bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-6 shadow-sm space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="text-headline-sm font-headline-sm text-on-surface font-bold">Overall Performance Trend</h3>
+              <p class="text-body-sm font-body-sm text-on-surface-variant">Aggregate SAI percentile score progression over time</p>
+            </div>
+            <div>
+              <select id="chart-athlete-select" class="text-xs font-semibold bg-surface border border-outline-variant rounded-lg px-2.5 py-1.5 focus:border-secondary outline-none cursor-pointer">
+                <option value="all">All Assigned Athletes (Cohort Mean)</option>
+              </select>
+            </div>
+          </div>
+          <div class="relative w-full h-[280px]">
+            <canvas id="chart-overall-performance"></canvas>
+          </div>
+        </div>
+
+        <!-- Chart 2: Progress Distribution Donut -->
+        <div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-6 shadow-sm space-y-4 flex flex-col justify-between">
+          <div>
+            <h3 class="text-headline-sm font-headline-sm text-on-surface font-bold">Progress Distribution</h3>
+            <p class="text-body-sm font-body-sm text-on-surface-variant">Roster status by recent rate of improvement</p>
+          </div>
+          <div class="relative w-full h-[200px] flex items-center justify-center">
+            <canvas id="chart-progress-distribution"></canvas>
+          </div>
+          <div class="pt-3 border-t border-outline-variant/20 grid grid-cols-3 text-center text-xs">
+            <div>
+              <div class="font-bold text-emerald-600">Improving</div>
+              <div class="text-on-surface-variant" id="progress-pct-improving">75%</div>
+            </div>
+            <div>
+              <div class="font-bold text-blue-600">Maintaining</div>
+              <div class="text-on-surface-variant" id="progress-pct-maintaining">15%</div>
+            </div>
+            <div>
+              <div class="font-bold text-amber-600">Attention</div>
+              <div class="text-on-surface-variant" id="progress-pct-attention">10%</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Second Row: Assessment Category Breakdown + Priority Alerts -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        
+        <!-- Chart 3: Assessment Distribution Bar Chart -->
+        <div class="lg:col-span-2 bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-6 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-headline-sm font-headline-sm text-on-surface font-bold">Assessment Battery Performance</h3>
+              <p class="text-body-sm font-body-sm text-on-surface-variant">Average SAI normalized score index by physical fitness domain</p>
+            </div>
+          </div>
+          <div class="relative w-full h-[240px]">
+            <canvas id="chart-assessment-breakdown"></canvas>
+          </div>
+        </div>
+
+        <!-- Priority Alerts Feed -->
+        <div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-6 shadow-sm space-y-4 flex flex-col justify-between">
+          <div class="flex items-center justify-between pb-2 border-b border-outline-variant/20">
+            <div>
+              <h3 class="text-headline-sm font-headline-sm text-on-surface font-bold">Recent Activity &amp; Alerts</h3>
+              <p class="text-xs text-on-surface-variant">Live telemetry and assessment updates</p>
+            </div>
+            <button class="text-xs text-secondary font-semibold hover:underline" id="btn-mark-all-read">Mark Reviewed</button>
+          </div>
+          <div class="space-y-3 overflow-y-auto max-h-[260px] pr-1" id="alerts-container">
+            <!-- Populated via app.js -->
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Assigned Athletes Roster Table Bento -->
+      <div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-6 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h3 class="text-headline-sm font-headline-sm text-on-surface font-bold">Assigned Athletes Roster</h3>
+            <p class="text-body-sm font-body-sm text-on-surface-variant">Direct oversight of athlete progress, verified scores, and retest dates</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <input class="text-xs bg-surface border border-outline-variant rounded-lg px-3 py-1.5 focus:border-secondary outline-none w-48" id="roster-table-search" placeholder="Filter athlete name/ID..." type="text">
+            <select class="text-xs font-semibold bg-surface border border-outline-variant rounded-lg px-2.5 py-1.5 focus:border-secondary outline-none cursor-pointer" id="roster-sport-filter">
+              <option value="all">All Sports</option>
+              <option value="Athletics">Athletics</option>
+              <option value="Badminton">Badminton</option>
+              <option value="Boxing">Boxing</option>
+              <option value="Football">Football</option>
+              <option value="Wrestling">Wrestling</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-outline-variant/30 text-label-sm font-label-sm uppercase tracking-wider text-on-surface-variant">
+                <th class="py-3 px-3">Athlete</th>
+                <th class="py-3 px-3">Age / Category</th>
+                <th class="py-3 px-3">Primary Sport</th>
+                <th class="py-3 px-3">Latest Score</th>
+                <th class="py-3 px-3">Progression</th>
+                <th class="py-3 px-3">Last Active</th>
+                <th class="py-3 px-3">Status</th>
+                <th class="py-3 px-3 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant/20 text-body-sm" id="dashboard-athletes-tbody">
+              <!-- Dynamically populated via app.js -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Table Pagination Footer -->
+        <div class="flex items-center justify-between pt-3 border-t border-outline-variant/20 text-xs text-on-surface-variant">
+          <span id="dashboard-table-pagination-info">Showing assigned athletes</span>
+          <div class="flex items-center gap-2">
+            <button class="px-3 py-1 border border-outline-variant rounded-lg hover:bg-surface-container disabled:opacity-40" id="btn-roster-prev">Previous</button>
+            <button class="px-3 py-1 border border-outline-variant rounded-lg hover:bg-surface-container disabled:opacity-40" id="btn-roster-next">Next</button>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- VIEW 2: MY ATHLETES DIRECTORY & ROSTER                                   -->
+    <!-- ======================================================================= -->
+    <section class="page-view hidden p-8 space-y-6 max-w-[1600px] mx-auto" id="view-athletes">
+      
+      <!-- Page Title & Scope Header -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-3">
+            <h1 class="text-headline-md font-headline-md text-on-surface font-bold tracking-tight">My Athletes</h1>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-secondary/10 text-secondary border border-secondary/20 font-semibold">
+              Assigned Athletes Only
+            </span>
+          </div>
+          <p class="text-body-md font-body-md text-on-surface-variant mt-1">
+            Search, monitor progress, and manage assessment protocols for your supervised athletes.
+          </p>
+        </div>
+        <div class="flex items-center gap-3">
+          <button class="bg-surface-container-lowest hover:bg-surface-container text-on-surface border border-outline-variant px-3.5 py-2 rounded-xl text-body-md font-medium flex items-center gap-2 shadow-sm transition-colors" id="btn-export-roster">
+            <span class="material-symbols-outlined text-[20px]">file_download</span>
+            <span>Export Roster</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Metrics Summary Pills -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant/30 flex items-center justify-between shadow-sm">
+          <div>
+            <span class="text-label-sm uppercase tracking-wider text-on-surface-variant font-bold">Total Assigned</span>
+            <div class="flex items-baseline gap-2 mt-1">
+              <span class="text-headline-md font-bold text-on-surface" id="athletes-metric-total">7</span>
+              <span class="text-xs text-outline">Active squad</span>
+            </div>
+          </div>
+          <div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-on-surface-variant">
+            <span class="material-symbols-outlined">badge</span>
+          </div>
+        </div>
+
+        <div class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant/30 flex items-center justify-between shadow-sm">
+          <div>
+            <span class="text-label-sm uppercase tracking-wider text-on-surface-variant font-bold">Active / On-Track</span>
+            <div class="flex items-baseline gap-2 mt-1">
+              <span class="text-headline-md font-bold text-secondary" id="athletes-metric-ontrack">6</span>
+              <span class="text-xs text-secondary font-semibold" id="athletes-metric-ontrack-sub">85% compliant</span>
+            </div>
+          </div>
+          <div class="w-10 h-10 rounded-lg bg-secondary/10 flex items-center justify-center text-secondary">
+            <span class="material-symbols-outlined">check_circle</span>
+          </div>
+        </div>
+
+        <div class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant/30 flex items-center justify-between shadow-sm">
+          <div>
+            <span class="text-label-sm uppercase tracking-wider text-on-surface-variant font-bold">Attention Flagged</span>
+            <div class="flex items-baseline gap-2 mt-1">
+              <span class="text-headline-md font-bold text-amber-700" id="athletes-metric-attention">1</span>
+              <span class="text-xs text-amber-700 font-semibold" id="athletes-metric-attention-sub">Needs review</span>
+            </div>
+          </div>
+          <div class="w-10 h-10 rounded-lg bg-amber-50 flex items-center justify-center text-amber-700">
+            <span class="material-symbols-outlined">warning</span>
+          </div>
+        </div>
+
+        <div class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant/30 flex items-center justify-between shadow-sm">
+          <div>
+            <span class="text-label-sm uppercase tracking-wider text-on-surface-variant font-bold">Overdue Trials</span>
+            <div class="flex items-baseline gap-2 mt-1">
+              <span class="text-headline-md font-bold text-error" id="athletes-metric-overdue">0</span>
+              <span class="text-xs text-error font-semibold" id="athletes-metric-overdue-sub">&gt;30d inactivity</span>
+            </div>
+          </div>
+          <div class="w-10 h-10 rounded-lg bg-error-container/40 flex items-center justify-center text-error">
+            <span class="material-symbols-outlined">schedule</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filters & View Control Bar -->
+      <div class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant/30 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-3">
+          <!-- Search -->
+          <div class="relative w-64">
+            <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-outline">
+              <span class="material-symbols-outlined text-[18px]">search</span>
+            </span>
+            <input class="w-full h-9 pl-9 pr-3 bg-surface text-on-surface border border-outline-variant rounded-lg text-body-sm focus:border-secondary outline-none" id="athletes-page-search" placeholder="Search athlete or ID..." type="text">
+          </div>
+
+          <!-- Sport -->
+          <div class="flex items-center gap-1.5">
+            <label class="text-xs font-semibold text-on-surface-variant">Sport:</label>
+            <select class="text-xs bg-surface border border-outline-variant rounded-lg px-2.5 py-1.5 focus:border-secondary outline-none cursor-pointer" id="athletes-filter-sport">
+              <option value="all">All Sports</option>
+              <option value="Athletics">Athletics</option>
+              <option value="Badminton">Badminton</option>
+              <option value="Boxing">Boxing</option>
+              <option value="Football">Football</option>
+              <option value="Wrestling">Wrestling</option>
+            </select>
+          </div>
+
+          <!-- Status -->
+          <div class="flex items-center gap-1.5">
+            <label class="text-xs font-semibold text-on-surface-variant">Status:</label>
+            <select class="text-xs bg-surface border border-outline-variant rounded-lg px-2.5 py-1.5 focus:border-secondary outline-none cursor-pointer" id="athletes-filter-status">
+              <option value="all">All Status</option>
+              <option value="improving">Improving</option>
+              <option value="maintaining">Maintaining</option>
+              <option value="declining">Needs Attention</option>
+            </select>
+          </div>
+
+          <!-- Age Group -->
+          <div class="flex items-center gap-1.5">
+            <label class="text-xs font-semibold text-on-surface-variant">Age Group:</label>
+            <select class="text-xs bg-surface border border-outline-variant rounded-lg px-2.5 py-1.5 focus:border-secondary outline-none cursor-pointer" id="athletes-filter-age">
+              <option value="all">All Age Groups</option>
+              <option value="U-16">U-16</option>
+              <option value="U-18">U-18</option>
+              <option value="Senior">Senior</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- View Mode Switcher -->
+        <div class="flex items-center gap-1 border border-outline-variant rounded-lg p-1 bg-surface-container-low self-start lg:self-center">
+          <button class="px-2.5 py-1 rounded text-xs font-semibold bg-surface-container-lowest text-on-surface shadow-xs active" id="athletes-view-table-btn">
+            <span class="material-symbols-outlined text-[16px] align-middle">table_rows</span>
+            <span class="align-middle">Table</span>
+          </button>
+          <button class="px-2.5 py-1 rounded text-xs font-semibold text-on-surface-variant hover:text-on-surface" id="athletes-view-cards-btn">
+            <span class="material-symbols-outlined text-[16px] align-middle">grid_view</span>
+            <span class="align-middle">Cards</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Table View Container -->
+      <div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl shadow-sm overflow-hidden" id="athletes-table-view-container">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-outline-variant/30 text-label-sm font-label-sm uppercase tracking-wider text-on-surface-variant bg-surface-container-low/50">
+              <th class="py-3.5 px-4">Athlete Dossier</th>
+              <th class="py-3.5 px-4">Demographics</th>
+              <th class="py-3.5 px-4">Primary Discipline</th>
+              <th class="py-3.5 px-4">Tests Battery</th>
+              <th class="py-3.5 px-4">SAI Score</th>
+              <th class="py-3.5 px-4">Trend</th>
+              <th class="py-3.5 px-4">Readiness</th>
+              <th class="py-3.5 px-4 text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-outline-variant/20 text-body-sm" id="my-athletes-tbody">
+            <!-- Populated via app.js -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Cards View Container (Hidden by default) -->
+      <div class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="athletes-cards-view-container">
+        <!-- Populated via app.js -->
+      </div>
+
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- VIEW 3: ATHLETE PROFILE & PERFORMANCE DETAILS (DOSSIER)                 -->
+    <!-- ======================================================================= -->
+    <section class="page-view hidden p-8 space-y-6 max-w-[1600px] mx-auto" id="view-athlete-detail">
+      
+      <!-- Breadcrumb Bar -->
+      <div class="flex items-center gap-2 text-xs text-on-surface-variant">
+        <button class="text-secondary font-semibold hover:underline flex items-center gap-1" id="btn-back-to-athletes">
+          <span class="material-symbols-outlined text-sm">arrow_back</span>
+          <span>Back to My Athletes</span>
+        </button>
+        <span>•</span>
+        <span class="text-on-surface font-semibold" id="athlete-profile-breadcrumb-name">Athlete Dossier</span>
+      </div>
+
+      <!-- SECTION 1: ATHLETE HERO CARD -->
+      <div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-6 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          
+          <!-- Identity Info with Avatar -->
+          <div class="flex items-start sm:items-center gap-5">
+            <div class="w-20 h-20 rounded-2xl bg-primary-container text-on-primary flex items-center justify-center font-bold text-2xl border-2 border-outline-variant/40 shadow-sm shrink-0" id="detail-avatar">
+              AS
+            </div>
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+                <h1 class="text-headline-md font-headline-md text-on-surface font-bold tracking-tight" id="detail-name">Aarav Sharma</h1>
+                <span class="px-2.5 py-0.5 bg-surface-container text-on-surface-variant font-mono text-label-md rounded border border-outline-variant/20" id="detail-id">
+                  #ATH-4091
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-secondary-fixed/30 text-on-secondary-fixed-variant text-label-sm font-semibold border border-secondary-fixed-dim/40" id="detail-status-badge">
+                  Improving
+                </span>
+              </div>
+              <div class="flex flex-wrap items-center gap-y-1 gap-x-4 text-body-sm text-on-surface-variant">
+                <span id="detail-age">18.4 yrs (U-19 Elite)</span>
+                <span>•</span>
+                <span id="detail-sport-badge">Athletics — 100m / 200m Sprint</span>
+                <span>•</span>
+                <span>Coach: Coach Satpal Singh</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- CTAs -->
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <button class="px-3.5 py-2 bg-surface hover:bg-surface-container text-on-surface border border-outline-variant/40 rounded-lg text-xs font-semibold flex items-center gap-2 transition-colors shadow-xs" id="btn-download-athlete-report">
+              <span class="material-symbols-outlined text-[18px]">download</span>
+              <span>Download Report</span>
+            </button>
+            <button class="px-3.5 py-2 bg-surface hover:bg-surface-container text-on-surface border border-outline-variant/40 rounded-lg text-xs font-semibold flex items-center gap-2 transition-colors shadow-xs" id="btn-play-detail-video">
+              <span class="material-symbols-outlined text-[18px] text-secondary">play_circle</span>
+              <span>Play Trial Video</span>
+            </button>
+            <button class="px-4 py-2 bg-secondary text-on-secondary hover:bg-secondary/90 transition-colors rounded-lg text-xs font-semibold flex items-center gap-2 shadow-xs" id="btn-add-athlete-feedback">
+              <span class="material-symbols-outlined text-[18px]">rate_review</span>
+              <span>Provide Feedback</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 2: PERFORMANCE OVERVIEW BENTO GRID (4 KPI TILES) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- KPI 1: Composite Score -->
+        <div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-5 shadow-sm">
+          <div class="text-label-md uppercase tracking-wider text-on-surface-variant font-bold">Latest Composite Score</div>
+          <div class="my-3 flex items-baseline gap-2">
+            <span class="text-metric-xl font-metric-xl text-on-surface" id="detail-latest-score">94.2</span>
+            <span class="text-title text-on-surface-variant">/ 100</span>
+          </div>
+          <div class="text-xs text-secondary font-semibold" id="detail-overall-progress">+4.55% progression</div>
+        </div>
+
+        <!-- KPI 2: Previous Score -->
+        <div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-5 shadow-sm">
+          <div class="text-label-md uppercase tracking-wider text-on-surface-variant font-bold">Previous Assessment</div>
+          <div class="my-3 flex items-baseline gap-2">
+            <span class="text-metric-xl font-metric-xl text-on-surface" id="detail-prev-score">90.1</span>
+            <span class="text-title text-on-surface-variant">/ 100</span>
+          </div>
+          <div class="text-xs text-on-surface-variant">Baseline Trial</div>
+        </div>
+
+        <!-- KPI 3: Total Tests Completed -->
+        <div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-5 shadow-sm">
+          <div class="text-label-md uppercase tracking-wider text-on-surface-variant font-bold">Battery Trials Completed</div>
+          <div class="my-3 flex items-baseline gap-2">
+            <span class="text-metric-xl font-metric-xl text-on-surface" id="detail-test-count">16</span>
+            <span class="text-xs text-on-surface-variant">Valid Reps</span>
+          </div>
+          <div class="text-xs text-secondary font-semibold">100% protocol adherence</div>
+        </div>
+
+        <!-- KPI 4: Tier Classification -->
+        <div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-5 shadow-sm">
+          <div class="text-label-md uppercase tracking-wider text-on-surface-variant font-bold">SAI Benchmark Tier</div>
+          <div class="my-3 flex items-baseline gap-2">
+            <span class="text-metric-xl font-metric-xl text-secondary font-bold">Elite Tier</span>
+          </div>
+          <div class="text-xs text-on-surface-variant">National Talent Corridor</div>
+        </div>
+      </div>
+
+      <!-- SECTION 3: VISUALIZATIONS GRID (LINE PROGRESSION & 6-TRAIT RADAR) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        
+        <!-- Score Progression Chart -->
+        <div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-6 shadow-sm space-y-4">
+          <div>
+            <h3 class="text-headline-sm font-headline-sm text-on-surface font-bold">Score Progression History</h3>
+            <p class="text-body-sm font-body-sm text-on-surface-variant">Longitudinal score progression across recent assessment cycles</p>
+          </div>
+          <div class="relative w-full h-[280px]">
+            <canvas id="chart-athlete-history"></canvas>
+          </div>
+        </div>
+
+        <!-- Biometric Radar Chart -->
+        <div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-6 shadow-sm space-y-4">
+          <div>
+            <h3 class="text-headline-sm font-headline-sm text-on-surface font-bold">Physical Capability Radar</h3>
+            <p class="text-body-sm font-body-sm text-on-surface-variant">6-Trait motor and physiological domain index</p>
+          </div>
+          <div class="relative w-full h-[280px] flex items-center justify-center">
+            <canvas id="chart-athlete-radar"></canvas>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- SECTION 4: DIAGNOSTICS & COACH PRESCRIPTIONS -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Strengths -->
+        <div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-6 shadow-sm space-y-3">
+          <div class="flex items-center gap-2 text-secondary font-bold text-headline-sm">
+            <span class="material-symbols-outlined">verified</span>
+            <span>Biomechanical Strengths</span>
+          </div>
+          <p class="text-body-sm text-on-surface leading-relaxed" id="detail-strengths-text">
+            Exceptional sprint acceleration and first-step ground reaction force. High vertical explosive propulsion.
+          </p>
+        </div>
+
+        <!-- Areas for Improvement -->
+        <div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-6 shadow-sm space-y-3">
+          <div class="flex items-center gap-2 text-amber-700 font-bold text-headline-sm">
+            <span class="material-symbols-outlined">build</span>
+            <span>Improvement Areas &amp; Form Flags</span>
+          </div>
+          <p class="text-body-sm text-on-surface leading-relaxed" id="detail-improvements-text">
+            Slight knee valgus drift on deep eccentric squat rebound. Focus on glute medius activation and ankle dorsiflexion mobility.
+          </p>
+          <div class="pt-2 text-xs text-on-surface-variant">
+            Recent Video: <strong id="detail-video-test-name">30m Flying Sprint Trial</strong> (<span id="detail-video-date">Oct 24, 2026</span>)
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 5: ASSESSMENT SESSIONS HISTORY TABLE -->
+      <div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-6 shadow-sm space-y-4">
+        <h3 class="text-headline-sm font-headline-sm text-on-surface font-bold">Assessment Sessions Log</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-outline-variant/30 text-label-sm font-label-sm uppercase tracking-wider text-on-surface-variant">
+                <th class="py-3 px-3">Date</th>
+                <th class="py-3 px-3">Assessment Test</th>
+                <th class="py-3 px-3">Measured Value</th>
+                <th class="py-3 px-3">Performance Tier</th>
+                <th class="py-3 px-3">Verification</th>
+                <th class="py-3 px-3">Video Recording</th>
+                <th class="py-3 px-3 text-right">Review</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant/20 text-body-sm" id="detail-assessments-tbody">
+              <!-- Dynamically populated via app.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- VIEW 4: PERFORMANCE ANALYTICS & COHORT BENCHMARKS                       -->
+    <!-- ======================================================================= -->
+    <section class="page-view hidden p-8 space-y-6 max-w-[1600px] mx-auto" id="view-analytics">
+      <div>
+        <h1 class="text-headline-md font-headline-md text-on-surface font-bold tracking-tight">Performance Analytics</h1>
+        <p class="text-body-md font-body-md text-on-surface-variant mt-1">
+          Squad-level analytics, percentile distribution curves, and battery performance matrices.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Percentiles Curve -->
+        <div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-6 shadow-sm space-y-4">
+          <h3 class="text-headline-sm font-bold text-on-surface">Cohort Percentile Distribution</h3>
+          <p class="text-xs text-on-surface-variant">Distribution of squad across national percentile brackets</p>
+          <div class="relative w-full h-[280px]">
+            <canvas id="chart-analytics-percentiles"></canvas>
+          </div>
+        </div>
+
+        <!-- Category Radar -->
+        <div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-6 shadow-sm space-y-4">
+          <h3 class="text-headline-sm font-bold text-on-surface">Domain Balance Across Sports</h3>
+          <p class="text-xs text-on-surface-variant">Cohort average across Speed, Power, Agility, Strength, Endurance, Mobility</p>
+          <div class="relative w-full h-[280px] flex items-center justify-center">
+            <canvas id="chart-analytics-categories"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- VIEW 5: SPORTS RECOMMENDATIONS & TALENT IDENTIFICATION                 -->
+    <!-- ======================================================================= -->
+    <section class="page-view hidden p-8 space-y-6 max-w-[1600px] mx-auto" id="view-recommendations">
+      
+      <!-- Header -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2.5">
+            <h1 class="text-headline-md font-headline-md text-on-surface font-bold tracking-tight">Sports Recommendations</h1>
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-surface-container-high text-on-tertiary-fixed-variant border border-surface-variant font-semibold">
+              <span class="material-symbols-outlined text-[13px]">smart_toy</span>
+              AI Algorithm v2.4
+            </span>
+          </div>
+          <p class="text-body-md font-body-md text-on-surface-variant mt-0.5">
+            AI-generated sports suitability modeling, biometric talent matching, and coach advisory notes.
+          </p>
+        </div>
+      </div>
+
+      <!-- AI Disclaimer Banner -->
+      <div class="rounded-xl border border-secondary/20 bg-secondary/5 p-3.5 flex items-start gap-3">
+        <span class="material-symbols-outlined text-secondary text-[20px] mt-0.5 shrink-0">info</span>
+        <div class="text-body-sm text-on-surface-variant leading-relaxed">
+          <strong class="font-semibold text-secondary">AI Suitability Disclosure:</strong>
+          AI-generated suitability scores are algorithmic models derived from physical battery trials, motor proficiency, and kinematic indicators. They provide talent discovery insights and do not replace coach qualitative judgment.
+        </div>
+      </div>
+
+      <!-- 4 KPI Summary Tiles -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-surface-container-lowest rounded-xl p-5 border border-outline-variant/30 shadow-sm">
+          <span class="text-label-md uppercase tracking-wider text-on-surface-variant font-bold">Total Recommendations</span>
+          <div class="text-metric-xl font-metric-xl text-on-surface mt-2">12</div>
+          <div class="text-xs text-on-surface-variant mt-1">Across assigned squad members</div>
+        </div>
+
+        <div class="bg-surface-container-lowest rounded-xl p-5 border border-outline-variant/30 shadow-sm">
+          <span class="text-label-md uppercase tracking-wider text-on-surface-variant font-bold">High Suitability Matches</span>
+          <div class="text-metric-xl font-metric-xl text-emerald-600 mt-2">8</div>
+          <div class="text-xs text-emerald-700 font-semibold mt-1">&ge; 85% match confidence</div>
+        </div>
+
+        <div class="bg-surface-container-lowest rounded-xl p-5 border border-outline-variant/30 shadow-sm">
+          <span class="text-label-md uppercase tracking-wider text-on-surface-variant font-bold">Cross-Sport Pivots</span>
+          <div class="text-metric-xl font-metric-xl text-amber-700 mt-2">3</div>
+          <div class="text-xs text-amber-800 font-semibold mt-1">High potential transfer</div>
+        </div>
+
+        <div class="bg-surface-container-lowest rounded-xl p-5 border border-outline-variant/30 shadow-sm">
+          <span class="text-label-md uppercase tracking-wider text-on-surface-variant font-bold">Coach Endorsed</span>
+          <div class="text-metric-xl font-metric-xl text-secondary mt-2">9 <span class="text-sm font-normal text-on-surface-variant">/ 12</span></div>
+          <div class="text-xs text-on-surface-variant mt-1">3 Pending Coach Review</div>
+        </div>
+      </div>
+
+      <!-- Recommendations Cards Container -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="recommendations-container">
+        <!-- Populated via app.js -->
+      </div>
+
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- VIEW 6: ASSESSMENT HISTORY & TELEMETRY LOG                              -->
+    <!-- ======================================================================= -->
+    <section class="page-view hidden p-8 space-y-6 max-w-[1600px] mx-auto" id="view-history">
+      
+      <!-- Breadcrumbs & Title Anchor -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h1 class="text-headline-lg font-headline-lg text-on-surface font-bold tracking-tight">Assessment History &amp; Telemetry Log</h1>
+          <p class="text-body-md font-body-md text-on-surface-variant mt-0.5">High-speed optical timings, dual force plate metrics, and verified AI kinematic protocols.</p>
+        </div>
+      </div>
+
+      <!-- Filter Controls & Query Toolbar -->
+      <div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-4 shadow-sm flex flex-wrap items-center gap-3">
+        <div class="relative w-72">
+          <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-outline">
+            <span class="material-symbols-outlined text-[18px]">search</span>
+          </span>
+          <input class="w-full h-9 pl-9 pr-3 bg-surface text-on-surface border border-outline-variant rounded-lg text-body-sm focus:border-secondary outline-none" id="history-search" placeholder="Search athlete or test..." type="text">
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <label class="text-xs font-semibold text-on-surface-variant">Sport:</label>
+          <select class="text-xs bg-surface border border-outline-variant rounded-lg px-2.5 py-1.5 focus:border-secondary outline-none cursor-pointer" id="history-sport-filter">
+            <option value="all">All Sports</option>
+            <option value="Athletics">Athletics</option>
+            <option value="Badminton">Badminton</option>
+            <option value="Boxing">Boxing</option>
+            <option value="Football">Football</option>
+            <option value="Wrestling">Wrestling</option>
+          </select>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <label class="text-xs font-semibold text-on-surface-variant">Battery Test:</label>
+          <select class="text-xs bg-surface border border-outline-variant rounded-lg px-2.5 py-1.5 focus:border-secondary outline-none cursor-pointer" id="history-test-filter">
+            <option value="all">All Tests</option>
+            <option value="thirtyMeterSprint">30m Sprint</option>
+            <option value="verticalJump">Vertical Jump</option>
+            <option value="squats">Deep Squats</option>
+            <option value="pushUps">Push-ups</option>
+            <option value="shuttleRun">Shuttle Run</option>
+            <option value="standingBroadJump">Broad Jump</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Master Assessments History Table -->
+      <div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl shadow-sm overflow-hidden">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-outline-variant/30 text-label-sm font-label-sm uppercase tracking-wider text-on-surface-variant bg-surface-container-low/50">
+              <th class="py-3 px-3">Date</th>
+              <th class="py-3 px-3">Athlete</th>
+              <th class="py-3 px-3">Sport</th>
+              <th class="py-3 px-3">Battery Test</th>
+              <th class="py-3 px-3">Score</th>
+              <th class="py-3 px-3">SAI Tier</th>
+              <th class="py-3 px-3">Verification</th>
+              <th class="py-3 px-3">Video</th>
+              <th class="py-3 px-3 text-right">Review</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-outline-variant/20 text-body-sm" id="history-master-tbody">
+            <!-- Dynamically populated via app.js -->
+          </tbody>
+        </table>
+      </div>
+
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- VIEW 7: SPORTS DIRECTORY & BATTERY SPECIFICATIONS                       -->
+    <!-- ======================================================================= -->
+    <section class="page-view hidden p-8 space-y-6 max-w-[1600px] mx-auto" id="view-sports-directory">
+      
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h1 class="text-headline-lg font-headline-lg text-on-surface font-bold tracking-tight">Sports Directory</h1>
+          <p class="text-body-md font-body-md text-on-surface-variant mt-0.5">
+            Authoritative SAI Olympic sports talent directories and required assessment batteries.
+          </p>
+        </div>
+        <div class="w-72">
+          <input class="w-full h-9 px-3 bg-surface text-on-surface border border-outline-variant rounded-lg text-body-sm focus:border-secondary outline-none" id="sports-dir-search" placeholder="Search sport or category..." type="text">
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="sports-directory-container">
+        <!-- Populated via app.js -->
+      </div>
+
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- VIEW 8: ASSESSMENT DIRECTORY & PROTOCOLS                                -->
+    <!-- ======================================================================= -->
+    <section class="page-view hidden p-8 space-y-6 max-w-[1600px] mx-auto" id="view-assessment-directory">
+      
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h1 class="text-headline-lg font-headline-lg text-on-surface font-bold tracking-tight">Assessment Directory</h1>
+          <p class="text-body-md font-body-md text-on-surface-variant mt-0.5">
+            SAI standard assessment battery definitions, elite benchmark thresholds, and AI computer vision methodologies.
+          </p>
+        </div>
+        <div class="w-64">
+          <select class="w-full h-9 px-3 bg-surface text-on-surface border border-outline-variant rounded-lg text-body-sm focus:border-secondary outline-none cursor-pointer" id="assessment-category-filter">
+            <option value="all">All Domains</option>
+            <option value="Speed">Speed &amp; Acceleration</option>
+            <option value="Power">Explosive Power</option>
+            <option value="Agility">Agility &amp; Change of Direction</option>
+            <option value="Strength">Muscular Strength &amp; Endurance</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="assessment-directory-container">
+        <!-- Populated via app.js -->
+      </div>
+
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- VIEW 9: FEEDBACK & QUALITATIVE REVIEWS WORKSPACE                        -->
+    <!-- ======================================================================= -->
+    <section class="page-view hidden p-8 space-y-6 max-w-[1600px] mx-auto" id="view-feedback">
+      
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-outline-variant/30 pb-5">
+        <div>
+          <h1 class="text-headline-lg font-headline-lg text-on-surface font-bold tracking-tight">Feedback &amp; Qualitative Reviews</h1>
+          <p class="text-body-md font-body-md text-on-surface-variant mt-1">
+            Coach observations, biomechanical peer reviews, and prescribed training interventions.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        
+        <!-- Left 2 Cols: Submit Form -->
+        <div class="lg:col-span-2 bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-6 shadow-sm space-y-4">
+          <h3 class="text-headline-sm font-bold text-on-surface">Publish Coaching Evaluation</h3>
+          <form class="space-y-4" id="coach-feedback-form">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-on-surface-variant mb-1">Select Athlete *</label>
+                <select class="w-full bg-surface border border-outline-variant rounded-lg px-3 py-2 text-body-sm focus:border-secondary outline-none" id="feedback-athlete-select" required>
+                  <option value="">-- Choose Athlete --</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-on-surface-variant mb-1">Assessment Trial</label>
+                <select class="w-full bg-surface border border-outline-variant rounded-lg px-3 py-2 text-body-sm focus:border-secondary outline-none" id="feedback-test-select">
+                  <option value="">30m Flying Sprint</option>
+                  <option value="">Vertical Jump Test</option>
+                  <option value="">Deep Squat Kinematics</option>
+                  <option value="">Push-up Cadence Test</option>
+                  <option value="">5-10-5 Shuttle Run</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-on-surface-variant mb-1">Evaluation Date</label>
+                <input class="w-full bg-surface border border-outline-variant rounded-lg px-3 py-2 text-body-sm focus:border-secondary outline-none" id="feedback-date" type="date">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-on-surface-variant mb-1">Next Follow-up Date</label>
+                <input class="w-full bg-surface border border-outline-variant rounded-lg px-3 py-2 text-body-sm focus:border-secondary outline-none" id="feedback-followup" type="date">
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-on-surface-variant mb-1">Biomechanical Strengths</label>
+              <textarea class="w-full bg-surface border border-outline-variant rounded-lg p-3 text-body-sm focus:border-secondary outline-none" id="feedback-strengths" rows="2" placeholder="Key technical proficiencies, power output, posture..."></textarea>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-on-surface-variant mb-1">Areas for Improvement / Kinematic Flags</label>
+              <textarea class="w-full bg-surface border border-outline-variant rounded-lg p-3 text-body-sm focus:border-secondary outline-none" id="feedback-improvements" rows="2" placeholder="Form compensations, fatigue cues, joint alignment..."></textarea>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-on-surface-variant mb-1">Actionable Coaching Prescription *</label>
+              <textarea class="w-full bg-surface border border-outline-variant rounded-lg p-3 text-body-sm focus:border-secondary outline-none" id="feedback-actionable" rows="3" placeholder="Targeted drill sequence, load adjustments, mobility protocol..." required></textarea>
+            </div>
+
+            <div class="flex items-center justify-between pt-2">
+              <div class="w-48">
+                <select class="w-full bg-surface border border-outline-variant rounded-lg px-2.5 py-1.5 text-xs font-semibold focus:border-secondary outline-none" id="feedback-status">
+                  <option value="published">Status: Published</option>
+                  <option value="draft">Status: Draft</option>
+                </select>
+              </div>
+              <button class="bg-secondary hover:bg-secondary/90 text-on-secondary px-6 py-2.5 rounded-lg text-body-sm font-semibold shadow-sm transition-colors" type="submit">
+                Publish &amp; Sync Feedback
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Right 1 Col: Published History -->
+        <div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-6 shadow-sm space-y-4">
+          <h3 class="text-headline-sm font-bold text-on-surface">Recent Feedback History</h3>
+          <div class="space-y-3 overflow-y-auto max-h-[560px] pr-1" id="feedback-history-container">
+            <!-- Populated via app.js -->
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- VIEW 10: COACH PROFILE & CREDENTIALS                                    -->
+    <!-- ======================================================================= -->
+    <section class="page-view hidden p-8 space-y-6 max-w-[1600px] mx-auto" id="view-profile">
+      
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-outline-variant/30 pb-6">
+        <div>
+          <div class="flex items-center gap-3">
+            <h1 class="text-headline-lg font-headline-lg text-on-surface font-bold tracking-tight">Coach Profile &amp; Credentials</h1>
+            <span class="px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-secondary/10 text-secondary border border-secondary/20 font-semibold">
+              Level-4 Master Lead
+            </span>
+          </div>
+          <p class="text-body-md font-body-md text-on-surface-variant mt-1">Official sports scientist and coach profile, certified assessment accreditations, and squad management authorization.</p>
+        </div>
+        <div>
+          <button class="px-4 py-2 bg-on-surface text-on-primary hover:bg-primary-container rounded-lg text-body-sm font-semibold flex items-center gap-2 shadow-xs transition-colors" id="btn-edit-coach-profile">
+            <span class="material-symbols-outlined text-[18px]">edit</span>
+            <span>Edit Profile</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Coach Identity Card -->
+      <div class="bg-surface-container-lowest border border-outline-variant/40 rounded-xl p-6 shadow-xs">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="flex items-start sm:items-center gap-5">
+            <div class="w-24 h-24 rounded-2xl bg-primary-container text-on-primary flex items-center justify-center font-bold text-3xl border-2 border-surface-container-high shadow-sm">
+              SS
+            </div>
+            <div class="space-y-1">
+              <h2 class="text-headline-md font-bold text-on-surface" id="profile-coach-name">Coach Satpal Singh</h2>
+              <p class="text-body-lg text-secondary font-semibold">Head Track &amp; Field Lead Biomechanist</p>
+              <div class="flex flex-wrap items-center gap-4 text-xs text-on-surface-variant pt-1">
+                <span>ID: COACH-IND-8842-SAI</span>
+                <span>•</span>
+                <span>Affiliation: National Sports Institute &amp; SAI High-Performance Center</span>
+              </div>
+            </div>
+          </div>
+          <div class="border-t lg:border-t-0 lg:border-l border-outline-variant/30 pt-4 lg:pt-0 lg:pl-6 space-y-1">
+            <span class="text-xs uppercase font-bold text-on-surface-variant">System Access Tier</span>
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container text-on-surface font-semibold text-xs">
+              <span class="material-symbols-outlined text-secondary text-sm">admin_panel_settings</span>
+              <span>Master Evaluator &amp; Senior Sign-off Authority</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6 pt-6 border-t border-outline-variant/20">
+          <div class="p-4 bg-surface rounded-xl border border-outline-variant/30">
+            <span class="text-xs uppercase font-bold text-on-surface-variant">Assigned Squad</span>
+            <div class="text-metric-xl font-bold text-on-surface mt-1">7 Athletes</div>
+            <p class="text-xs text-on-surface-variant mt-0.5">Sprints &amp; Field Events</p>
+          </div>
+          <div class="p-4 bg-surface rounded-xl border border-outline-variant/30">
+            <span class="text-xs uppercase font-bold text-on-surface-variant">Trials Logged</span>
+            <div class="text-metric-xl font-bold text-on-surface mt-1">119 Trials</div>
+            <p class="text-xs text-on-surface-variant mt-0.5">Verified Biomechanics Sets</p>
+          </div>
+          <div class="p-4 bg-surface rounded-xl border border-outline-variant/30">
+            <span class="text-xs uppercase font-bold text-on-surface-variant">Cohort Progression</span>
+            <div class="text-metric-xl font-bold text-secondary mt-1">+8.4%</div>
+            <p class="text-xs text-on-surface-variant mt-0.5">MoM Velocity &amp; Force Index</p>
+          </div>
+          <div class="p-4 bg-surface rounded-xl border border-outline-variant/30">
+            <span class="text-xs uppercase font-bold text-on-surface-variant">Accreditation</span>
+            <div class="text-metric-xl font-bold text-on-surface mt-1">SAI / TOPS</div>
+            <p class="text-xs text-on-surface-variant mt-0.5">National Level Evaluator</p>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ========================================================================= -->
+  <!-- MODALS & OVERLAYS                                                         -->
+  <!-- ========================================================================= -->
+
+  <!-- Video Playback Modal -->
+  <div class="modal-overlay" id="video-modal">
+    <div class="bg-surface-container-lowest rounded-2xl shadow-2xl border border-outline-variant/40 max-w-2xl w-full p-6 space-y-4 m-4">
+      <div class="flex items-center justify-between pb-3 border-b border-outline-variant/30">
+        <h3 class="font-bold text-headline-sm text-on-surface" id="video-modal-title">Optical Verification Trial</h3>
+        <button class="p-1.5 rounded-lg hover:bg-surface-container text-on-surface-variant" id="btn-close-video-modal">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <div class="bg-primary-container rounded-xl aspect-video flex flex-col items-center justify-center text-on-primary p-4 relative overflow-hidden">
+        <div id="modal-video-player" class="absolute inset-0"></div>
+        <span id="modal-video-status" class="material-symbols-outlined text-6xl text-secondary animate-pulse mb-3">play_circle</span>
+        <div class="font-bold text-base" id="modal-video-test-name">30m Flying Sprint</div>
+        <div class="text-xs text-on-primary-container mt-1" id="modal-video-score">Score: 3.84s (98th Percentile)</div>
+        <div class="absolute bottom-3 left-3 bg-black/60 px-2 py-1 rounded text-[10px] font-mono text-emerald-400">
+          ✓ BlazePose Kinematics Synchronized • 30 FPS
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Feedback Modal -->
+  <div class="modal-overlay" id="quick-feedback-modal">
+    <div class="bg-surface-container-lowest rounded-2xl shadow-2xl border border-outline-variant/40 max-w-md w-full p-6 space-y-4 m-4">
+      <div class="flex items-center justify-between pb-3 border-b border-outline-variant/30">
+        <h3 class="font-bold text-headline-sm text-on-surface">Quick Observation</h3>
+        <button class="p-1.5 rounded-lg hover:bg-surface-container text-on-surface-variant" id="btn-close-quick-feedback">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-on-surface-variant mb-1">Athlete</label>
+        <div class="font-bold text-on-surface text-body-md" id="quick-feedback-athlete-name">Aarav Sharma</div>
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-on-surface-variant mb-1">Observation Note</label>
+        <textarea class="w-full bg-surface border border-outline-variant rounded-lg p-3 text-body-sm focus:border-secondary outline-none" id="quick-feedback-text" rows="3" placeholder="Enter coaching note..."></textarea>
+      </div>
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button class="px-3 py-1.5 border border-outline-variant rounded-lg text-xs font-semibold hover:bg-surface-container" id="btn-cancel-quick-feedback">Cancel</button>
+        <button class="px-4 py-1.5 bg-secondary text-on-secondary rounded-lg text-xs font-semibold hover:bg-secondary/90 shadow-sm" id="btn-submit-quick-feedback">Save Note</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Toast Notification Container -->
+  <div class="fixed bottom-6 right-6 flex flex-col gap-2 z-50 pointer-events-none" id="toast-container"></div>
+
+  <!-- Core Dashboard Logic & Live API Sync -->
+  <script src="app.js?v=20261224s"></script>
+</body>
+</html>

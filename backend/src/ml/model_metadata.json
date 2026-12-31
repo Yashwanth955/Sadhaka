@@ -1,0 +1,17 @@
+{
+  "modelStatus": "not_trained",
+  "modelType": "RandomForestClassifier (Planned)",
+  "trainedAt": null,
+  "datasetSize": 0,
+  "minimumRequiredSample": 200,
+  "activeEngine": "provisional_rules",
+  "reason": "Genuine labelled dataset not found at C:\\project\\Sports AI\\backend\\src\\ml\\data\\genuine_athlete_outcomes.json.",
+  "disclaimer": "Sports AI strictly prohibits fabricating synthetic records as training data. Real trial outcomes must be collected through coach portal evaluations.",
+  "safeguards": [
+    "Athlete-separated GroupKFold splitting by athlete_id",
+    "Baseline comparison with Dummy & LogisticRegression",
+    "Class weighting for severe class imbalance",
+    "Probability calibration via CalibratedClassifierCV",
+    "Subgroup evaluation stratified by sex and age categories"
+  ]
+}

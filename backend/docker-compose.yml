@@ -1,0 +1,67 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: sports_ai_staging_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-sports_ai_staging}
+      POSTGRES_USER: ${POSTGRES_USER:-sports_staging_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env or environment}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      # Bound strictly to 127.0.0.1 to prevent public exposure
+      - "127.0.0.1:5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-sports_staging_user} -d ${POSTGRES_DB:-sports_ai_staging}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - sports_ai_internal_net
+
+  backend:
+    build:
+      context: ..
+      dockerfile: backend/Dockerfile
+    container_name: sports_ai_staging_backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      ENVIRONMENT: ${ENVIRONMENT:-staging}
+      PROJECT_NAME: "Sports AI Backend (Staging)"
+      VERSION: "1.0.0"
+      DATABASE_URL: postgresql://${POSTGRES_USER:-sports_staging_user}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set}@postgres:5432/${POSTGRES_DB:-sports_ai_staging}
+      AUTH_SECRET_KEY: ${AUTH_SECRET_KEY:?AUTH_SECRET_KEY must be set (>= 32 random chars)}
+      JWT_EXPIRE_MINUTES: ${JWT_EXPIRE_MINUTES:-120}
+      DEV_AUTH_BYPASS: "false"
+      ENABLE_DEMO_SEEDING: "false"
+      FIREBASE_PROJECT_ID: ${FIREBASE_PROJECT_ID:-sadhaka-26}
+      FIREBASE_CREDENTIALS_PATH: ${FIREBASE_CREDENTIALS_PATH:-/app/secrets/firebase-service-account.json}
+      CORS_ORIGINS: ${CORS_ORIGINS:-["http://localhost:8000","http://127.0.0.1:8000"]}
+      MEDIA_DIR: /app/media
+    volumes:
+      - media_data:/app/media
+      - ${FIREBASE_SERVICE_ACCOUNT_HOST_PATH:-./secrets}:/app/secrets:ro
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/v1/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+    networks:
+      - sports_ai_internal_net
+
+volumes:
+  postgres_data:
+    name: sports_ai_staging_pgdata
+  media_data:
+    name: sports_ai_staging_media
+
+networks:
+  sports_ai_internal_net:
+    name: sports_ai_staging_network
+    driver: bridge

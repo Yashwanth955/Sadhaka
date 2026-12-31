@@ -1,0 +1,91 @@
+# Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
+
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Expo & Bundles
+.expo/
+.expo-shared/
+dist/
+dist_test/
+web-build/
+expo-env.d.ts
+*.hbc
+*.hbc.map
+*.bundle
+
+# Native & Android Builds
+.kotlin/
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+/ios
+/android
+
+# Metro
+.metro-health-check*
+
+# Logs & Debugging
+*.log
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+
+# IDEs & Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*.sublime-project
+*.sublime-workspace
+
+# OS Files
+.DS_Store
+*.pem
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Local Environment & Secrets
+.env
+.env*.local
+.env.development
+.env.production
+google-services.json
+GoogleService-Info.plist
+*firebase-admin*.json
+*service-account*.json
+credentials.json
+.eas/
+
+# Unused / Archived / Orphan Model Copies (runtime uses models/json/tcn_weights.json + assets/models/pose_landmarker_lite.task)
+test_models/
+assets/models/tcn_weights.json
+models/onnx/
+models/pytorch/
+models/tflite/
+
+# TypeScript
+*.tsbuildinfo
+
+# SQLite & Databases
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+sports_ai.db
+sports_ai_kinetic.db*
+
+# Temporary Artifacts & Reports
+scratch/
+stitch/
+.stitch/
+*.tmp
+*.bak

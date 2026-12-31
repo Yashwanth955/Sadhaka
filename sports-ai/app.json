@@ -1,0 +1,66 @@
+{
+  "expo": {
+    "name": "sadhaka",
+    "slug": "sadhaka",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "platforms": [
+      "ios",
+      "android"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.anonymous.sportsai",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Sports AI needs camera access for real-time pose detection during fitness assessments.",
+        "NSMicrophoneUsageDescription": "Sports AI may use the microphone for recording assessment sessions."
+      }
+    },
+    "android": {
+      "permissions": [
+        "android.permission.CAMERA"
+      ],
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "package": "com.anonymous.sportsai",
+      "googleServicesFile": "./google-services.json"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-font",
+      "expo-dev-client",
+      [
+        "react-native-vision-camera",
+        {
+          "cameraPermissionText": "Sports AI needs camera access for real-time pose detection during fitness assessments.",
+          "enableMicrophonePermission": false,
+          "enableFrameProcessors": true
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "backgroundColor": "#0A0F1D",
+          "imageWidth": 180,
+          "resizeMode": "contain"
+        }
+      ],
+      "@react-native-google-signin/google-signin"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "389a0336-c829-41e9-a887-522ce240a7ba"
+      }
+    },
+    "owner": "candie95"
+  }
+}

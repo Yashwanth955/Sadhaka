@@ -1,0 +1,1609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Saadhaka Sports AI — National Admin Portal</title>
+  <meta name="description" content="Saadhaka Sports AI Talent Assessment Platform National Admin Dashboard. Platform-wide athlete and coach management, verification monitoring, AI recommendations, and reports.">
+  <link rel="icon" type="image/png" href="favicon.png">
+
+  <!-- Material Symbols Outlined font -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS v3 with Plugins -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="tailwind-config.js"></script>
+
+  <!-- Chart.js for High-Fidelity Sports Analytics Visualizations -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <!-- Custom Stylesheet (Shared with Coach Dashboard) -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-background text-on-surface antialiased min-h-screen flex flex-col font-body-md text-body-md selection:bg-secondary-fixed selection:text-on-secondary-fixed">
+
+  <!-- ========================================================================= -->
+  <!-- MOBILE BACKDROP                                                           -->
+  <!-- ========================================================================= -->
+  <div class="fixed inset-0 bg-primary/50 backdrop-blur-sm z-30 hidden transition-opacity md:hidden" id="mobile-backdrop"></div>
+
+  <!-- ========================================================================= -->
+  <!-- ADMIN SIDEBAR (Exact design match with Coach Dashboard)                   -->
+  <!-- ========================================================================= -->
+  <aside class="fixed top-0 bottom-0 left-0 w-64 flex flex-col z-40 bg-primary-container border-r border-outline-variant/20 text-on-primary select-none transition-all duration-200" id="sidebar">
+    <div class="h-full flex flex-col justify-between py-6 px-4 overflow-y-auto">
+      
+      <!-- Top Branding & Navigation -->
+      <div class="flex flex-col gap-6">
+        <!-- Brand Header -->
+        <div class="flex items-center justify-between px-2">
+          <div class="flex items-center gap-3">
+            <img src="logo.png" alt="Saadhaka Logo" class="w-10 h-10 rounded-lg object-cover shadow-sm" />
+            <div class="flex flex-col">
+              <span class="text-headline-sm font-headline-sm font-bold text-on-primary tracking-tight">Saadhaka AI</span>
+              <span class="text-[10px] uppercase font-bold text-secondary-fixed tracking-wider">Admin Portal</span>
+            </div>
+          </div>
+          <button class="md:hidden p-1.5 rounded-lg text-on-primary-container hover:text-on-primary" id="sidebar-toggle-btn" aria-label="Toggle Navigation">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+
+        <!-- Portal Switcher Quick Button -->
+        <a href="/coach/" class="w-full bg-secondary hover:bg-secondary/90 text-on-secondary py-2.5 px-3 rounded-lg flex items-center justify-center gap-2 font-title text-title shadow-sm transition-colors duration-150" id="btn-switch-coach">
+          <span class="material-symbols-outlined text-[20px]">sports</span>
+          <span>Coach Dashboard</span>
+        </a>
+
+        <!-- 12 Admin Navigation Tabs -->
+        <nav class="flex flex-col gap-1" id="admin-nav">
+          <!-- 1. Overview -->
+          <button class="nav-item active w-full text-left bg-secondary/20 text-secondary-fixed border-l-2 border-secondary-fixed font-semibold px-3 py-2 rounded-lg flex items-center gap-3 transition-colors duration-150" data-page="overview" id="nav-overview">
+            <span class="material-symbols-outlined text-[20px]">dashboard</span>
+            <span class="text-body-md font-body-md">Overview</span>
+          </button>
+
+          <!-- 2. Athletes -->
+          <button class="nav-item w-full text-left text-on-primary-container hover:text-on-primary hover:bg-on-primary-fixed-variant/40 px-3 py-2 rounded-lg flex items-center justify-between font-normal transition-colors duration-150" data-page="athletes" id="nav-athletes">
+            <div class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px]">groups</span>
+              <span class="text-body-md font-body-md">Athletes</span>
+            </div>
+            <span class="px-2 py-0.5 text-xs font-bold rounded-full bg-surface-container-high text-on-surface" id="nav-athletes-badge">--</span>
+          </button>
+
+          <!-- 3. Coaches -->
+          <button class="nav-item w-full text-left text-on-primary-container hover:text-on-primary hover:bg-on-primary-fixed-variant/40 px-3 py-2 rounded-lg flex items-center justify-between font-normal transition-colors duration-150" data-page="coaches" id="nav-coaches">
+            <div class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px]">sports_handball</span>
+              <span class="text-body-md font-body-md">Coaches</span>
+            </div>
+            <span class="px-2 py-0.5 text-xs font-bold rounded-full bg-surface-container-high text-on-surface" id="nav-coaches-badge">--</span>
+          </button>
+
+          <!-- 4. Sports Assessments -->
+          <button class="nav-item w-full text-left text-on-primary-container hover:text-on-primary hover:bg-on-primary-fixed-variant/40 px-3 py-2 rounded-lg flex items-center justify-between font-normal transition-colors duration-150" data-page="assessments" id="nav-assessments">
+            <div class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px]">fact_check</span>
+              <span class="text-body-md font-body-md">Sports Assessments</span>
+            </div>
+            <span class="px-2 py-0.5 text-xs font-bold rounded-full bg-amber-500/20 text-amber-300" id="nav-pending-badge">--</span>
+          </button>
+
+          <!-- 5. Assessment Results -->
+          <button class="nav-item w-full text-left text-on-primary-container hover:text-on-primary hover:bg-on-primary-fixed-variant/40 px-3 py-2 rounded-lg flex items-center gap-3 font-normal transition-colors duration-150" data-page="results" id="nav-results">
+            <span class="material-symbols-outlined text-[20px]">analytics</span>
+            <span class="text-body-md font-body-md">Assessment Results</span>
+          </button>
+
+          <!-- 6. Sports Recommendations -->
+          <button class="nav-item w-full text-left text-on-primary-container hover:text-on-primary hover:bg-on-primary-fixed-variant/40 px-3 py-2 rounded-lg flex items-center gap-3 font-normal transition-colors duration-150" data-page="recommendations" id="nav-recommendations">
+            <span class="material-symbols-outlined text-[20px]">recommend</span>
+            <span class="text-body-md font-body-md">Sports Recommendations</span>
+          </button>
+
+          <!-- 7. Sports Categories -->
+          <button class="nav-item w-full text-left text-on-primary-container hover:text-on-primary hover:bg-on-primary-fixed-variant/40 px-3 py-2 rounded-lg flex items-center gap-3 font-normal transition-colors duration-150" data-page="categories" id="nav-categories">
+            <span class="material-symbols-outlined text-[20px]">category</span>
+            <span class="text-body-md font-body-md">Sports Categories</span>
+          </button>
+
+          <!-- 8. Reports and Analytics -->
+          <button class="nav-item w-full text-left text-on-primary-container hover:text-on-primary hover:bg-on-primary-fixed-variant/40 px-3 py-2 rounded-lg flex items-center gap-3 font-normal transition-colors duration-150" data-page="reports" id="nav-reports">
+            <span class="material-symbols-outlined text-[20px]">download_for_offline</span>
+            <span class="text-body-md font-body-md">Reports &amp; Analytics</span>
+          </button>
+
+          <!-- 9. Notifications -->
+          <button class="nav-item w-full text-left text-on-primary-container hover:text-on-primary hover:bg-on-primary-fixed-variant/40 px-3 py-2 rounded-lg flex items-center justify-between font-normal transition-colors duration-150" data-page="notifications" id="nav-notifications">
+            <div class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px]">notifications</span>
+              <span class="text-body-md font-body-md">Notifications</span>
+            </div>
+            <span class="w-2 h-2 rounded-full bg-secondary-fixed" id="nav-notif-dot"></span>
+          </button>
+
+          <!-- 10. User Management -->
+          <button class="nav-item w-full text-left text-on-primary-container hover:text-on-primary hover:bg-on-primary-fixed-variant/40 px-3 py-2 rounded-lg flex items-center gap-3 font-normal transition-colors duration-150" data-page="users" id="nav-users">
+            <span class="material-symbols-outlined text-[20px]">manage_accounts</span>
+            <span class="text-body-md font-body-md">User Management</span>
+          </button>
+
+          <!-- 11. System Settings -->
+          <button class="nav-item w-full text-left text-on-primary-container hover:text-on-primary hover:bg-on-primary-fixed-variant/40 px-3 py-2 rounded-lg flex items-center gap-3 font-normal transition-colors duration-150" data-page="settings" id="nav-settings">
+            <span class="material-symbols-outlined text-[20px]">settings</span>
+            <span class="text-body-md font-body-md">System Settings</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Footer Section: Admin Identity & Logout (Item 12) -->
+      <div class="flex flex-col gap-1 border-t border-outline-variant/20 pt-4">
+        <div class="flex items-center gap-3 px-3 py-2">
+          <div class="w-8 h-8 rounded-full bg-secondary flex items-center justify-center font-bold text-on-secondary text-xs" id="admin-user-avatar">AD</div>
+          <div class="flex flex-col overflow-hidden">
+            <span class="text-body-sm font-semibold truncate text-on-primary" id="admin-user-name">Director SAI</span>
+            <span class="text-[11px] text-on-primary-container truncate" id="admin-user-role">Super Admin</span>
+          </div>
+        </div>
+        <button class="w-full text-left text-on-primary-container hover:text-error-container hover:bg-on-primary-fixed-variant/40 px-3 py-2 rounded-lg flex items-center gap-3 font-normal transition-colors duration-150" id="btn-logout">
+          <span class="material-symbols-outlined text-[20px]">logout</span>
+          <span class="text-body-md font-body-md">Logout</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ========================================================================= -->
+  <!-- TOP NAVBAR                                                                -->
+  <!-- ========================================================================= -->
+  <header class="sticky top-0 z-30 w-full pl-64 shadow-sm bg-surface-container-lowest border-b border-outline-variant/40" id="header">
+    <div class="flex justify-between items-center w-full px-8 py-3.5 bg-surface-container-lowest">
+      
+      <!-- Left: Title, Subtitle & Global Search -->
+      <div class="flex items-center gap-6">
+        <button class="md:hidden p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low" id="menu-mobile-btn" aria-label="Open Mobile Menu">
+          <span class="material-symbols-outlined text-[24px]">menu</span>
+        </button>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-headline-sm font-headline-sm font-bold text-on-surface" id="header-page-title">National Admin Overview</h1>
+            <span class="inline-flex items-center px-2 py-0.5 rounded text-label-sm font-label-sm bg-secondary-container text-on-secondary-container font-semibold">
+              Live National Database
+            </span>
+          </div>
+          <p class="text-body-sm font-body-sm text-on-surface-variant" id="header-page-subtitle">Platform-wide talent pipeline monitoring and system controls.</p>
+        </div>
+
+        <!-- Global Search Input -->
+        <div class="relative hidden lg:block w-72">
+          <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-outline">
+            <span class="material-symbols-outlined text-[18px]">search</span>
+          </span>
+          <input class="w-full h-9 pl-9 pr-12 bg-surface text-on-surface border border-outline-variant/80 rounded-lg text-body-sm font-body-sm focus:outline-none focus:border-secondary transition-colors" id="global-search" placeholder="Search athletes, coaches, sessions..." type="text">
+          <span class="absolute inset-y-0 right-0 pr-2.5 flex items-center pointer-events-none">
+            <kbd class="px-1.5 py-0.5 text-[10px] font-semibold text-outline bg-surface-container-low border border-outline-variant rounded">⌘K</kbd>
+          </span>
+        </div>
+      </div>
+
+      <!-- Right: Live sync state, Quick Actions & Profile -->
+      <div class="flex items-center gap-3">
+        <!-- Live Sync Status -->
+        <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container-low border border-outline-variant/30 text-body-sm">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span class="text-on-surface text-xs font-semibold">System Online</span>
+        </div>
+
+        <!-- Notification Trigger -->
+        <button class="relative p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors" id="btn-quick-notif" aria-label="View Notifications">
+          <span class="material-symbols-outlined text-[22px]">notifications</span>
+          <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-secondary-fixed"></span>
+        </button>
+
+        <!-- Export Report Shortcut -->
+        <button class="hidden sm:flex items-center gap-1.5 bg-surface-container-low hover:bg-surface-container border border-outline-variant/60 text-on-surface px-3 py-1.5 rounded-lg text-body-sm font-medium transition-colors" id="btn-quick-export">
+          <span class="material-symbols-outlined text-[18px]">file_download</span>
+          <span>Export Data</span>
+        </button>
+
+        <!-- Current Admin Avatar & Dropdown -->
+        <div class="relative">
+          <button class="flex items-center gap-2 pl-2 pr-1 py-1 rounded-lg hover:bg-surface-container-low transition-colors" id="btn-user-dropdown" aria-haspopup="true">
+            <div class="w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-bold text-xs" id="header-user-avatar">
+              AD
+            </div>
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant">arrow_drop_down</span>
+          </button>
+          <!-- User Dropdown Menu -->
+          <div class="hidden absolute right-0 mt-2 w-56 rounded-xl bg-surface-container-lowest border border-outline-variant/60 shadow-lg py-2 z-50 text-on-surface" id="user-dropdown-menu">
+            <div class="px-4 py-2 border-b border-outline-variant/20">
+              <p class="text-body-sm font-bold text-on-surface" id="dropdown-user-name">National Director</p>
+              <p class="text-xs text-on-surface-variant" id="dropdown-user-email">admin@sportsai.org</p>
+            </div>
+            <a href="/coach/" class="flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-low text-body-sm transition-colors">
+              <span class="material-symbols-outlined text-[18px] text-secondary">sports</span>
+              <span>Open Coach Dashboard</span>
+            </a>
+            <button class="w-full text-left flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-low text-body-sm transition-colors" data-page="settings">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant">settings</span>
+              <span>System Settings</span>
+            </button>
+            <div class="border-t border-outline-variant/20 my-1"></div>
+            <button class="w-full text-left flex items-center gap-3 px-4 py-2.5 hover:bg-error-container text-error text-body-sm transition-colors" id="dropdown-logout">
+              <span class="material-symbols-outlined text-[18px]">logout</span>
+              <span>Logout</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================= -->
+  <!-- MAIN WORKSPACE CONTAINER                                                  -->
+  <!-- ========================================================================= -->
+  <main class="pl-64 flex-1 transition-all duration-200" id="main-content">
+    <div class="max-w-[1600px] mx-auto p-8 flex flex-col gap-8">
+
+      <!-- ===================================================================== -->
+      <!-- VIEW 1: OVERVIEW                                                      -->
+      <!-- ===================================================================== -->
+      <section class="page-view active flex flex-col gap-8" id="view-overview">
+        <!-- 6 Summary KPI Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
+          <!-- KPI 1: Athletes -->
+          <div class="bg-surface-container-lowest p-5 rounded-xl border border-outline-variant/40 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+            <div class="flex items-center justify-between">
+              <span class="text-body-sm text-on-surface-variant font-medium">Total Athletes</span>
+              <div class="w-9 h-9 rounded-lg bg-surface-container-low flex items-center justify-center text-secondary">
+                <span class="material-symbols-outlined text-[20px]">groups</span>
+              </div>
+            </div>
+            <div class="flex items-baseline gap-2 mt-4">
+              <span class="text-metric-xl font-bold text-on-surface" id="stat-total-athletes">--</span>
+              <span class="text-xs font-semibold text-secondary flex items-center gap-0.5" id="stat-athletes-badge">
+                <span class="material-symbols-outlined text-[12px]">arrow_upward</span>Live
+              </span>
+            </div>
+          </div>
+
+          <!-- KPI 2: Coaches -->
+          <div class="bg-surface-container-lowest p-5 rounded-xl border border-outline-variant/40 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+            <div class="flex items-center justify-between">
+              <span class="text-body-sm text-on-surface-variant font-medium">Total Coaches</span>
+              <div class="w-9 h-9 rounded-lg bg-surface-container-low flex items-center justify-center text-primary-fixed-dim">
+                <span class="material-symbols-outlined text-[20px]">sports_handball</span>
+              </div>
+            </div>
+            <div class="flex items-baseline gap-2 mt-4">
+              <span class="text-metric-xl font-bold text-on-surface" id="stat-total-coaches">--</span>
+              <span class="text-xs font-semibold text-on-surface-variant">Active</span>
+            </div>
+          </div>
+
+          <!-- KPI 3: Total Assessments -->
+          <div class="bg-surface-container-lowest p-5 rounded-xl border border-outline-variant/40 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+            <div class="flex items-center justify-between">
+              <span class="text-body-sm text-on-surface-variant font-medium">Total Assessments</span>
+              <div class="w-9 h-9 rounded-lg bg-surface-container-low flex items-center justify-center text-secondary">
+                <span class="material-symbols-outlined text-[20px]">fact_check</span>
+              </div>
+            </div>
+            <div class="flex items-baseline gap-2 mt-4">
+              <span class="text-metric-xl font-bold text-on-surface" id="stat-total-assessments">--</span>
+              <span class="text-xs font-semibold text-secondary">Database</span>
+            </div>
+          </div>
+
+          <!-- KPI 4: Assessments Today -->
+          <div class="bg-surface-container-lowest p-5 rounded-xl border border-outline-variant/40 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+            <div class="flex items-center justify-between">
+              <span class="text-body-sm text-on-surface-variant font-medium">Completed Today</span>
+              <div class="w-9 h-9 rounded-lg bg-emerald-50 flex items-center justify-center text-emerald-600">
+                <span class="material-symbols-outlined text-[20px]">today</span>
+              </div>
+            </div>
+            <div class="flex items-baseline gap-2 mt-4">
+              <span class="text-metric-xl font-bold text-on-surface" id="stat-assessments-today">--</span>
+              <span class="text-xs font-semibold text-emerald-600">Trials</span>
+            </div>
+          </div>
+
+          <!-- KPI 5: Supported Sports -->
+          <div class="bg-surface-container-lowest p-5 rounded-xl border border-outline-variant/40 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+            <div class="flex items-center justify-between">
+              <span class="text-body-sm text-on-surface-variant font-medium">Supported Sports</span>
+              <div class="w-9 h-9 rounded-lg bg-surface-container-low flex items-center justify-center text-on-surface">
+                <span class="material-symbols-outlined text-[20px]">category</span>
+              </div>
+            </div>
+            <div class="flex items-baseline gap-2 mt-4">
+              <span class="text-metric-xl font-bold text-on-surface" id="stat-supported-sports">--</span>
+              <span class="text-xs font-semibold text-on-surface-variant">SAI Batteries</span>
+            </div>
+          </div>
+
+          <!-- KPI 6: Pending Issues -->
+          <div class="bg-surface-container-lowest p-5 rounded-xl border border-outline-variant/40 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+            <div class="flex items-center justify-between">
+              <span class="text-body-sm text-on-surface-variant font-medium">Pending Review</span>
+              <div class="w-9 h-9 rounded-lg bg-amber-50 flex items-center justify-center text-amber-600">
+                <span class="material-symbols-outlined text-[20px]">pending_actions</span>
+              </div>
+            </div>
+            <div class="flex items-baseline gap-2 mt-4">
+              <span class="text-metric-xl font-bold text-amber-600" id="stat-pending-issues">--</span>
+              <span class="text-xs font-semibold text-amber-600">Need Review</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Analytics Charts (Grid 2x2) -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Chart 1: Registration Trends -->
+          <div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/40 shadow-sm flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-headline-sm font-semibold text-on-surface">Athlete &amp; Coach Registration Trends</h3>
+                <p class="text-body-sm text-on-surface-variant">New user onboardings over the past 14 days.</p>
+              </div>
+              <span class="px-2.5 py-1 text-xs font-semibold rounded-lg bg-surface-container-low text-on-surface">Last 14 Days</span>
+            </div>
+            <div class="h-64 relative">
+              <canvas id="chart-registration-trends"></canvas>
+            </div>
+          </div>
+
+          <!-- Chart 2: Assessment Activity Over Time -->
+          <div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/40 shadow-sm flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-headline-sm font-semibold text-on-surface">Assessment Activity Over Time</h3>
+                <p class="text-body-sm text-on-surface-variant">Daily volume of AI pose and biomechanical trials completed.</p>
+              </div>
+              <span class="px-2.5 py-1 text-xs font-semibold rounded-lg bg-surface-container-low text-on-surface">Daily Volume</span>
+            </div>
+            <div class="h-64 relative">
+              <canvas id="chart-assessment-activity"></canvas>
+            </div>
+          </div>
+
+          <!-- Chart 3: Participation by Sport -->
+          <div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/40 shadow-sm flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-headline-sm font-semibold text-on-surface">Participation by Sport</h3>
+                <p class="text-body-sm text-on-surface-variant">Breakdown of registered athletes across official sport categories.</p>
+              </div>
+              <span class="px-2.5 py-1 text-xs font-semibold rounded-lg bg-surface-container-low text-on-surface">Primary Sport</span>
+            </div>
+            <div class="h-64 relative">
+              <canvas id="chart-sport-participation"></canvas>
+            </div>
+          </div>
+
+          <!-- Chart 4: Assessment Completion Breakdown -->
+          <div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/40 shadow-sm flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-headline-sm font-semibold text-on-surface">Assessment Completion Status</h3>
+                <p class="text-body-sm text-on-surface-variant">Audit distribution of verified, client-reported, and flagged trials.</p>
+              </div>
+              <span class="px-2.5 py-1 text-xs font-semibold rounded-lg bg-surface-container-low text-on-surface">Verification State</span>
+            </div>
+            <div class="h-64 relative">
+              <canvas id="chart-completion-status"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Platform Trials Activity Table -->
+        <div class="bg-surface-container-lowest rounded-xl border border-outline-variant/40 shadow-sm overflow-hidden flex flex-col">
+          <div class="p-6 flex items-center justify-between border-b border-outline-variant/30">
+            <div>
+              <h3 class="text-headline-sm font-semibold text-on-surface">Recent Platform Trials</h3>
+              <p class="text-body-sm text-on-surface-variant">Live telemetry and assessment logs submitted across regional training centers.</p>
+            </div>
+            <button class="text-secondary hover:text-secondary/80 font-semibold text-body-sm flex items-center gap-1" data-page="assessments">
+              <span>View All Assessments</span>
+              <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+            </button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-body-sm">
+              <thead class="bg-surface-container-low text-on-surface-variant text-[11px] uppercase tracking-wider font-semibold border-b border-outline-variant/40">
+                <tr>
+                  <th class="py-3.5 px-6">Athlete</th>
+                  <th class="py-3.5 px-4">Test Definition</th>
+                  <th class="py-3.5 px-4">Sport / Discipline</th>
+                  <th class="py-3.5 px-4">Score / Reps</th>
+                  <th class="py-3.5 px-4">Verification</th>
+                  <th class="py-3.5 px-4">Sync Status</th>
+                  <th class="py-3.5 px-6 text-right">Timestamp</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant/20 font-normal text-on-surface" id="table-overview-recent">
+                <tr>
+                  <td colspan="7" class="py-8 text-center text-on-surface-variant">Loading live trials data...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- VIEW 2: ATHLETES MANAGEMENT                                           -->
+      <!-- ===================================================================== -->
+      <section class="page-view flex flex-col gap-6" id="view-athletes">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-headline-md font-bold text-on-surface">Athlete Management</h2>
+            <p class="text-body-sm text-on-surface-variant">Monitor registered athletes, performance metrics, and account statuses.</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <button class="bg-secondary hover:bg-secondary/90 text-on-secondary px-4 py-2 rounded-lg text-body-sm font-medium flex items-center gap-2 shadow-sm transition-colors" id="btn-add-athlete-top">
+              <span class="material-symbols-outlined text-[18px]">person_add</span>
+              <span>Add Athlete</span>
+            </button>
+            <button class="bg-surface-container-low hover:bg-surface-container text-on-surface px-4 py-2 rounded-lg text-body-sm font-medium border border-outline-variant/60 flex items-center gap-2" id="btn-export-athletes">
+              <span class="material-symbols-outlined text-[18px]">download</span>
+              <span>Export CSV</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Filter and Search Bar -->
+        <div class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant/40 shadow-sm flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+          <div class="relative flex-1 max-w-md">
+            <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-outline">
+              <span class="material-symbols-outlined text-[18px]">search</span>
+            </span>
+            <input class="w-full h-10 pl-9 pr-4 bg-surface text-on-surface border border-outline-variant/80 rounded-lg text-body-sm focus:outline-none focus:border-secondary transition-colors" id="athletes-search" placeholder="Search athletes by name, UID, or email..." type="text">
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <select class="h-10 px-3 bg-surface text-on-surface border border-outline-variant/80 rounded-lg text-body-sm focus:outline-none focus:border-secondary" id="athletes-filter-sport">
+              <option value="all">All Sports</option>
+              <option value="Athletics">Athletics</option>
+              <option value="Cricket">Cricket</option>
+              <option value="Football">Football</option>
+              <option value="Badminton">Badminton</option>
+              <option value="Boxing">Boxing</option>
+              <option value="Wrestling">Wrestling</option>
+              <option value="Tennis">Tennis</option>
+            </select>
+            <select class="h-10 px-3 bg-surface text-on-surface border border-outline-variant/80 rounded-lg text-body-sm focus:outline-none focus:border-secondary" id="athletes-filter-status">
+              <option value="all">All Statuses</option>
+              <option value="Active">Active</option>
+              <option value="Under Review">Under Review</option>
+              <option value="Suspended">Suspended</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Athletes Table -->
+        <div class="bg-surface-container-lowest rounded-xl border border-outline-variant/40 shadow-sm overflow-hidden flex flex-col">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-body-sm">
+              <thead class="bg-surface-container-low text-on-surface-variant text-[11px] uppercase tracking-wider font-semibold border-b border-outline-variant/40">
+                <tr>
+                  <th class="py-3.5 px-6">Athlete Profile</th>
+                  <th class="py-3.5 px-4">Athlete ID</th>
+                  <th class="py-3.5 px-4">Primary Sport</th>
+                  <th class="py-3.5 px-4">Age / Gender</th>
+                  <th class="py-3.5 px-4">Assessments</th>
+                  <th class="py-3.5 px-4">Latest Trial</th>
+                  <th class="py-3.5 px-4">Status</th>
+                  <th class="py-3.5 px-6 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant/20 font-normal text-on-surface" id="table-athletes-body">
+                <tr>
+                  <td colspan="8" class="py-12 text-center text-on-surface-variant">Loading athlete directory...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Pagination Bar -->
+          <div class="p-4 bg-surface-container-lowest border-t border-outline-variant/30 flex items-center justify-between text-body-sm">
+            <span class="text-on-surface-variant" id="athletes-page-info">Showing athletes</span>
+            <div class="flex items-center gap-2">
+              <button class="px-3 py-1.5 rounded-lg border border-outline-variant/80 hover:bg-surface-container-low disabled:opacity-40 transition-colors" id="athletes-prev-btn" disabled>Previous</button>
+              <button class="px-3 py-1.5 rounded-lg border border-outline-variant/80 hover:bg-surface-container-low disabled:opacity-40 transition-colors" id="athletes-next-btn">Next</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- VIEW 3: COACH MANAGEMENT                                              -->
+      <!-- ===================================================================== -->
+      <section class="page-view flex flex-col gap-6" id="view-coaches">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-headline-md font-bold text-on-surface">Coach Management</h2>
+            <p class="text-body-sm text-on-surface-variant">Supervise certified coaches, assigned rosters, and platform activity.</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <button class="bg-secondary hover:bg-secondary/90 text-on-secondary px-4 py-2 rounded-lg text-body-sm font-medium flex items-center gap-2 shadow-sm transition-colors" id="btn-add-coach-top">
+              <span class="material-symbols-outlined text-[18px]">person_add</span>
+              <span>Add Coach</span>
+            </button>
+            <button class="bg-surface-container-low hover:bg-surface-container text-on-surface px-4 py-2 rounded-lg text-body-sm font-medium border border-outline-variant/60 flex items-center gap-2" id="btn-export-coaches">
+              <span class="material-symbols-outlined text-[18px]">download</span>
+              <span>Export CSV</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Filter and Search Bar -->
+        <div class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant/40 shadow-sm flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+          <div class="relative flex-1 max-w-md">
+            <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-outline">
+              <span class="material-symbols-outlined text-[18px]">search</span>
+            </span>
+            <input class="w-full h-10 pl-9 pr-4 bg-surface text-on-surface border border-outline-variant/80 rounded-lg text-body-sm focus:outline-none focus:border-secondary transition-colors" id="coaches-search" placeholder="Search coaches by name, ID, or email..." type="text">
+          </div>
+          <div class="flex items-center gap-3">
+            <select class="h-10 px-3 bg-surface text-on-surface border border-outline-variant/80 rounded-lg text-body-sm focus:outline-none focus:border-secondary" id="coaches-filter-status">
+              <option value="all">All Statuses</option>
+              <option value="Active">Active</option>
+              <option value="Suspended">Suspended</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Coaches Table -->
+        <div class="bg-surface-container-lowest rounded-xl border border-outline-variant/40 shadow-sm overflow-hidden flex flex-col">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-body-sm">
+              <thead class="bg-surface-container-low text-on-surface-variant text-[11px] uppercase tracking-wider font-semibold border-b border-outline-variant/40">
+                <tr>
+                  <th class="py-3.5 px-6">Coach Name</th>
+                  <th class="py-3.5 px-4">Contact Info</th>
+                  <th class="py-3.5 px-4">Primary Discipline</th>
+                  <th class="py-3.5 px-4">Assigned Athletes</th>
+                  <th class="py-3.5 px-4">Registration Date</th>
+                  <th class="py-3.5 px-4">Account Status</th>
+                  <th class="py-3.5 px-6 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant/20 font-normal text-on-surface" id="table-coaches-body">
+                <tr>
+                  <td colspan="7" class="py-12 text-center text-on-surface-variant">Loading coach roster...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Pagination Bar -->
+          <div class="p-4 bg-surface-container-lowest border-t border-outline-variant/30 flex items-center justify-between text-body-sm">
+            <span class="text-on-surface-variant" id="coaches-page-info">Showing coaches</span>
+            <div class="flex items-center gap-2">
+              <button class="px-3 py-1.5 rounded-lg border border-outline-variant/80 hover:bg-surface-container-low disabled:opacity-40 transition-colors" id="coaches-prev-btn" disabled>Previous</button>
+              <button class="px-3 py-1.5 rounded-lg border border-outline-variant/80 hover:bg-surface-container-low disabled:opacity-40 transition-colors" id="coaches-next-btn">Next</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- VIEW 4: SPORTS ASSESSMENTS MONITORING                                 -->
+      <!-- ===================================================================== -->
+      <section class="page-view flex flex-col gap-6" id="view-assessments">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-headline-md font-bold text-on-surface">Sports Assessment Monitoring</h2>
+            <p class="text-body-sm text-on-surface-variant">Central trials verification hub, biomechanical rep telemetry, and official audits.</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <button class="bg-surface-container-low hover:bg-surface-container text-on-surface px-4 py-2 rounded-lg text-body-sm font-medium border border-outline-variant/60 flex items-center gap-2" id="btn-export-assessments">
+              <span class="material-symbols-outlined text-[18px]">download</span>
+              <span>Export CSV</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Filter and Search Bar -->
+        <div class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant/40 shadow-sm flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+          <div class="relative flex-1 max-w-md">
+            <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-outline">
+              <span class="material-symbols-outlined text-[18px]">search</span>
+            </span>
+            <input class="w-full h-10 pl-9 pr-4 bg-surface text-on-surface border border-outline-variant/80 rounded-lg text-body-sm focus:outline-none focus:border-secondary transition-colors" id="assessments-search" placeholder="Search by athlete name, session ID, or test..." type="text">
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <select class="h-10 px-3 bg-surface text-on-surface border border-outline-variant/80 rounded-lg text-body-sm focus:outline-none focus:border-secondary" id="assessments-filter-test">
+              <option value="all">All Test Batteries</option>
+              <option value="vertical_jump">Vertical Jump</option>
+              <option value="push_ups">Push-ups</option>
+              <option value="sit_ups">Sit-ups</option>
+              <option value="squats">Squats</option>
+              <option value="plank">Plank</option>
+              <option value="shuttle_run">Shuttle Run</option>
+              <option value="sit_and_reach">Sit and Reach</option>
+            </select>
+            <select class="h-10 px-3 bg-surface text-on-surface border border-outline-variant/80 rounded-lg text-body-sm focus:outline-none focus:border-secondary" id="assessments-filter-status">
+              <option value="all">All Verifications</option>
+              <option value="under_review">Under Review</option>
+              <option value="verified">Verified</option>
+              <option value="client_reported">Client Reported</option>
+              <option value="rejected">Rejected</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Central Assessments Table -->
+        <div class="bg-surface-container-lowest rounded-xl border border-outline-variant/40 shadow-sm overflow-hidden flex flex-col">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-body-sm">
+              <thead class="bg-surface-container-low text-on-surface-variant text-[11px] uppercase tracking-wider font-semibold border-b border-outline-variant/40">
+                <tr>
+                  <th class="py-3.5 px-6">Trial ID</th>
+                  <th class="py-3.5 px-4">Athlete</th>
+                  <th class="py-3.5 px-4">Test Definition</th>
+                  <th class="py-3.5 px-4">Measurement</th>
+                  <th class="py-3.5 px-4">Reps (Valid / Invalid)</th>
+                  <th class="py-3.5 px-4">Method</th>
+                  <th class="py-3.5 px-4">Verification</th>
+                  <th class="py-3.5 px-4">Sync Status</th>
+                  <th class="py-3.5 px-6 text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant/20 font-normal text-on-surface" id="table-assessments-body">
+                <tr>
+                  <td colspan="9" class="py-12 text-center text-on-surface-variant">Loading assessments registry...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Pagination Bar -->
+          <div class="p-4 bg-surface-container-lowest border-t border-outline-variant/30 flex items-center justify-between text-body-sm">
+            <span class="text-on-surface-variant" id="assessments-page-info">Showing trials</span>
+            <div class="flex items-center gap-2">
+              <button class="px-3 py-1.5 rounded-lg border border-outline-variant/80 hover:bg-surface-container-low disabled:opacity-40 transition-colors" id="assessments-prev-btn" disabled>Previous</button>
+              <button class="px-3 py-1.5 rounded-lg border border-outline-variant/80 hover:bg-surface-container-low disabled:opacity-40 transition-colors" id="assessments-next-btn">Next</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- VIEW 5: ASSESSMENT RESULTS & BIOMECHANICAL AUDIT                      -->
+      <!-- ===================================================================== -->
+      <section class="page-view flex flex-col gap-6" id="view-results">
+        <div>
+          <h2 class="text-headline-md font-bold text-on-surface">Assessment Results &amp; Biomechanical Audit</h2>
+          <p class="text-body-sm text-on-surface-variant">Examine genuine sensor measurements, correct physical units, and telemetry validity.</p>
+        </div>
+
+        <!-- 3 Results Summary Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/40 shadow-sm flex flex-col gap-2">
+            <span class="text-body-sm text-on-surface-variant font-medium">Verified National Score Integrity</span>
+            <span class="text-metric-xl font-bold text-on-surface">100% Grounded</span>
+            <p class="text-xs text-on-surface-variant">All measurements are strictly tied to backend database trials with exact physical units.</p>
+          </div>
+          <div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/40 shadow-sm flex flex-col gap-2">
+            <span class="text-body-sm text-on-surface-variant font-medium">Pose Inference Pipeline</span>
+            <span class="text-metric-xl font-bold text-secondary">30 FPS Pose</span>
+            <p class="text-xs text-on-surface-variant">Biomechanical joint keypoint detection running under active benchmark rules.</p>
+          </div>
+          <div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/40 shadow-sm flex flex-col gap-2">
+            <span class="text-body-sm text-on-surface-variant font-medium">Sidewise &amp; Frontal Camera Audit</span>
+            <span class="text-metric-xl font-bold text-emerald-600">Dual Perspective</span>
+            <p class="text-xs text-on-surface-variant">Validates rep counts and depth checks from both frontal and sidewise angles.</p>
+          </div>
+        </div>
+
+        <!-- Results Table -->
+        <div class="bg-surface-container-lowest rounded-xl border border-outline-variant/40 shadow-sm overflow-hidden flex flex-col">
+          <div class="p-5 border-b border-outline-variant/30 flex items-center justify-between">
+            <h3 class="text-headline-sm font-semibold text-on-surface">Verified Trial Telemetry</h3>
+            <span class="text-xs text-on-surface-variant">Official Records</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-body-sm">
+              <thead class="bg-surface-container-low text-on-surface-variant text-[11px] uppercase tracking-wider font-semibold border-b border-outline-variant/40">
+                <tr>
+                  <th class="py-3.5 px-6">Trial ID</th>
+                  <th class="py-3.5 px-4">Athlete</th>
+                  <th class="py-3.5 px-4">Battery</th>
+                  <th class="py-3.5 px-4">Raw Measurement</th>
+                  <th class="py-3.5 px-4">Valid Reps</th>
+                  <th class="py-3.5 px-4">Invalid Reps</th>
+                  <th class="py-3.5 px-4">Duration</th>
+                  <th class="py-3.5 px-4">Status</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant/20 font-normal text-on-surface" id="table-results-body">
+                <tr>
+                  <td colspan="8" class="py-12 text-center text-on-surface-variant">Loading results telemetry...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- VIEW 6: SPORTS RECOMMENDATIONS                                        -->
+      <!-- ===================================================================== -->
+      <section class="page-view flex flex-col gap-6" id="view-recommendations">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-headline-md font-bold text-on-surface">AI Sports Recommendations</h2>
+            <p class="text-body-sm text-on-surface-variant">Inspect athlete sports aptitude evaluations, readiness scores, and matching domains.</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <button class="bg-surface-container-low hover:bg-surface-container text-on-surface px-4 py-2 rounded-lg text-body-sm font-medium border border-outline-variant/60 flex items-center gap-2" id="btn-export-recommendations">
+              <span class="material-symbols-outlined text-[18px]">download</span>
+              <span>Export CSV</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Recommendations Table -->
+        <div class="bg-surface-container-lowest rounded-xl border border-outline-variant/40 shadow-sm overflow-hidden flex flex-col">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-body-sm">
+              <thead class="bg-surface-container-low text-on-surface-variant text-[11px] uppercase tracking-wider font-semibold border-b border-outline-variant/40">
+                <tr>
+                  <th class="py-3.5 px-6">Athlete</th>
+                  <th class="py-3.5 px-4">Demographics</th>
+                  <th class="py-3.5 px-4">Readiness Score</th>
+                  <th class="py-3.5 px-4">Rank 1 Recommended Sport</th>
+                  <th class="py-3.5 px-4">Rank 2 Sport</th>
+                  <th class="py-3.5 px-4">Rules Version</th>
+                  <th class="py-3.5 px-4">Methodology</th>
+                  <th class="py-3.5 px-6 text-right">Details</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant/20 font-normal text-on-surface" id="table-recommendations-body">
+                <tr>
+                  <td colspan="8" class="py-12 text-center text-on-surface-variant">Loading sports talent evaluations...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- VIEW 7: SPORTS CATEGORIES                                             -->
+      <!-- ===================================================================== -->
+      <section class="page-view flex flex-col gap-6" id="view-categories">
+        <div>
+          <h2 class="text-headline-md font-bold text-on-surface">Sports Categories &amp; SAI Test Batteries</h2>
+          <p class="text-body-sm text-on-surface-variant">Official sports taxonomy recognized under National Sports Authority assessment protocols.</p>
+        </div>
+
+        <!-- Categories Cards Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="categories-grid">
+          <div class="p-12 text-center text-on-surface-variant col-span-full">Loading sports categories...</div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- VIEW 8: REPORTS AND ANALYTICS                                         -->
+      <!-- ===================================================================== -->
+      <section class="page-view flex flex-col gap-6" id="view-reports">
+        <div>
+          <h2 class="text-headline-md font-bold text-on-surface">Platform Reports &amp; Exports</h2>
+          <p class="text-body-sm text-on-surface-variant">Generate official compliance reports, athlete registrations, assessment logs, and talent metrics.</p>
+        </div>
+
+        <!-- 3 Export Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Report 1: Registrations -->
+          <div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/40 shadow-sm flex flex-col justify-between gap-6 hover:shadow-md transition-shadow">
+            <div class="flex flex-col gap-2">
+              <div class="w-12 h-12 rounded-xl bg-secondary/10 flex items-center justify-center text-secondary mb-2">
+                <span class="material-symbols-outlined text-[28px]">people</span>
+              </div>
+              <h3 class="text-headline-sm font-semibold text-on-surface">User Registrations Report</h3>
+              <p class="text-body-sm text-on-surface-variant">Comprehensive roster of registered athletes, certified coaches, locations, disciplines, and dates.</p>
+            </div>
+            <button class="w-full bg-secondary hover:bg-secondary/90 text-on-secondary py-2.5 px-4 rounded-lg font-medium text-body-sm flex items-center justify-center gap-2 transition-colors" id="btn-dl-report-reg">
+              <span class="material-symbols-outlined text-[18px]">download</span>
+              <span>Download CSV</span>
+            </button>
+          </div>
+
+          <!-- Report 2: Assessments -->
+          <div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/40 shadow-sm flex flex-col justify-between gap-6 hover:shadow-md transition-shadow">
+            <div class="flex flex-col gap-2">
+              <div class="w-12 h-12 rounded-xl bg-blue-50 flex items-center justify-center text-blue-600 mb-2">
+                <span class="material-symbols-outlined text-[28px]">fact_check</span>
+              </div>
+              <h3 class="text-headline-sm font-semibold text-on-surface">Assessment Trials Log</h3>
+              <p class="text-body-sm text-on-surface-variant">Full database log of trial scores, valid/invalid reps, durations, verification statuses, and units.</p>
+            </div>
+            <button class="w-full bg-secondary hover:bg-secondary/90 text-on-secondary py-2.5 px-4 rounded-lg font-medium text-body-sm flex items-center justify-center gap-2 transition-colors" id="btn-dl-report-assess">
+              <span class="material-symbols-outlined text-[18px]">download</span>
+              <span>Download CSV</span>
+            </button>
+          </div>
+
+          <!-- Report 3: Recommendations -->
+          <div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/40 shadow-sm flex flex-col justify-between gap-6 hover:shadow-md transition-shadow">
+            <div class="flex flex-col gap-2">
+              <div class="w-12 h-12 rounded-xl bg-purple-50 flex items-center justify-center text-purple-600 mb-2">
+                <span class="material-symbols-outlined text-[28px]">recommend</span>
+              </div>
+              <h3 class="text-headline-sm font-semibold text-on-surface">Talent Recommendations</h3>
+              <p class="text-body-sm text-on-surface-variant">Aggregated sports recommendations, talent readiness scores, and methodology provenance.</p>
+            </div>
+            <button class="w-full bg-secondary hover:bg-secondary/90 text-on-secondary py-2.5 px-4 rounded-lg font-medium text-body-sm flex items-center justify-center gap-2 transition-colors" id="btn-dl-report-recs">
+              <span class="material-symbols-outlined text-[18px]">download</span>
+              <span>Download CSV</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- VIEW 9: NOTIFICATIONS & AUDIT LOGS                                    -->
+      <!-- ===================================================================== -->
+      <section class="page-view flex flex-col gap-6" id="view-notifications">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-headline-md font-bold text-on-surface">Platform Notifications &amp; Audit Logs</h2>
+            <p class="text-body-sm text-on-surface-variant">Live audit trail of referee verifications, sync alerts, and system health records.</p>
+          </div>
+          <button class="bg-surface-container-low hover:bg-surface-container text-on-surface px-4 py-2 rounded-lg text-body-sm font-medium border border-outline-variant/60 flex items-center gap-2 transition-colors" id="btn-refresh-notifs">
+            <span class="material-symbols-outlined text-[18px]">refresh</span>
+            <span>Refresh Feed</span>
+          </button>
+        </div>
+
+        <!-- Notifications Feed List -->
+        <div class="flex flex-col gap-3" id="notifications-list">
+          <div class="p-8 text-center text-on-surface-variant">Loading platform audit logs...</div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- VIEW 10: USER MANAGEMENT (ATHLETES, COACHES, ADMINS)                  -->
+      <!-- ===================================================================== -->
+      <section class="page-view flex flex-col gap-6" id="view-users">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-headline-md font-bold text-on-surface">User Management</h2>
+            <p class="text-body-sm text-on-surface-variant">Manage platform athletes, coaches, and administrators. Create accounts, assign scopes, and monitor account statuses.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <button class="bg-surface-container-low hover:bg-surface-container text-on-surface border border-outline-variant/60 px-4 py-2 rounded-lg font-medium text-body-sm flex items-center gap-2 transition-colors" id="btn-add-coach-user">
+              <span class="material-symbols-outlined text-[18px] text-secondary">sports_handball</span>
+              <span>Add Coach</span>
+            </button>
+            <button class="bg-secondary hover:bg-secondary/90 text-on-secondary px-4 py-2 rounded-lg font-medium text-body-sm flex items-center gap-2 shadow-sm transition-colors" id="btn-add-athlete-user">
+              <span class="material-symbols-outlined text-[18px]">person_add</span>
+              <span>Add Athlete</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Filter and Search Bar -->
+        <div class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant/40 shadow-sm flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+          <div class="relative flex-1 max-w-md">
+            <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-outline">
+              <span class="material-symbols-outlined text-[18px]">search</span>
+            </span>
+            <input class="w-full h-10 pl-9 pr-4 bg-surface text-on-surface border border-outline-variant/80 rounded-lg text-body-sm focus:outline-none focus:border-secondary transition-colors" id="users-search" placeholder="Search by name, email, UID, location..." type="text">
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <select class="h-10 px-3 bg-surface text-on-surface border border-outline-variant/80 rounded-lg text-body-sm focus:outline-none focus:border-secondary" id="users-filter-role">
+              <option value="all">All Roles</option>
+              <option value="athlete">Athletes</option>
+              <option value="coach">Coaches</option>
+              <option value="admin">Administrators</option>
+            </select>
+            <select class="h-10 px-3 bg-surface text-on-surface border border-outline-variant/80 rounded-lg text-body-sm focus:outline-none focus:border-secondary" id="users-filter-status">
+              <option value="all">All Statuses</option>
+              <option value="active">Active</option>
+              <option value="inactive">Inactive</option>
+              <option value="suspended">Suspended</option>
+            </select>
+            <button class="h-10 px-3 text-body-sm text-on-surface-variant hover:text-on-surface border border-outline-variant/60 rounded-lg flex items-center gap-1.5 transition-colors" id="users-reset-filters" title="Reset Filters">
+              <span class="material-symbols-outlined text-[16px]">restart_alt</span>
+              <span>Reset</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Comprehensive User Management Table -->
+        <div class="bg-surface-container-lowest rounded-xl border border-outline-variant/40 shadow-sm overflow-hidden flex flex-col">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-body-sm">
+              <thead class="bg-surface-container-low text-on-surface-variant text-[11px] uppercase tracking-wider font-semibold border-b border-outline-variant/40">
+                <tr>
+                  <th class="py-3.5 px-6">User Profile</th>
+                  <th class="py-3.5 px-4">Role</th>
+                  <th class="py-3.5 px-4">Contact Info</th>
+                  <th class="py-3.5 px-4">Location &amp; Sport</th>
+                  <th class="py-3.5 px-4">Linked Assignment</th>
+                  <th class="py-3.5 px-4">Account Status</th>
+                  <th class="py-3.5 px-4">Registered</th>
+                  <th class="py-3.5 px-6 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant/20 font-normal text-on-surface" id="table-users-body">
+                <tr>
+                  <td colspan="8" class="py-12 text-center text-on-surface-variant">Loading platform users...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Pagination Bar -->
+          <div class="p-4 bg-surface-container-lowest border-t border-outline-variant/30 flex items-center justify-between text-body-sm">
+            <span class="text-on-surface-variant" id="users-page-info">Showing users</span>
+            <div class="flex items-center gap-2">
+              <button class="px-3 py-1.5 rounded-lg border border-outline-variant/80 hover:bg-surface-container-low disabled:opacity-40 transition-colors" id="users-prev-btn" disabled>Previous</button>
+              <button class="px-3 py-1.5 rounded-lg border border-outline-variant/80 hover:bg-surface-container-low disabled:opacity-40 transition-colors" id="users-next-btn">Next</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- VIEW 11: SYSTEM SETTINGS                                              -->
+      <!-- ===================================================================== -->
+      <section class="page-view flex flex-col gap-6" id="view-settings">
+        <div>
+          <h2 class="text-headline-md font-bold text-on-surface">System Configuration Settings</h2>
+          <p class="text-body-sm text-on-surface-variant">Adjust benchmark evaluation versions, sync policies, and verification thresholds.</p>
+        </div>
+
+        <form class="bg-surface-container-lowest p-8 rounded-xl border border-outline-variant/40 shadow-sm flex flex-col gap-6 max-w-3xl" id="form-settings">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <!-- Benchmark Version -->
+            <div class="flex flex-col gap-1.5">
+              <label class="text-body-sm font-semibold text-on-surface" for="setting-benchmark-version">Active Benchmark Version</label>
+              <input type="text" id="setting-benchmark-version" class="h-10 px-3 bg-surface border border-outline-variant/80 rounded-lg text-body-sm focus:outline-none focus:border-secondary" value="sai_v2.4_2026">
+              <span class="text-xs text-on-surface-variant">Canonical scoring ruleset used for sports talent evaluation.</span>
+            </div>
+
+            <!-- Sync Interval -->
+            <div class="flex flex-col gap-1.5">
+              <label class="text-body-sm font-semibold text-on-surface" for="setting-sync-interval">Offline Sync Interval (seconds)</label>
+              <input type="number" id="setting-sync-interval" class="h-10 px-3 bg-surface border border-outline-variant/80 rounded-lg text-body-sm focus:outline-none focus:border-secondary" value="60">
+              <span class="text-xs text-on-surface-variant">Mobile app background queue retry interval.</span>
+            </div>
+
+            <!-- Cache Retention -->
+            <div class="flex flex-col gap-1.5">
+              <label class="text-body-sm font-semibold text-on-surface" for="setting-cache-retention">Offline Cache Retention (days)</label>
+              <input type="number" id="setting-cache-retention" class="h-10 px-3 bg-surface border border-outline-variant/80 rounded-lg text-body-sm focus:outline-none focus:border-secondary" value="30">
+              <span class="text-xs text-on-surface-variant">Days to retain synced trials in local mobile storage.</span>
+            </div>
+
+            <!-- Max Video Upload -->
+            <div class="flex flex-col gap-1.5">
+              <label class="text-body-sm font-semibold text-on-surface" for="setting-video-size">Max Video Upload Limit (MB)</label>
+              <input type="number" id="setting-video-size" class="h-10 px-3 bg-surface border border-outline-variant/80 rounded-lg text-body-sm focus:outline-none focus:border-secondary" value="250">
+              <span class="text-xs text-on-surface-variant">Maximum trial proof clip payload size.</span>
+            </div>
+          </div>
+
+          <!-- Toggles -->
+          <div class="flex flex-col gap-4 border-t border-outline-variant/20 pt-6">
+            <label class="flex items-center gap-3 cursor-pointer">
+              <input type="checkbox" id="setting-auto-verify" class="rounded text-secondary focus:ring-secondary w-4 h-4">
+              <div>
+                <span class="text-body-sm font-semibold text-on-surface block">Auto-Verify High-Confidence AI Vision Trials</span>
+                <span class="text-xs text-on-surface-variant">Automatically approve trials where keypoint visibility exceeds 95% without referee flags.</span>
+              </div>
+            </label>
+
+            <label class="flex items-center gap-3 cursor-pointer">
+              <input type="checkbox" id="setting-require-video" class="rounded text-secondary focus:ring-secondary w-4 h-4" checked>
+              <div>
+                <span class="text-body-sm font-semibold text-on-surface block">Require Video Evidence for National Trials</span>
+                <span class="text-xs text-on-surface-variant">Mandate video upload before marking national selection trials as verified.</span>
+              </div>
+            </label>
+
+            <label class="flex items-center gap-3 cursor-pointer">
+              <input type="checkbox" id="setting-allow-coach-reg" class="rounded text-secondary focus:ring-secondary w-4 h-4" checked>
+              <div>
+                <span class="text-body-sm font-semibold text-on-surface block">Allow Coach Self-Registration</span>
+                <span class="text-xs text-on-surface-variant">Allow coaches to register through portal pending administrator approval.</span>
+              </div>
+            </label>
+          </div>
+
+          <div class="flex items-center justify-end gap-3 pt-4 border-t border-outline-variant/20">
+            <button type="submit" class="bg-secondary hover:bg-secondary/90 text-on-secondary px-6 py-2.5 rounded-lg font-medium text-body-sm flex items-center gap-2 transition-colors" id="btn-save-settings">
+              <span class="material-symbols-outlined text-[18px]">save</span>
+              <span>Save Settings</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ========================================================================= -->
+  <!-- MODALS                                                                    -->
+  <!-- ========================================================================= -->
+
+  <!-- Modal 1: Assessment Verification Modal -->
+  <div class="modal-overlay" id="modal-verification">
+    <div class="bg-surface-container-lowest max-w-xl w-full mx-4 rounded-xl border border-outline-variant/60 shadow-2xl overflow-hidden flex flex-col">
+      <div class="p-6 border-b border-outline-variant/30 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-secondary text-[24px]">verified</span>
+          <h3 class="text-headline-sm font-bold text-on-surface">Referee Assessment Verification</h3>
+        </div>
+        <button class="text-on-surface-variant hover:text-on-surface p-1 rounded-lg" data-close-modal="modal-verification">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+
+      <div class="p-6 flex flex-col gap-4 overflow-y-auto max-h-[70vh]">
+        <div class="bg-surface-container-low p-4 rounded-lg flex flex-col gap-2 text-body-sm">
+          <div class="flex justify-between">
+            <span class="text-on-surface-variant">Session ID:</span>
+            <span class="font-mono font-medium text-on-surface" id="modal-v-session-id">--</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-on-surface-variant">Athlete:</span>
+            <span class="font-semibold text-on-surface" id="modal-v-athlete-name">--</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-on-surface-variant">Test Battery:</span>
+            <span class="font-semibold text-on-surface" id="modal-v-test-name">--</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-on-surface-variant">Raw Score:</span>
+            <span class="font-bold text-secondary text-base" id="modal-v-raw-score">--</span>
+          </div>
+        </div>
+
+        <form id="form-verify-session" class="flex flex-col gap-4">
+          <div class="flex flex-col gap-1.5">
+            <label class="text-body-sm font-semibold text-on-surface">Verification Decision</label>
+            <select id="modal-v-status" class="h-10 px-3 bg-surface border border-outline-variant/80 rounded-lg text-body-sm font-medium focus:outline-none focus:border-secondary">
+              <option value="verified">Approve &amp; Mark Verified</option>
+              <option value="under_review">Keep Under Review</option>
+              <option value="rejected">Reject Trial</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label class="text-body-sm font-semibold text-on-surface">Decision Reason / Referee Findings</label>
+            <textarea id="modal-v-reason" rows="3" required class="p-3 bg-surface border border-outline-variant/80 rounded-lg text-body-sm focus:outline-none focus:border-secondary" placeholder="Specify biomechanical criteria checked, angle validity, and referee observation..."></textarea>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label class="text-body-sm font-semibold text-on-surface">Verified Score Override (Optional)</label>
+            <input type="number" step="0.01" id="modal-v-score" class="h-10 px-3 bg-surface border border-outline-variant/80 rounded-lg text-body-sm focus:outline-none focus:border-secondary" placeholder="Leave empty to maintain raw score">
+          </div>
+        </form>
+      </div>
+
+      <div class="p-4 bg-surface-container-low border-t border-outline-variant/30 flex items-center justify-end gap-3">
+        <button class="px-4 py-2 rounded-lg text-body-sm font-medium border border-outline-variant/80 hover:bg-surface-container transition-colors" data-close-modal="modal-verification">Cancel</button>
+        <button class="bg-secondary hover:bg-secondary/90 text-on-secondary px-5 py-2 rounded-lg text-body-sm font-semibold transition-colors flex items-center gap-2" id="modal-v-submit">
+          <span class="material-symbols-outlined text-[18px]">check_circle</span>
+          <span>Commit Decision</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Athlete Detail Modal -->
+  <div class="modal-overlay" id="modal-athlete-detail">
+    <div class="bg-surface-container-lowest max-w-2xl w-full mx-4 rounded-xl border border-outline-variant/60 shadow-2xl overflow-hidden flex flex-col">
+      <div class="p-6 border-b border-outline-variant/30 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-secondary text-on-secondary font-bold flex items-center justify-center text-sm" id="modal-a-avatar">--</div>
+          <div>
+            <h3 class="text-headline-sm font-bold text-on-surface" id="modal-a-name">Athlete Profile</h3>
+            <span class="text-xs text-on-surface-variant font-mono" id="modal-a-id">UID</span>
+          </div>
+        </div>
+        <button class="text-on-surface-variant hover:text-on-surface p-1 rounded-lg" data-close-modal="modal-athlete-detail">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+
+      <div class="p-6 flex flex-col gap-6 overflow-y-auto max-h-[70vh]">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <div class="bg-surface-container-low p-3 rounded-lg flex flex-col">
+            <span class="text-xs text-on-surface-variant">Primary Sport</span>
+            <span class="font-semibold text-on-surface" id="modal-a-sport">--</span>
+          </div>
+          <div class="bg-surface-container-low p-3 rounded-lg flex flex-col">
+            <span class="text-xs text-on-surface-variant">Age / Gender</span>
+            <span class="font-semibold text-on-surface" id="modal-a-demographics">--</span>
+          </div>
+          <div class="bg-surface-container-low p-3 rounded-lg flex flex-col">
+            <span class="text-xs text-on-surface-variant">Total Trials</span>
+            <span class="font-semibold text-on-surface" id="modal-a-trials">0</span>
+          </div>
+          <div class="bg-surface-container-low p-3 rounded-lg flex flex-col">
+            <span class="text-xs text-on-surface-variant">Assigned Coach</span>
+            <span class="font-semibold text-on-surface" id="modal-a-coach">None</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <label class="text-body-sm font-semibold text-on-surface">Account Status</label>
+          <div class="flex items-center gap-3">
+            <select id="modal-a-status-select" class="h-10 px-3 bg-surface border border-outline-variant/80 rounded-lg text-body-sm focus:outline-none focus:border-secondary">
+              <option value="Active">Active</option>
+              <option value="Under Review">Under Review</option>
+              <option value="Suspended">Suspended</option>
+            </select>
+            <button class="bg-secondary hover:bg-secondary/90 text-on-secondary px-4 py-2 rounded-lg text-body-sm font-medium transition-colors" id="btn-save-athlete-status">
+              Update Status
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-4 bg-surface-container-low border-t border-outline-variant/30 flex justify-end">
+        <button class="px-4 py-2 rounded-lg text-body-sm font-medium border border-outline-variant/80 hover:bg-surface-container transition-colors" data-close-modal="modal-athlete-detail">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Coach Assignment Modal -->
+  <div class="modal-overlay" id="modal-coach-assign">
+    <div class="bg-surface-container-lowest max-w-xl w-full mx-4 rounded-xl border border-outline-variant/60 shadow-2xl overflow-hidden flex flex-col">
+      <div class="p-6 border-b border-outline-variant/30 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-secondary text-[24px]">person_add</span>
+          <h3 class="text-headline-sm font-bold text-on-surface" id="modal-c-title">Assign Athletes to Coach</h3>
+        </div>
+        <button class="text-on-surface-variant hover:text-on-surface p-1 rounded-lg" data-close-modal="modal-coach-assign">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+
+      <div class="p-6 flex flex-col gap-4 overflow-y-auto max-h-[60vh]">
+        <p class="text-body-sm text-on-surface-variant">Select athletes from the national roster to assign to this coach:</p>
+        <div class="flex flex-col gap-2 max-h-60 overflow-y-auto border border-outline-variant/40 rounded-lg p-3" id="modal-c-athlete-list">
+          <div class="text-center py-4 text-on-surface-variant">Loading athletes...</div>
+        </div>
+      </div>
+
+      <div class="p-4 bg-surface-container-low border-t border-outline-variant/30 flex items-center justify-end gap-3">
+        <button class="px-4 py-2 rounded-lg text-body-sm font-medium border border-outline-variant/80 hover:bg-surface-container transition-colors" data-close-modal="modal-coach-assign">Cancel</button>
+        <button class="bg-secondary hover:bg-secondary/90 text-on-secondary px-5 py-2 rounded-lg text-body-sm font-semibold transition-colors" id="btn-save-coach-assign">
+          Save Assignments
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 4: Logout Confirmation -->
+  <div class="modal-overlay" id="modal-logout-confirm">
+    <div class="bg-surface-container-lowest max-w-md w-full mx-4 rounded-xl border border-outline-variant/60 shadow-2xl p-6 flex flex-col gap-4">
+      <div class="flex items-center gap-3 text-error">
+        <span class="material-symbols-outlined text-[28px]">logout</span>
+        <h3 class="text-headline-sm font-bold text-on-surface">Confirm Sign Out</h3>
+      </div>
+      <p class="text-body-sm text-on-surface-variant">Are you sure you want to sign out of the SADHAKA National Admin Portal?</p>
+      <div class="flex items-center justify-end gap-3 mt-2">
+        <button class="px-4 py-2 rounded-lg text-body-sm font-medium border border-outline-variant/80 hover:bg-surface-container transition-colors" data-close-modal="modal-logout-confirm">Cancel</button>
+        <button class="bg-error hover:bg-error/90 text-on-error px-5 py-2 rounded-lg text-body-sm font-semibold transition-colors" id="btn-confirm-signout">Sign Out</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 5: Add Coach Modal -->
+  <div class="modal-overlay" id="modal-add-coach">
+    <div class="bg-surface-container-lowest max-w-xl w-full mx-4 rounded-xl border border-outline-variant/60 shadow-2xl overflow-hidden flex flex-col">
+      <div class="p-6 border-b border-outline-variant/30 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-secondary text-[24px]">sports_handball</span>
+          <div>
+            <h3 class="text-headline-sm font-bold text-on-surface">Register New Coach</h3>
+            <span class="text-xs text-on-surface-variant">Create a certified sports mentor account with authorized supervisory scope.</span>
+          </div>
+        </div>
+        <button class="text-on-surface-variant hover:text-on-surface p-1 rounded-lg" data-close-modal="modal-add-coach">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+
+      <form id="form-add-coach" class="p-6 flex flex-col gap-4 overflow-y-auto max-h-[72vh]">
+        <div id="add-coach-error" class="hidden p-3 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs"></div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="flex flex-col gap-1.5 sm:col-span-2">
+            <label class="text-body-sm font-semibold text-on-surface" for="coach-input-name">Coach Full Name *</label>
+            <input type="text" id="coach-input-name" required class="h-10 px-3 bg-surface border border-outline-variant/80 rounded-lg text-body-sm focus:outline-none focus:border-secondary" placeholder="e.g., Satpal Singh Gill">
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label class="text-body-sm font-semibold text-on-surface" for="coach-input-email">Official Email Address *</label>
+            <input type="email" id="coach-input-email" required class="h-10 px-3 bg-surface border border-outline-variant/80 rounded-lg text-body-sm focus:outline-none focus:border-secondary" placeholder="coach.name@sadhaka.demo">
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label class="text-body-sm font-semibold text-on-surface" for="coach-input-phone">Contact Phone</label>
+            <input type="tel" id="coach-input-phone" class="h-10 px-3 bg-surface border border-outline-variant/80 rounded-lg text-body-sm focus:outline-none focus:border-secondary" placeholder="+91-98123-45678">
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label class="text-body-sm font-semibold text-on-surface" for="coach-input-specialization">Coaching Specialization *</label>
+            <select id="coach-input-specialization" required class="h-10 px-3 bg-surface border border-outline-variant/80 rounded-lg text-body-sm focus:outline-none focus:border-secondary">
+              <option value="Wrestling">Wrestling (Combat &amp; Grip)</option>
+              <option value="Athletics">Athletics (Sprints &amp; Jumps)</option>
+              <option value="Badminton">Badminton (Agility &amp; Reflex)</option>
+              <option value="Swimming">Swimming (Aquatics &amp; Endurance)</option>
+              <option value="Boxing">Boxing (Striking &amp; Power)</option>
+              <option value="Multi-Sport">Multi-Sport High Performance</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label class="text-body-sm font-semibold text-on-surface" for="coach-input-exp">Years of Experience</label>
+            <input type="number" id="coach-input-exp" min="0" max="50" value="8" class="h-10 px-3 bg-surface border border-outline-variant/80 rounded-lg text-body-sm focus:outline-none focus:border-secondary">
+          </div>
+
+          <div class="flex flex-col gap-1.5 sm:col-span-2">
+            <label class="text-body-sm font-semibold text-on-surface" for="coach-input-location">Training Center / Location</label>
+            <input type="text" id="coach-input-location" class="h-10 px-3 bg-surface border border-outline-variant/80 rounded-lg text-body-sm focus:outline-none focus:border-secondary" placeholder="e.g., SAI NCOE Patiala, Punjab">
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label class="text-body-sm font-semibold text-on-surface" for="coach-input-status">Account Status</label>
+            <select id="coach-input-status" class="h-10 px-3 bg-surface border border-outline-variant/80 rounded-lg text-body-sm focus:outline-none focus:border-secondary">
+              <option value="active">Active</option>
+              <option value="inactive">Inactive</option>
+              <option value="suspended">Suspended</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label class="text-body-sm font-semibold text-on-surface" for="coach-input-pw">Temporary Password</label>
+            <input type="password" id="coach-input-pw" minlength="8" required placeholder="Minimum 8 characters" class="h-10 px-3 bg-surface border border-outline-variant/80 rounded-lg text-body-sm font-mono focus:outline-none focus:border-secondary">
+          </div>
+        </div>
+
+        <div class="p-4 bg-surface-container-low border-t border-outline-variant/30 flex items-center justify-end gap-3 -mx-6 -mb-6 mt-4">
+          <button type="button" class="px-4 py-2 rounded-lg text-body-sm font-medium border border-outline-variant/80 hover:bg-surface-container transition-colors" data-close-modal="modal-add-coach">Cancel</button>
+          <button type="submit" class="bg-secondary hover:bg-secondary/90 text-on-secondary px-5 py-2 rounded-lg text-body-sm font-semibold transition-colors flex items-center gap-2" id="btn-submit-add-coach">
+            <span class="material-symbols-outlined text-[18px]">how_to_reg</span>
+            <span>Create Coach Account</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 6: Add Athlete Modal -->
+  <div class="modal-overlay" id="modal-add-athlete">
+    <div class="bg-surface-container-lowest max-w-xl w-full mx-4 rounded-xl border border-outline-variant/60 shadow-2xl overflow-hidden flex flex-col">
+      <div class="p-6 border-b border-outline-variant/30 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-secondary text-[24px]">sports_martial_arts</span>
+          <div>
+            <h3 class="text-headline-sm font-bold text-on-surface">Register New Athlete</h3>
+            <span class="text-xs text-on-surface-variant">Add an athlete to the national talent assessment repository.</span>
+          </div>
+        </div>
+        <button class="text-on-surface-variant hover:text-on-surface p-1 rounded-lg" data-close-modal="modal-add-athlete">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+
+      <form id="form-add-athlete" class="p-6 flex flex-col gap-4 overflow-y-auto max-h-[72vh]">
+        <div id="add-athlete-error" class="hidden p-3 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs"></div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="flex flex-col gap-1.5 sm:col-span-2">
+            <label class="text-body-sm font-semibold text-on-surface" for="ath-input-name">Athlete Full Name *</label>
+            <input type="text" id="ath-input-name" required class="h-10 px-3 bg-surface border border-outline-variant/80 rounded-lg text-body-sm focus:outline-none focus:border-secondary" placeholder="e.g., Aarav Sharma">
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label class="text-body-sm font-semibold text-on-surface" for="ath-input-email">Email Address *</label>
+            <input type="email" id="ath-input-email" required class="h-10 px-3 bg-surface border border-outline-variant/80 rounded-lg text-body-sm focus:outline-none focus:border-secondary" placeholder="aarav.sharma@sadhaka.demo">
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label class="text-body-sm font-semibold text-on-surface" for="ath-input-phone">Contact Phone</label>
+            <input type="tel" id="ath-input-phone" class="h-10 px-3 bg-surface border border-outline-variant/80 rounded-lg text-body-sm focus:outline-none focus:border-secondary" placeholder="+91-98100-11223">
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label class="text-body-sm font-semibold text-on-surface" for="ath-input-gender">Gender *</label>
+            <select id="ath-input-gender" class="h-10 px-3 bg-surface border border-outline-variant/80 rounded-lg text-body-sm focus:outline-none focus:border-secondary">
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label class="text-body-sm font-semibold text-on-surface" for="ath-input-age">Age (Years) *</label>
+            <input type="number" id="ath-input-age" min="6" max="45" value="17" required class="h-10 px-3 bg-surface border border-outline-variant/80 rounded-lg text-body-sm focus:outline-none focus:border-secondary">
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label class="text-body-sm font-semibold text-on-surface" for="ath-input-dob">Date of Birth</label>
+            <input type="date" id="ath-input-dob" value="2009-05-15" class="h-10 px-3 bg-surface border border-outline-variant/80 rounded-lg text-body-sm focus:outline-none focus:border-secondary">
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label class="text-body-sm font-semibold text-on-surface" for="ath-input-sport">Primary Sport *</label>
+            <select id="ath-input-sport" class="h-10 px-3 bg-surface border border-outline-variant/80 rounded-lg text-body-sm focus:outline-none focus:border-secondary">
+              <option value="Athletics">Athletics (Track &amp; Field)</option>
+              <option value="Wrestling">Wrestling (Combat)</option>
+              <option value="Badminton">Badminton (Racket &amp; Agility)</option>
+              <option value="Swimming">Swimming (Aquatics)</option>
+              <option value="Boxing">Boxing (Striking)</option>
+              <option value="Football">Football</option>
+              <option value="Cricket">Cricket</option>
+              <option value="Tennis">Tennis</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-1.5 sm:col-span-2">
+            <label class="text-body-sm font-semibold text-on-surface" for="ath-input-location">Location / State</label>
+            <input type="text" id="ath-input-location" class="h-10 px-3 bg-surface border border-outline-variant/80 rounded-lg text-body-sm focus:outline-none focus:border-secondary" placeholder="e.g., Rohtak, Haryana">
+          </div>
+
+          <div class="flex flex-col gap-1.5 sm:col-span-2">
+            <label class="text-body-sm font-semibold text-on-surface" for="ath-input-coach">Supervising Coach Assignment</label>
+            <select id="ath-input-coach" class="h-10 px-3 bg-surface border border-outline-variant/80 rounded-lg text-body-sm focus:outline-none focus:border-secondary">
+              <option value="">-- Unassigned (Self-Directed) --</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-1.5 sm:col-span-2">
+            <label class="text-body-sm font-semibold text-on-surface" for="ath-input-interests">Sports Interests &amp; Disciplines</label>
+            <input type="text" id="ath-input-interests" class="h-10 px-3 bg-surface border border-outline-variant/80 rounded-lg text-body-sm focus:outline-none focus:border-secondary" placeholder="e.g., 100m sprint, vertical jump, aerobic endurance">
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label class="text-body-sm font-semibold text-on-surface" for="ath-input-status">Account Status</label>
+            <select id="ath-input-status" class="h-10 px-3 bg-surface border border-outline-variant/80 rounded-lg text-body-sm focus:outline-none focus:border-secondary">
+              <option value="active">Active</option>
+              <option value="inactive">Inactive</option>
+              <option value="suspended">Suspended</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label class="text-body-sm font-semibold text-on-surface" for="ath-input-pw">Temporary Password</label>
+            <input type="password" id="ath-input-pw" minlength="8" required placeholder="Minimum 8 characters" class="h-10 px-3 bg-surface border border-outline-variant/80 rounded-lg text-body-sm font-mono focus:outline-none focus:border-secondary">
+          </div>
+        </div>
+
+        <div class="p-4 bg-surface-container-low border-t border-outline-variant/30 flex items-center justify-end gap-3 -mx-6 -mb-6 mt-4">
+          <button type="button" class="px-4 py-2 rounded-lg text-body-sm font-medium border border-outline-variant/80 hover:bg-surface-container transition-colors" data-close-modal="modal-add-athlete">Cancel</button>
+          <button type="submit" class="bg-secondary hover:bg-secondary/90 text-on-secondary px-5 py-2 rounded-lg text-body-sm font-semibold transition-colors flex items-center gap-2" id="btn-submit-add-athlete">
+            <span class="material-symbols-outlined text-[18px]">person_add</span>
+            <span>Create Athlete Account</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 7: User Detail Modal -->
+  <div class="modal-overlay" id="modal-user-detail">
+    <div class="bg-surface-container-lowest max-w-2xl w-full mx-4 rounded-xl border border-outline-variant/60 shadow-2xl overflow-hidden flex flex-col">
+      <div class="p-6 border-b border-outline-variant/30 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-full bg-secondary text-on-secondary font-bold flex items-center justify-center text-base" id="mud-avatar">--</div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h3 class="text-headline-sm font-bold text-on-surface" id="mud-name">User Profile</h3>
+              <span class="px-2 py-0.5 text-xs font-semibold rounded-full bg-secondary/15 text-secondary" id="mud-role-badge">Athlete</span>
+              <span class="px-2 py-0.5 text-xs font-semibold rounded-full bg-emerald-100 text-emerald-800" id="mud-status-badge">Active</span>
+            </div>
+            <span class="text-xs text-on-surface-variant font-mono" id="mud-uid">UID</span>
+          </div>
+        </div>
+        <button class="text-on-surface-variant hover:text-on-surface p-1 rounded-lg" data-close-modal="modal-user-detail">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+
+      <div class="p-6 flex flex-col gap-6 overflow-y-auto max-h-[70vh]">
+        <!-- Core Profile Information -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 bg-surface-container-low p-4 rounded-xl text-body-sm">
+          <div class="flex flex-col">
+            <span class="text-xs text-on-surface-variant">Email Address</span>
+            <span class="font-medium text-on-surface truncate" id="mud-email">--</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="text-xs text-on-surface-variant">Phone</span>
+            <span class="font-medium text-on-surface" id="mud-phone">--</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="text-xs text-on-surface-variant">Location</span>
+            <span class="font-medium text-on-surface" id="mud-location">--</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="text-xs text-on-surface-variant" id="mud-label-specialty">Sport / Discipline</span>
+            <span class="font-semibold text-secondary" id="mud-specialty">--</span>
+          </div>
+        </div>
+
+        <!-- Section A: For Athlete -->
+        <div id="mud-athlete-section" class="flex flex-col gap-4">
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+            <div class="p-3 bg-surface-container-low rounded-lg flex flex-col">
+              <span class="text-xs text-on-surface-variant">Assigned Coach</span>
+              <span class="font-semibold text-on-surface" id="mud-assigned-coach">None</span>
+            </div>
+            <div class="p-3 bg-surface-container-low rounded-lg flex flex-col">
+              <span class="text-xs text-on-surface-variant">Completed Trials</span>
+              <span class="font-semibold text-on-surface" id="mud-total-trials">0</span>
+            </div>
+            <div class="p-3 bg-surface-container-low rounded-lg flex flex-col">
+              <span class="text-xs text-on-surface-variant">Latest Raw Score</span>
+              <span class="font-bold text-secondary text-base" id="mud-latest-score">--</span>
+            </div>
+          </div>
+
+          <!-- Latest AI Sports Recommendation Card -->
+          <div class="p-4 rounded-xl border border-secondary/30 bg-secondary/5 flex flex-col gap-2" id="mud-rec-card">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-secondary text-[20px]">recommend</span>
+                <span class="font-bold text-body-sm text-secondary">AI Sports Recommendation</span>
+              </div>
+              <span class="px-2 py-0.5 text-xs font-bold rounded-full bg-secondary-container text-on-secondary-container" id="mud-rec-score">-- / 100</span>
+            </div>
+            <div class="flex items-center gap-4 text-body-sm">
+              <div>Top Sport: <span class="font-bold text-on-surface" id="mud-rec-sport">--</span></div>
+              <div class="text-xs text-on-surface-variant" id="mud-rec-meta">Rule-based MAUT</div>
+            </div>
+          </div>
+
+          <!-- Linked Assessment Trials List -->
+          <div class="flex flex-col gap-2">
+            <h4 class="text-body-sm font-bold text-on-surface">Recent Assessment Trials</h4>
+            <div class="border border-outline-variant/40 rounded-xl overflow-hidden max-h-48 overflow-y-auto">
+              <table class="w-full text-left text-xs border-collapse">
+                <thead class="bg-surface-container-low text-on-surface-variant uppercase text-[10px]">
+                  <tr>
+                    <th class="py-2 px-3">Test</th>
+                    <th class="py-2 px-3">Raw Score</th>
+                    <th class="py-2 px-3">Valid Reps</th>
+                    <th class="py-2 px-3">Status</th>
+                    <th class="py-2 px-3">Date</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-variant/20" id="mud-trials-tbody">
+                  <tr><td colspan="5" class="py-4 text-center text-on-surface-variant">No assessment trials recorded.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section B: For Coach -->
+        <div id="mud-coach-section" class="hidden flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <h4 class="text-body-sm font-bold text-on-surface">Assigned Athletes Roster (<span id="mud-assigned-count">0</span>)</h4>
+          </div>
+          <div class="border border-outline-variant/40 rounded-xl overflow-hidden max-h-56 overflow-y-auto">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead class="bg-surface-container-low text-on-surface-variant uppercase text-[10px]">
+                <tr>
+                  <th class="py-2 px-3">Athlete Name</th>
+                  <th class="py-2 px-3">Primary Sport</th>
+                  <th class="py-2 px-3">Location</th>
+                  <th class="py-2 px-3">Status</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant/20" id="mud-athletes-tbody">
+                <tr><td colspan="4" class="py-4 text-center text-on-surface-variant">No athletes currently assigned.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-4 bg-surface-container-low border-t border-outline-variant/30 flex items-center justify-between">
+        <button class="bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors" id="btn-mud-toggle-status">
+          <span class="material-symbols-outlined text-[16px]">sync_alt</span>
+          <span id="mud-toggle-status-text">Toggle Status</span>
+        </button>
+        <div class="flex items-center gap-2">
+          <button class="px-4 py-2 rounded-lg text-body-sm font-medium border border-outline-variant/80 hover:bg-surface-container transition-colors" data-close-modal="modal-user-detail">Close</button>
+          <button class="bg-secondary hover:bg-secondary/90 text-on-secondary px-4 py-2 rounded-lg text-body-sm font-semibold transition-colors flex items-center gap-1.5" id="btn-mud-edit">
+            <span class="material-symbols-outlined text-[16px]">edit</span>
+            <span>Edit Profile</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 8: Edit User Modal -->
+  <div class="modal-overlay" id="modal-edit-user">
+    <div class="bg-surface-container-lowest max-w-xl w-full mx-4 rounded-xl border border-outline-variant/60 shadow-2xl overflow-hidden flex flex-col">
+      <div class="p-6 border-b border-outline-variant/30 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-secondary text-[24px]">edit_note</span>
+          <div>
+            <h3 class="text-headline-sm font-bold text-on-surface">Edit User Profile</h3>
+            <span class="text-xs text-on-surface-variant" id="edit-user-sub">Update profile attributes and supervisory assignments.</span>
+          </div>
+        </div>
+        <button class="text-on-surface-variant hover:text-on-surface p-1 rounded-lg" data-close-modal="modal-edit-user">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+
+      <form id="form-edit-user" class="p-6 flex flex-col gap-4 overflow-y-auto max-h-[70vh]">
+        <input type="hidden" id="edit-user-id">
+        <div id="edit-user-error" class="hidden p-3 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs"></div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="flex flex-col gap-1.5 sm:col-span-2">
+            <label class="text-body-sm font-semibold text-on-surface" for="edit-input-name">Full Name *</label>
+            <input type="text" id="edit-input-name" required class="h-10 px-3 bg-surface border border-outline-variant/80 rounded-lg text-body-sm focus:outline-none focus:border-secondary">
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label class="text-body-sm font-semibold text-on-surface" for="edit-input-email">Email Address *</label>
+            <input type="email" id="edit-input-email" required class="h-10 px-3 bg-surface border border-outline-variant/80 rounded-lg text-body-sm focus:outline-none focus:border-secondary">
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label class="text-body-sm font-semibold text-on-surface" for="edit-input-phone">Phone</label>
+            <input type="tel" id="edit-input-phone" class="h-10 px-3 bg-surface border border-outline-variant/80 rounded-lg text-body-sm focus:outline-none focus:border-secondary">
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label class="text-body-sm font-semibold text-on-surface" for="edit-input-location">Location / State</label>
+            <input type="text" id="edit-input-location" class="h-10 px-3 bg-surface border border-outline-variant/80 rounded-lg text-body-sm focus:outline-none focus:border-secondary">
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label class="text-body-sm font-semibold text-on-surface" for="edit-input-status">Account Status</label>
+            <select id="edit-input-status" class="h-10 px-3 bg-surface border border-outline-variant/80 rounded-lg text-body-sm focus:outline-none focus:border-secondary">
+              <option value="active">Active</option>
+              <option value="inactive">Inactive</option>
+              <option value="suspended">Suspended</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-1.5 sm:col-span-2" id="edit-group-coach-select">
+            <label class="text-body-sm font-semibold text-on-surface" for="edit-input-assigned-coach">Assigned Coach</label>
+            <select id="edit-input-assigned-coach" class="h-10 px-3 bg-surface border border-outline-variant/80 rounded-lg text-body-sm focus:outline-none focus:border-secondary">
+              <option value="">-- No Coach Assigned --</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="p-4 bg-surface-container-low border-t border-outline-variant/30 flex items-center justify-end gap-3 -mx-6 -mb-6 mt-4">
+          <button type="button" class="px-4 py-2 rounded-lg text-body-sm font-medium border border-outline-variant/80 hover:bg-surface-container transition-colors" data-close-modal="modal-edit-user">Cancel</button>
+          <button type="submit" class="bg-secondary hover:bg-secondary/90 text-on-secondary px-5 py-2 rounded-lg text-body-sm font-semibold transition-colors flex items-center gap-2" id="btn-submit-edit-user">
+            <span class="material-symbols-outlined text-[18px]">save</span>
+            <span>Save Profile Changes</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none" id="toast-container"></div>
+
+  <!-- Admin Application Logic -->
+  <script src="app.js?v=20261224s"></script>
+</body>
+</html>

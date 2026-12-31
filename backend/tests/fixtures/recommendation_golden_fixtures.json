@@ -1,0 +1,178 @@
+{
+  "description": "Golden test fixtures for Sports AI provisional recommendation engine parity verification across Python and JavaScript.",
+  "rulesVersion": "v1.0.0",
+  "fixtures": [
+    {
+      "id": "empty_battery",
+      "name": "Empty Assessment Sessions (Zero Data)",
+      "gender": "male",
+      "sessions": [],
+      "expected": {
+        "isDataSufficient": false,
+        "status": "insufficient_data",
+        "readinessScore": null,
+        "rankedSportsCount": 0
+      }
+    },
+    {
+      "id": "single_domain",
+      "name": "Single Domain Assessment (Incomplete Battery)",
+      "gender": "male",
+      "sessions": [
+        {
+          "exerciseType": "squats",
+          "score": 26
+        }
+      ],
+      "expected": {
+        "isDataSufficient": false,
+        "status": "insufficient_data",
+        "readinessScore": null,
+        "rankedSportsCount": 0,
+        "testedDomain": "Strength"
+      }
+    },
+    {
+      "id": "sprinter_profile",
+      "name": "Explosive Sprinter Profile (Speed + Power + Agility)",
+      "gender": "male",
+      "sessions": [
+        {
+          "exerciseType": "thirtyMeterSprint",
+          "score": 4.1
+        },
+        {
+          "exerciseType": "verticalJump",
+          "score": 65.0
+        },
+        {
+          "exerciseType": "standingLongJump",
+          "score": 2.05
+        },
+        {
+          "exerciseType": "fiveTenFiveShuttleRun",
+          "score": 4.35
+        },
+        {
+          "exerciseType": "squats",
+          "score": 25.0
+        }
+      ],
+      "expected": {
+        "isDataSufficient": true,
+        "status": "success",
+        "minReadinessScore": 85,
+        "topCandidateSports": [
+          "athletics",
+          "football",
+          "cricket",
+          "kho-kho"
+        ]
+      }
+    },
+    {
+      "id": "endurance_runner_profile",
+      "name": "Endurance Distance Runner Profile (Endurance + Agility + Moderate Strength)",
+      "gender": "male",
+      "sessions": [
+        {
+          "exerciseType": "endurance1600m",
+          "score": 345.0
+        },
+        {
+          "exerciseType": "sixHundredMeterRun",
+          "score": 142.0
+        },
+        {
+          "exerciseType": "beepTest",
+          "score": 88
+        },
+        {
+          "exerciseType": "thirtyMeterSprint",
+          "score": 5.4
+        },
+        {
+          "exerciseType": "pushUps",
+          "score": 16
+        }
+      ],
+      "expected": {
+        "isDataSufficient": true,
+        "status": "success",
+        "topCandidateSports": [
+          "athletics",
+          "football",
+          "hockey"
+        ]
+      }
+    },
+    {
+      "id": "combat_female_athlete",
+      "name": "Combat & Power Female Athlete (Upper Power + Core + Strength)",
+      "gender": "female",
+      "sessions": [
+        {
+          "exerciseType": "medicineBallThrow",
+          "score": 6.8
+        },
+        {
+          "exerciseType": "pushUps",
+          "score": 24
+        },
+        {
+          "exerciseType": "squats",
+          "score": 24
+        },
+        {
+          "exerciseType": "plank",
+          "score": 105.0
+        },
+        {
+          "exerciseType": "singleLegBalance",
+          "score": 45.0
+        }
+      ],
+      "expected": {
+        "isDataSufficient": true,
+        "status": "success",
+        "topCandidateSports": [
+          "wrestling",
+          "boxing",
+          "kabaddi"
+        ]
+      }
+    },
+    {
+      "id": "boundary_and_invalid",
+      "name": "Boundary Values and Invalid Measurements",
+      "gender": "male",
+      "sessions": [
+        {
+          "exerciseType": "thirtyMeterSprint",
+          "score": -4.5
+        },
+        {
+          "exerciseType": "pushUps",
+          "score": "not_a_number"
+        },
+        {
+          "exerciseType": "squats",
+          "score": 15
+        },
+        {
+          "exerciseType": "verticalJump",
+          "score": 30.5
+        },
+        {
+          "exerciseType": "lateralMovement",
+          "score": 42
+        }
+      ],
+      "expected": {
+        "isDataSufficient": true,
+        "status": "success",
+        "invalidCount": 2
+      }
+    }
+  ]
+}

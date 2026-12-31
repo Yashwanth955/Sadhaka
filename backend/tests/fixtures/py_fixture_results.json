@@ -1,0 +1,1543 @@
+{
+  "empty_battery": {
+    "status": "insufficient_data",
+    "rulesVersion": "v1.0.0",
+    "effectiveDate": "2026-10-25",
+    "methodology": "provisional_rules",
+    "methodologyDescription": "Multi-Attribute Utility Theory (MAUT) with evidence-backed physiological weighting. Normalizes raw physical measurements into utility values [0, 100] and computes weighted domain fit without fabricating athletic success probabilities.",
+    "disclaimer": "This provisional recommendation represents a physical fitness attribute match against documented physiological demands of sports. It is NOT a prediction or probability of athletic success. Technical skill, coaching, tactics, cognitive processing, psychological resilience, and long-term deliberate practice are essential determinants of sports achievement.",
+    "isDataSufficient": false,
+    "hasSessions": false,
+    "readinessScore": null,
+    "domainScores": {},
+    "rankedSports": [],
+    "testedCount": 0,
+    "invalidMeasurements": [],
+    "insufficientDataReason": "At least 2 distinct assessment domains must be completed to prevent speculative sport matching."
+  },
+  "single_domain": {
+    "status": "insufficient_data",
+    "rulesVersion": "v1.0.0",
+    "effectiveDate": "2026-10-25",
+    "methodology": "provisional_rules",
+    "methodologyDescription": "Multi-Attribute Utility Theory (MAUT) with evidence-backed physiological weighting. Normalizes raw physical measurements into utility values [0, 100] and computes weighted domain fit without fabricating athletic success probabilities.",
+    "disclaimer": "This provisional recommendation represents a physical fitness attribute match against documented physiological demands of sports. It is NOT a prediction or probability of athletic success. Technical skill, coaching, tactics, cognitive processing, psychological resilience, and long-term deliberate practice are essential determinants of sports achievement.",
+    "isDataSufficient": false,
+    "hasSessions": true,
+    "readinessScore": 90,
+    "domainScores": {
+      "Strength": 90
+    },
+    "rankedSports": [],
+    "testedCount": 1,
+    "invalidMeasurements": [],
+    "insufficientDataReason": "At least 2 distinct assessment domains must be completed to prevent speculative sport matching."
+  },
+  "sprinter_profile": {
+    "status": "success",
+    "rulesVersion": "v1.0.0",
+    "effectiveDate": "2026-10-25",
+    "methodology": "provisional_rules",
+    "methodologyDescription": "Multi-Attribute Utility Theory (MAUT) with evidence-backed physiological weighting. Normalizes raw physical measurements into utility values [0, 100] and computes weighted domain fit without fabricating athletic success probabilities.",
+    "disclaimer": "This provisional recommendation represents a physical fitness attribute match against documented physiological demands of sports. It is NOT a prediction or probability of athletic success. Technical skill, coaching, tactics, cognitive processing, psychological resilience, and long-term deliberate practice are essential determinants of sports achievement.",
+    "isDataSufficient": true,
+    "hasSessions": true,
+    "readinessScore": 93,
+    "domainScores": {
+      "Speed": 95,
+      "Power": 91,
+      "Agility": 95,
+      "Strength": 90
+    },
+    "rankedSports": [
+      {
+        "sportId": "basketball",
+        "sportName": "Basketball",
+        "provisionalFitScore": 91,
+        "tier": "High Potential Match",
+        "completeness": 0.9,
+        "testedAttributes": [
+          "verticalJump",
+          "fiveTenFiveShuttleRun",
+          "thirtyMeterSprint",
+          "standingLongJump"
+        ],
+        "missingEssentialTests": [],
+        "missingAttributes": [
+          "beepTest"
+        ],
+        "strengths": [
+          "Vertical Jump (65.0 cm)",
+          "5-10-5 Shuttle Run (4.35 s)",
+          "30m Sprint (4.1 s)",
+          "Standing Long Jump (2.05 m)"
+        ],
+        "contradictions": [],
+        "rationale": "Basketball demands superior vertical jump displacement for rebounding/shooting, multi-directional lateral court defense, and fast-break speed.",
+        "sources": [
+          "SAI / Khelo India Talent Identification Protocols (May 2021) p. 56-58",
+          "NBA Draft Combine Physical Profiling Standards"
+        ],
+        "reviewStatus": "provisional_evidence_based",
+        "subEvents": null,
+        "rawAssessments": {
+          "Vertical Jump": "65.0 cm",
+          "5-10-5 Shuttle Run": "4.35 s",
+          "30m Sprint": "4.1 s",
+          "Standing Long Jump": "2.05 m"
+        }
+      },
+      {
+        "sportId": "athletics",
+        "sportName": "Athletics (Track & Field)",
+        "provisionalFitScore": 87,
+        "tier": "Moderate Potential Match",
+        "completeness": 0.7,
+        "testedAttributes": [
+          "thirtyMeterSprint",
+          "standingLongJump",
+          "verticalJump"
+        ],
+        "missingEssentialTests": [],
+        "missingAttributes": [
+          "endurance1600m",
+          "medicineBallThrow"
+        ],
+        "strengths": [
+          "30m Sprint (4.1 s)",
+          "Standing Long Jump (2.05 m)",
+          "Vertical Jump (65.0 cm)"
+        ],
+        "contradictions": [],
+        "rationale": "Athletics encompasses discrete energetic pathways: ATP-CP for sprinting and jumps, glycolytic for throwing and 800m, and oxidative for distance running.",
+        "sources": [
+          "SAI / Khelo India Talent Identification Protocols (May 2021) p. 5-12",
+          "World Athletics Coaching Guidelines & Scoring Tables"
+        ],
+        "reviewStatus": "provisional_evidence_based",
+        "subEvents": [
+          {
+            "subEventId": "athletics-jumps",
+            "subEventName": "Track & Field (Long Jump & High Jump)",
+            "fitScore": 89,
+            "completeness": 0.9
+          },
+          {
+            "subEventId": "athletics-sprints",
+            "subEventName": "Track & Field (Sprints & Hurdles)",
+            "fitScore": 86,
+            "completeness": 0.75
+          },
+          {
+            "subEventId": "athletics-throwing",
+            "subEventName": "Track & Field (Shot Put & Javelin)",
+            "fitScore": 73,
+            "completeness": 0.35
+          },
+          {
+            "subEventId": "athletics-distance",
+            "subEventName": "Track & Field (Middle & Distance)",
+            "fitScore": 35,
+            "completeness": 0.0
+          }
+        ],
+        "rawAssessments": {
+          "30m Sprint": "4.1 s",
+          "Standing Long Jump": "2.05 m",
+          "Vertical Jump": "65.0 cm"
+        }
+      },
+      {
+        "sportId": "football",
+        "sportName": "Football",
+        "provisionalFitScore": 87,
+        "tier": "Moderate Potential Match",
+        "completeness": 0.65,
+        "testedAttributes": [
+          "thirtyMeterSprint",
+          "fiveTenFiveShuttleRun",
+          "verticalJump"
+        ],
+        "missingEssentialTests": [],
+        "missingAttributes": [
+          "beepTest",
+          "fourByTenShuttle"
+        ],
+        "strengths": [
+          "30m Sprint (4.1 s)",
+          "5-10-5 Shuttle Run (4.35 s)",
+          "Vertical Jump (65.0 cm)"
+        ],
+        "contradictions": [],
+        "rationale": "Football requires repeat-sprint ability, rapid change of direction in tight spaces, high aerobic recovery (VO2 max), and aerial takeoff power.",
+        "sources": [
+          "SAI / Khelo India Talent Identification Protocols (May 2021) p. 94-96",
+          "FIFA Medical Assessment and Research Centre (F-MARC) Physical Profiling"
+        ],
+        "reviewStatus": "provisional_evidence_based",
+        "subEvents": null,
+        "rawAssessments": {
+          "30m Sprint": "4.1 s",
+          "5-10-5 Shuttle Run": "4.35 s",
+          "Vertical Jump": "65.0 cm"
+        }
+      },
+      {
+        "sportId": "cricket",
+        "sportName": "Cricket",
+        "provisionalFitScore": 85,
+        "tier": "Moderate Potential Match",
+        "completeness": 0.55,
+        "testedAttributes": [
+          "thirtyMeterSprint",
+          "verticalJump",
+          "fiveTenFiveShuttleRun"
+        ],
+        "missingEssentialTests": [],
+        "missingAttributes": [
+          "medicineBallThrow",
+          "reactionTest",
+          "shoulderMobility",
+          "singleLegBalance"
+        ],
+        "strengths": [
+          "30m Sprint (4.1 s)",
+          "Vertical Jump (65.0 cm)",
+          "5-10-5 Shuttle Run (4.35 s)"
+        ],
+        "contradictions": [],
+        "rationale": "Fast bowling, boundary running, and reflex fielding require high sprint acceleration, explosive shoulder power, multidirectional deceleration, and hand-eye reaction.",
+        "sources": [
+          "SAI / Khelo India Talent Identification Protocols (May 2021) p. 26",
+          "Sports Medicine Australia Cricket Screening Guidelines (2019)"
+        ],
+        "reviewStatus": "provisional_evidence_based",
+        "subEvents": null,
+        "rawAssessments": {
+          "30m Sprint": "4.1 s",
+          "Vertical Jump": "65.0 cm",
+          "5-10-5 Shuttle Run": "4.35 s"
+        }
+      },
+      {
+        "sportId": "kho-kho",
+        "sportName": "Kho-Kho",
+        "provisionalFitScore": 81,
+        "tier": "Moderate Potential Match",
+        "completeness": 0.65,
+        "testedAttributes": [
+          "thirtyMeterSprint",
+          "fiveTenFiveShuttleRun",
+          "standingLongJump"
+        ],
+        "missingEssentialTests": [
+          "lateralMovement"
+        ],
+        "missingAttributes": [
+          "lateralMovement",
+          "reactionTest"
+        ],
+        "strengths": [
+          "30m Sprint (4.1 s)",
+          "5-10-5 Shuttle Run (4.35 s)",
+          "Standing Long Jump (2.05 m)"
+        ],
+        "contradictions": [
+          "Missing essential assessment(s): Lateral Movement. Score confidence is discounted."
+        ],
+        "rationale": "Kho-Kho demands explosive zero-to-top speed acceleration, extreme turning agility around poles, low-center-of-gravity dodging, and quick reaction.",
+        "sources": [
+          "SAI / Khelo India Talent Identification Protocols (May 2021) p. 217-219",
+          "Kho Kho Federation of India Physical Assessment Standards"
+        ],
+        "reviewStatus": "provisional_evidence_based",
+        "subEvents": null,
+        "rawAssessments": {
+          "30m Sprint": "4.1 s",
+          "5-10-5 Shuttle Run": "4.35 s",
+          "Standing Long Jump": "2.05 m"
+        }
+      },
+      {
+        "sportId": "kabaddi",
+        "sportName": "Kabaddi",
+        "provisionalFitScore": 78,
+        "tier": "Moderate Potential Match",
+        "completeness": 0.6,
+        "testedAttributes": [
+          "standingLongJump",
+          "squats",
+          "fiveTenFiveShuttleRun"
+        ],
+        "missingEssentialTests": [
+          "plank"
+        ],
+        "missingAttributes": [
+          "plank",
+          "pushUps"
+        ],
+        "strengths": [
+          "Standing Long Jump (2.05 m)",
+          "Squats (30s) (25.0 reps)",
+          "5-10-5 Shuttle Run (4.35 s)"
+        ],
+        "contradictions": [
+          "Missing essential assessment(s): Plank. Score confidence is discounted."
+        ],
+        "rationale": "Kabaddi requires sudden horizontal lunging power for ankle/thigh holds, immovable core rigidity during raids, and rapid change of direction.",
+        "sources": [
+          "SAI / Khelo India Talent Identification Protocols (May 2021) p. 152-155",
+          "International Kabaddi Federation (IKF) Conditioning Standards"
+        ],
+        "reviewStatus": "provisional_evidence_based",
+        "subEvents": null,
+        "rawAssessments": {
+          "Standing Long Jump": "2.05 m",
+          "Squats (30s)": "25.0 reps",
+          "5-10-5 Shuttle Run": "4.35 s"
+        }
+      },
+      {
+        "sportId": "volleyball",
+        "sportName": "Volleyball",
+        "provisionalFitScore": 77,
+        "tier": "Developing Candidate",
+        "completeness": 0.55,
+        "testedAttributes": [
+          "verticalJump",
+          "standingLongJump"
+        ],
+        "missingEssentialTests": [
+          "shoulderMobility"
+        ],
+        "missingAttributes": [
+          "shoulderMobility",
+          "lateralMovement",
+          "reactionTest"
+        ],
+        "strengths": [
+          "Vertical Jump (65.0 cm)",
+          "Standing Long Jump (2.05 m)"
+        ],
+        "contradictions": [
+          "Missing essential assessment(s): Shoulder Mobility. Score confidence is discounted."
+        ],
+        "rationale": "Volleyball emphasizes maximum approach vertical takeoff for spikes and blocks, glenohumeral flexibility for attack angles, and floor defense lateral quickness.",
+        "sources": [
+          "SAI / Khelo India Talent Identification Protocols (May 2021) p. 223-226",
+          "FIVB Technical Evaluation Manual"
+        ],
+        "reviewStatus": "provisional_evidence_based",
+        "subEvents": null,
+        "rawAssessments": {
+          "Vertical Jump": "65.0 cm",
+          "Standing Long Jump": "2.05 m"
+        }
+      },
+      {
+        "sportId": "hockey",
+        "sportName": "Hockey",
+        "provisionalFitScore": 77,
+        "tier": "Developing Candidate",
+        "completeness": 0.4,
+        "testedAttributes": [
+          "fiveTenFiveShuttleRun",
+          "thirtyMeterSprint"
+        ],
+        "missingEssentialTests": [
+          "lateralMovement"
+        ],
+        "missingAttributes": [
+          "lateralMovement",
+          "beepTest",
+          "plank"
+        ],
+        "strengths": [
+          "5-10-5 Shuttle Run (4.35 s)",
+          "30m Sprint (4.1 s)"
+        ],
+        "contradictions": [
+          "Missing essential assessment(s): Lateral Movement. Score confidence is discounted."
+        ],
+        "rationale": "Field hockey involves low-crouch acceleration, rapid lateral shuffling, dominant core anti-rotation, and continuous interval aerobic endurance.",
+        "sources": [
+          "SAI / Khelo India Talent Identification Protocols (May 2021) p. 125-127",
+          "International Hockey Federation (FIH) Junior Physical Standards"
+        ],
+        "reviewStatus": "provisional_evidence_based",
+        "subEvents": null,
+        "rawAssessments": {
+          "5-10-5 Shuttle Run": "4.35 s",
+          "30m Sprint": "4.1 s"
+        }
+      },
+      {
+        "sportId": "wrestling",
+        "sportName": "Wrestling",
+        "provisionalFitScore": 74,
+        "tier": "Developing Candidate",
+        "completeness": 0.4,
+        "testedAttributes": [
+          "squats",
+          "standingLongJump"
+        ],
+        "missingEssentialTests": [
+          "pushUps"
+        ],
+        "missingAttributes": [
+          "pushUps",
+          "plank",
+          "sitUps"
+        ],
+        "strengths": [
+          "Squats (30s) (25.0 reps)",
+          "Standing Long Jump (2.05 m)"
+        ],
+        "contradictions": [
+          "Missing essential assessment(s): Push-Ups (Boys) / Modified Push-Ups (Girls). Score confidence is discounted."
+        ],
+        "rationale": "Wrestling demands full-body isometric and concentric pressing power, lower-limb drive for takedowns, and dominant abdominal anti-extension under load.",
+        "sources": [
+          "SAI / Khelo India Talent Identification Protocols (May 2021) p. 249-251",
+          "United World Wrestling (UWW) Conditioning Science Guidelines"
+        ],
+        "reviewStatus": "provisional_evidence_based",
+        "subEvents": null,
+        "rawAssessments": {
+          "Squats (30s)": "25.0 reps",
+          "Standing Long Jump": "2.05 m"
+        }
+      },
+      {
+        "sportId": "badminton",
+        "sportName": "Badminton",
+        "provisionalFitScore": 69,
+        "tier": "Developing Candidate",
+        "completeness": 0.35,
+        "testedAttributes": [
+          "fiveTenFiveShuttleRun",
+          "verticalJump"
+        ],
+        "missingEssentialTests": [
+          "lateralMovement",
+          "reactionTest"
+        ],
+        "missingAttributes": [
+          "lateralMovement",
+          "reactionTest",
+          "shoulderMobility"
+        ],
+        "strengths": [
+          "5-10-5 Shuttle Run (4.35 s)",
+          "Vertical Jump (65.0 cm)"
+        ],
+        "contradictions": [
+          "Missing essential assessment(s): Lateral Movement, Reaction Test. Score confidence is discounted."
+        ],
+        "rationale": "Badminton is characterized by explosive lunges, rapid court turnaround, split-second visual reaction time, and overhead shoulder mobility for smashes.",
+        "sources": [
+          "SAI / Khelo India Talent Identification Protocols (May 2021) p. 41, 51-52",
+          "Badminton World Federation (BWF) Sports Science Guidelines"
+        ],
+        "reviewStatus": "provisional_evidence_based",
+        "subEvents": null,
+        "rawAssessments": {
+          "5-10-5 Shuttle Run": "4.35 s",
+          "Vertical Jump": "65.0 cm"
+        }
+      },
+      {
+        "sportId": "boxing",
+        "sportName": "Boxing",
+        "provisionalFitScore": 66,
+        "tier": "Developing Candidate",
+        "completeness": 0.1,
+        "testedAttributes": [
+          "fiveTenFiveShuttleRun"
+        ],
+        "missingEssentialTests": [
+          "medicineBallThrow",
+          "reactionTest"
+        ],
+        "missingAttributes": [
+          "medicineBallThrow",
+          "reactionTest",
+          "pushUps",
+          "plank"
+        ],
+        "strengths": [
+          "5-10-5 Shuttle Run (4.35 s)"
+        ],
+        "contradictions": [
+          "Missing essential assessment(s): Medicine Ball Throw (Backward Overhead), Reaction Test. Score confidence is discounted."
+        ],
+        "rationale": "Boxing relies on rotational kinetic-chain power for punch delivery, split-second visual stimulus reaction, core rigidity, and upper body endurance.",
+        "sources": [
+          "SAI / Khelo India Talent Identification Protocols (May 2021) p. 62-64, 74",
+          "International Boxing Association (IBA) High Performance Guidelines"
+        ],
+        "reviewStatus": "provisional_evidence_based",
+        "subEvents": null,
+        "rawAssessments": {
+          "5-10-5 Shuttle Run": "4.35 s"
+        }
+      }
+    ],
+    "testedCount": 5,
+    "invalidMeasurements": []
+  },
+  "endurance_runner_profile": {
+    "status": "success",
+    "rulesVersion": "v1.0.0",
+    "effectiveDate": "2026-10-25",
+    "methodology": "provisional_rules",
+    "methodologyDescription": "Multi-Attribute Utility Theory (MAUT) with evidence-backed physiological weighting. Normalizes raw physical measurements into utility values [0, 100] and computes weighted domain fit without fabricating athletic success probabilities.",
+    "disclaimer": "This provisional recommendation represents a physical fitness attribute match against documented physiological demands of sports. It is NOT a prediction or probability of athletic success. Technical skill, coaching, tactics, cognitive processing, psychological resilience, and long-term deliberate practice are essential determinants of sports achievement.",
+    "isDataSufficient": true,
+    "hasSessions": true,
+    "readinessScore": 76,
+    "domainScores": {
+      "Endurance": 93,
+      "Speed": 67,
+      "Strength": 68
+    },
+    "rankedSports": [
+      {
+        "sportId": "football",
+        "sportName": "Football",
+        "provisionalFitScore": 64,
+        "tier": "General Fitness Baseline",
+        "completeness": 0.45,
+        "testedAttributes": [
+          "thirtyMeterSprint",
+          "beepTest"
+        ],
+        "missingEssentialTests": [
+          "fiveTenFiveShuttleRun"
+        ],
+        "missingAttributes": [
+          "fiveTenFiveShuttleRun",
+          "verticalJump",
+          "fourByTenShuttle"
+        ],
+        "strengths": [
+          "Beep Test (88.0 shuttles)"
+        ],
+        "contradictions": [
+          "Missing essential assessment(s): 5-10-5 Shuttle Run. Score confidence is discounted."
+        ],
+        "rationale": "Football requires repeat-sprint ability, rapid change of direction in tight spaces, high aerobic recovery (VO2 max), and aerial takeoff power.",
+        "sources": [
+          "SAI / Khelo India Talent Identification Protocols (May 2021) p. 94-96",
+          "FIFA Medical Assessment and Research Centre (F-MARC) Physical Profiling"
+        ],
+        "reviewStatus": "provisional_evidence_based",
+        "subEvents": null,
+        "rawAssessments": {
+          "30m Sprint": "5.4 s",
+          "Beep Test": "88.0 shuttles"
+        }
+      },
+      {
+        "sportId": "athletics",
+        "sportName": "Athletics (Track & Field)",
+        "provisionalFitScore": 63,
+        "tier": "General Fitness Baseline",
+        "completeness": 0.4,
+        "testedAttributes": [
+          "thirtyMeterSprint",
+          "endurance1600m"
+        ],
+        "missingEssentialTests": [
+          "standingLongJump"
+        ],
+        "missingAttributes": [
+          "standingLongJump",
+          "verticalJump",
+          "medicineBallThrow"
+        ],
+        "strengths": [
+          "1.6km Endurance Run (12+) (345.0 s)"
+        ],
+        "contradictions": [
+          "Missing essential assessment(s): Standing Long Jump. Score confidence is discounted."
+        ],
+        "rationale": "Athletics encompasses discrete energetic pathways: ATP-CP for sprinting and jumps, glycolytic for throwing and 800m, and oxidative for distance running.",
+        "sources": [
+          "SAI / Khelo India Talent Identification Protocols (May 2021) p. 5-12",
+          "World Athletics Coaching Guidelines & Scoring Tables"
+        ],
+        "reviewStatus": "provisional_evidence_based",
+        "subEvents": [
+          {
+            "subEventId": "athletics-distance",
+            "subEventName": "Track & Field (Middle & Distance)",
+            "fitScore": 85,
+            "completeness": 0.7
+          },
+          {
+            "subEventId": "athletics-sprints",
+            "subEventName": "Track & Field (Sprints & Hurdles)",
+            "fitScore": 55,
+            "completeness": 0.4
+          },
+          {
+            "subEventId": "athletics-throwing",
+            "subEventName": "Track & Field (Shot Put & Javelin)",
+            "fitScore": 53,
+            "completeness": 0.25
+          },
+          {
+            "subEventId": "athletics-jumps",
+            "subEventName": "Track & Field (Long Jump & High Jump)",
+            "fitScore": 52,
+            "completeness": 0.25
+          }
+        ],
+        "rawAssessments": {
+          "30m Sprint": "5.4 s",
+          "1.6km Endurance Run (12+)": "345.0 s"
+        }
+      },
+      {
+        "sportId": "hockey",
+        "sportName": "Hockey",
+        "provisionalFitScore": 59,
+        "tier": "General Fitness Baseline",
+        "completeness": 0.4,
+        "testedAttributes": [
+          "thirtyMeterSprint",
+          "beepTest"
+        ],
+        "missingEssentialTests": [
+          "lateralMovement",
+          "fiveTenFiveShuttleRun"
+        ],
+        "missingAttributes": [
+          "lateralMovement",
+          "fiveTenFiveShuttleRun",
+          "plank"
+        ],
+        "strengths": [
+          "Beep Test (88.0 shuttles)"
+        ],
+        "contradictions": [
+          "Missing essential assessment(s): Lateral Movement, 5-10-5 Shuttle Run. Score confidence is discounted."
+        ],
+        "rationale": "Field hockey involves low-crouch acceleration, rapid lateral shuffling, dominant core anti-rotation, and continuous interval aerobic endurance.",
+        "sources": [
+          "SAI / Khelo India Talent Identification Protocols (May 2021) p. 125-127",
+          "International Hockey Federation (FIH) Junior Physical Standards"
+        ],
+        "reviewStatus": "provisional_evidence_based",
+        "subEvents": null,
+        "rawAssessments": {
+          "30m Sprint": "5.4 s",
+          "Beep Test": "88.0 shuttles"
+        }
+      },
+      {
+        "sportId": "basketball",
+        "sportName": "Basketball",
+        "provisionalFitScore": 55,
+        "tier": "General Fitness Baseline",
+        "completeness": 0.3,
+        "testedAttributes": [
+          "thirtyMeterSprint",
+          "beepTest"
+        ],
+        "missingEssentialTests": [
+          "verticalJump",
+          "fiveTenFiveShuttleRun"
+        ],
+        "missingAttributes": [
+          "verticalJump",
+          "fiveTenFiveShuttleRun",
+          "standingLongJump"
+        ],
+        "strengths": [
+          "Beep Test (88.0 shuttles)"
+        ],
+        "contradictions": [
+          "Missing essential assessment(s): Vertical Jump, 5-10-5 Shuttle Run. Score confidence is discounted."
+        ],
+        "rationale": "Basketball demands superior vertical jump displacement for rebounding/shooting, multi-directional lateral court defense, and fast-break speed.",
+        "sources": [
+          "SAI / Khelo India Talent Identification Protocols (May 2021) p. 56-58",
+          "NBA Draft Combine Physical Profiling Standards"
+        ],
+        "reviewStatus": "provisional_evidence_based",
+        "subEvents": null,
+        "rawAssessments": {
+          "30m Sprint": "5.4 s",
+          "Beep Test": "88.0 shuttles"
+        }
+      },
+      {
+        "sportId": "kho-kho",
+        "sportName": "Kho-Kho",
+        "provisionalFitScore": 53,
+        "tier": "General Fitness Baseline",
+        "completeness": 0.3,
+        "testedAttributes": [
+          "thirtyMeterSprint"
+        ],
+        "missingEssentialTests": [
+          "lateralMovement"
+        ],
+        "missingAttributes": [
+          "lateralMovement",
+          "fiveTenFiveShuttleRun",
+          "standingLongJump",
+          "reactionTest"
+        ],
+        "strengths": [
+          "Baseline Measurement Established"
+        ],
+        "contradictions": [
+          "Missing essential assessment(s): Lateral Movement. Score confidence is discounted."
+        ],
+        "rationale": "Kho-Kho demands explosive zero-to-top speed acceleration, extreme turning agility around poles, low-center-of-gravity dodging, and quick reaction.",
+        "sources": [
+          "SAI / Khelo India Talent Identification Protocols (May 2021) p. 217-219",
+          "Kho Kho Federation of India Physical Assessment Standards"
+        ],
+        "reviewStatus": "provisional_evidence_based",
+        "subEvents": null,
+        "rawAssessments": {
+          "30m Sprint": "5.4 s"
+        }
+      },
+      {
+        "sportId": "cricket",
+        "sportName": "Cricket",
+        "provisionalFitScore": 53,
+        "tier": "General Fitness Baseline",
+        "completeness": 0.25,
+        "testedAttributes": [
+          "thirtyMeterSprint"
+        ],
+        "missingEssentialTests": [
+          "verticalJump"
+        ],
+        "missingAttributes": [
+          "verticalJump",
+          "medicineBallThrow",
+          "reactionTest",
+          "fiveTenFiveShuttleRun",
+          "shoulderMobility",
+          "singleLegBalance"
+        ],
+        "strengths": [
+          "Baseline Measurement Established"
+        ],
+        "contradictions": [
+          "Missing essential assessment(s): Vertical Jump. Score confidence is discounted."
+        ],
+        "rationale": "Fast bowling, boundary running, and reflex fielding require high sprint acceleration, explosive shoulder power, multidirectional deceleration, and hand-eye reaction.",
+        "sources": [
+          "SAI / Khelo India Talent Identification Protocols (May 2021) p. 26",
+          "Sports Medicine Australia Cricket Screening Guidelines (2019)"
+        ],
+        "reviewStatus": "provisional_evidence_based",
+        "subEvents": null,
+        "rawAssessments": {
+          "30m Sprint": "5.4 s"
+        }
+      },
+      {
+        "sportId": "wrestling",
+        "sportName": "Wrestling",
+        "provisionalFitScore": 53,
+        "tier": "General Fitness Baseline",
+        "completeness": 0.25,
+        "testedAttributes": [
+          "pushUps"
+        ],
+        "missingEssentialTests": [
+          "squats"
+        ],
+        "missingAttributes": [
+          "squats",
+          "plank",
+          "standingLongJump",
+          "sitUps"
+        ],
+        "strengths": [
+          "Baseline Measurement Established"
+        ],
+        "contradictions": [
+          "Missing essential assessment(s): Squats (30s). Score confidence is discounted."
+        ],
+        "rationale": "Wrestling demands full-body isometric and concentric pressing power, lower-limb drive for takedowns, and dominant abdominal anti-extension under load.",
+        "sources": [
+          "SAI / Khelo India Talent Identification Protocols (May 2021) p. 249-251",
+          "United World Wrestling (UWW) Conditioning Science Guidelines"
+        ],
+        "reviewStatus": "provisional_evidence_based",
+        "subEvents": null,
+        "rawAssessments": {
+          "Push-Ups (Boys) / Modified Push-Ups (Girls)": "16.0 reps"
+        }
+      },
+      {
+        "sportId": "boxing",
+        "sportName": "Boxing",
+        "provisionalFitScore": 49,
+        "tier": "General Fitness Baseline",
+        "completeness": 0.2,
+        "testedAttributes": [
+          "pushUps"
+        ],
+        "missingEssentialTests": [
+          "medicineBallThrow",
+          "reactionTest"
+        ],
+        "missingAttributes": [
+          "medicineBallThrow",
+          "reactionTest",
+          "plank",
+          "fiveTenFiveShuttleRun"
+        ],
+        "strengths": [
+          "Baseline Measurement Established"
+        ],
+        "contradictions": [
+          "Missing essential assessment(s): Medicine Ball Throw (Backward Overhead), Reaction Test. Score confidence is discounted."
+        ],
+        "rationale": "Boxing relies on rotational kinetic-chain power for punch delivery, split-second visual stimulus reaction, core rigidity, and upper body endurance.",
+        "sources": [
+          "SAI / Khelo India Talent Identification Protocols (May 2021) p. 62-64, 74",
+          "International Boxing Association (IBA) High Performance Guidelines"
+        ],
+        "reviewStatus": "provisional_evidence_based",
+        "subEvents": null,
+        "rawAssessments": {
+          "Push-Ups (Boys) / Modified Push-Ups (Girls)": "16.0 reps"
+        }
+      },
+      {
+        "sportId": "kabaddi",
+        "sportName": "Kabaddi",
+        "provisionalFitScore": 48,
+        "tier": "General Fitness Baseline",
+        "completeness": 0.15,
+        "testedAttributes": [
+          "pushUps"
+        ],
+        "missingEssentialTests": [
+          "standingLongJump",
+          "plank"
+        ],
+        "missingAttributes": [
+          "standingLongJump",
+          "plank",
+          "squats",
+          "fiveTenFiveShuttleRun"
+        ],
+        "strengths": [
+          "Baseline Measurement Established"
+        ],
+        "contradictions": [
+          "Missing essential assessment(s): Standing Long Jump, Plank. Score confidence is discounted."
+        ],
+        "rationale": "Kabaddi requires sudden horizontal lunging power for ankle/thigh holds, immovable core rigidity during raids, and rapid change of direction.",
+        "sources": [
+          "SAI / Khelo India Talent Identification Protocols (May 2021) p. 152-155",
+          "International Kabaddi Federation (IKF) Conditioning Standards"
+        ],
+        "reviewStatus": "provisional_evidence_based",
+        "subEvents": null,
+        "rawAssessments": {
+          "Push-Ups (Boys) / Modified Push-Ups (Girls)": "16.0 reps"
+        }
+      }
+    ],
+    "testedCount": 5,
+    "invalidMeasurements": []
+  },
+  "combat_female_athlete": {
+    "status": "success",
+    "rulesVersion": "v1.0.0",
+    "effectiveDate": "2026-10-25",
+    "methodology": "provisional_rules",
+    "methodologyDescription": "Multi-Attribute Utility Theory (MAUT) with evidence-backed physiological weighting. Normalizes raw physical measurements into utility values [0, 100] and computes weighted domain fit without fabricating athletic success probabilities.",
+    "disclaimer": "This provisional recommendation represents a physical fitness attribute match against documented physiological demands of sports. It is NOT a prediction or probability of athletic success. Technical skill, coaching, tactics, cognitive processing, psychological resilience, and long-term deliberate practice are essential determinants of sports achievement.",
+    "isDataSufficient": true,
+    "hasSessions": true,
+    "readinessScore": 91,
+    "domainScores": {
+      "Power": 91,
+      "Strength": 92,
+      "Core": 92,
+      "Balance": 87
+    },
+    "rankedSports": [
+      {
+        "sportId": "wrestling",
+        "sportName": "Wrestling",
+        "provisionalFitScore": 86,
+        "tier": "Moderate Potential Match",
+        "completeness": 0.7,
+        "testedAttributes": [
+          "pushUps",
+          "squats",
+          "plank"
+        ],
+        "missingEssentialTests": [],
+        "missingAttributes": [
+          "standingLongJump",
+          "sitUps"
+        ],
+        "strengths": [
+          "Push-Ups (Boys) / Modified Push-Ups (Girls) (24.0 reps)",
+          "Squats (30s) (24.0 reps)",
+          "Plank (105.0 s)"
+        ],
+        "contradictions": [],
+        "rationale": "Wrestling demands full-body isometric and concentric pressing power, lower-limb drive for takedowns, and dominant abdominal anti-extension under load.",
+        "sources": [
+          "SAI / Khelo India Talent Identification Protocols (May 2021) p. 249-251",
+          "United World Wrestling (UWW) Conditioning Science Guidelines"
+        ],
+        "reviewStatus": "provisional_evidence_based",
+        "subEvents": null,
+        "rawAssessments": {
+          "Push-Ups (Boys) / Modified Push-Ups (Girls)": "24.0 reps",
+          "Squats (30s)": "24.0 reps",
+          "Plank": "105.0 s"
+        }
+      },
+      {
+        "sportId": "boxing",
+        "sportName": "Boxing",
+        "provisionalFitScore": 79,
+        "tier": "Moderate Potential Match",
+        "completeness": 0.65,
+        "testedAttributes": [
+          "medicineBallThrow",
+          "pushUps",
+          "plank"
+        ],
+        "missingEssentialTests": [
+          "reactionTest"
+        ],
+        "missingAttributes": [
+          "reactionTest",
+          "fiveTenFiveShuttleRun"
+        ],
+        "strengths": [
+          "Medicine Ball Throw (Backward Overhead) (6.8 m)",
+          "Push-Ups (Boys) / Modified Push-Ups (Girls) (24.0 reps)",
+          "Plank (105.0 s)"
+        ],
+        "contradictions": [
+          "Missing essential assessment(s): Reaction Test. Score confidence is discounted."
+        ],
+        "rationale": "Boxing relies on rotational kinetic-chain power for punch delivery, split-second visual stimulus reaction, core rigidity, and upper body endurance.",
+        "sources": [
+          "SAI / Khelo India Talent Identification Protocols (May 2021) p. 62-64, 74",
+          "International Boxing Association (IBA) High Performance Guidelines"
+        ],
+        "reviewStatus": "provisional_evidence_based",
+        "subEvents": null,
+        "rawAssessments": {
+          "Medicine Ball Throw (Backward Overhead)": "6.8 m",
+          "Push-Ups (Boys) / Modified Push-Ups (Girls)": "24.0 reps",
+          "Plank": "105.0 s"
+        }
+      },
+      {
+        "sportId": "kabaddi",
+        "sportName": "Kabaddi",
+        "provisionalFitScore": 78,
+        "tier": "Moderate Potential Match",
+        "completeness": 0.6,
+        "testedAttributes": [
+          "plank",
+          "squats",
+          "pushUps"
+        ],
+        "missingEssentialTests": [
+          "standingLongJump"
+        ],
+        "missingAttributes": [
+          "standingLongJump",
+          "fiveTenFiveShuttleRun"
+        ],
+        "strengths": [
+          "Plank (105.0 s)",
+          "Squats (30s) (24.0 reps)",
+          "Push-Ups (Boys) / Modified Push-Ups (Girls) (24.0 reps)"
+        ],
+        "contradictions": [
+          "Missing essential assessment(s): Standing Long Jump. Score confidence is discounted."
+        ],
+        "rationale": "Kabaddi requires sudden horizontal lunging power for ankle/thigh holds, immovable core rigidity during raids, and rapid change of direction.",
+        "sources": [
+          "SAI / Khelo India Talent Identification Protocols (May 2021) p. 152-155",
+          "International Kabaddi Federation (IKF) Conditioning Standards"
+        ],
+        "reviewStatus": "provisional_evidence_based",
+        "subEvents": null,
+        "rawAssessments": {
+          "Plank": "105.0 s",
+          "Squats (30s)": "24.0 reps",
+          "Push-Ups (Boys) / Modified Push-Ups (Girls)": "24.0 reps"
+        }
+      },
+      {
+        "sportId": "hockey",
+        "sportName": "Hockey",
+        "provisionalFitScore": 65,
+        "tier": "Developing Candidate",
+        "completeness": 0.15,
+        "testedAttributes": [
+          "plank"
+        ],
+        "missingEssentialTests": [
+          "lateralMovement",
+          "fiveTenFiveShuttleRun"
+        ],
+        "missingAttributes": [
+          "lateralMovement",
+          "fiveTenFiveShuttleRun",
+          "thirtyMeterSprint",
+          "beepTest"
+        ],
+        "strengths": [
+          "Plank (105.0 s)"
+        ],
+        "contradictions": [
+          "Missing essential assessment(s): Lateral Movement, 5-10-5 Shuttle Run. Score confidence is discounted."
+        ],
+        "rationale": "Field hockey involves low-crouch acceleration, rapid lateral shuffling, dominant core anti-rotation, and continuous interval aerobic endurance.",
+        "sources": [
+          "SAI / Khelo India Talent Identification Protocols (May 2021) p. 125-127",
+          "International Hockey Federation (FIH) Junior Physical Standards"
+        ],
+        "reviewStatus": "provisional_evidence_based",
+        "subEvents": null,
+        "rawAssessments": {
+          "Plank": "105.0 s"
+        }
+      },
+      {
+        "sportId": "cricket",
+        "sportName": "Cricket",
+        "provisionalFitScore": 64,
+        "tier": "General Fitness Baseline",
+        "completeness": 0.2,
+        "testedAttributes": [
+          "medicineBallThrow",
+          "singleLegBalance"
+        ],
+        "missingEssentialTests": [
+          "thirtyMeterSprint",
+          "verticalJump"
+        ],
+        "missingAttributes": [
+          "thirtyMeterSprint",
+          "verticalJump",
+          "reactionTest",
+          "fiveTenFiveShuttleRun",
+          "shoulderMobility"
+        ],
+        "strengths": [
+          "Medicine Ball Throw (Backward Overhead) (6.8 m)",
+          "Single-Leg Balance (Flamingo) (45.0 s)"
+        ],
+        "contradictions": [
+          "Missing essential assessment(s): 30m Sprint, Vertical Jump. Score confidence is discounted."
+        ],
+        "rationale": "Fast bowling, boundary running, and reflex fielding require high sprint acceleration, explosive shoulder power, multidirectional deceleration, and hand-eye reaction.",
+        "sources": [
+          "SAI / Khelo India Talent Identification Protocols (May 2021) p. 26",
+          "Sports Medicine Australia Cricket Screening Guidelines (2019)"
+        ],
+        "reviewStatus": "provisional_evidence_based",
+        "subEvents": null,
+        "rawAssessments": {
+          "Medicine Ball Throw (Backward Overhead)": "6.8 m",
+          "Single-Leg Balance (Flamingo)": "45.0 s"
+        }
+      },
+      {
+        "sportId": "athletics",
+        "sportName": "Athletics (Track & Field)",
+        "provisionalFitScore": 64,
+        "tier": "General Fitness Baseline",
+        "completeness": 0.15,
+        "testedAttributes": [
+          "medicineBallThrow"
+        ],
+        "missingEssentialTests": [
+          "thirtyMeterSprint",
+          "standingLongJump"
+        ],
+        "missingAttributes": [
+          "thirtyMeterSprint",
+          "standingLongJump",
+          "verticalJump",
+          "endurance1600m"
+        ],
+        "strengths": [
+          "Medicine Ball Throw (Backward Overhead) (6.8 m)"
+        ],
+        "contradictions": [
+          "Missing essential assessment(s): 30m Sprint, Standing Long Jump. Score confidence is discounted."
+        ],
+        "rationale": "Athletics encompasses discrete energetic pathways: ATP-CP for sprinting and jumps, glycolytic for throwing and 800m, and oxidative for distance running.",
+        "sources": [
+          "SAI / Khelo India Talent Identification Protocols (May 2021) p. 5-12",
+          "World Athletics Coaching Guidelines & Scoring Tables"
+        ],
+        "reviewStatus": "provisional_evidence_based",
+        "subEvents": [
+          {
+            "subEventId": "athletics-throwing",
+            "subEventName": "Track & Field (Shot Put & Javelin)",
+            "fitScore": 87,
+            "completeness": 0.85
+          },
+          {
+            "subEventId": "athletics-sprints",
+            "subEventName": "Track & Field (Sprints & Hurdles)",
+            "fitScore": 35,
+            "completeness": 0.0
+          },
+          {
+            "subEventId": "athletics-distance",
+            "subEventName": "Track & Field (Middle & Distance)",
+            "fitScore": 35,
+            "completeness": 0.0
+          },
+          {
+            "subEventId": "athletics-jumps",
+            "subEventName": "Track & Field (Long Jump & High Jump)",
+            "fitScore": 35,
+            "completeness": 0.0
+          }
+        ],
+        "rawAssessments": {
+          "Medicine Ball Throw (Backward Overhead)": "6.8 m"
+        }
+      }
+    ],
+    "testedCount": 5,
+    "invalidMeasurements": []
+  },
+  "boundary_and_invalid": {
+    "status": "success",
+    "rulesVersion": "v1.0.0",
+    "effectiveDate": "2026-10-25",
+    "methodology": "provisional_rules",
+    "methodologyDescription": "Multi-Attribute Utility Theory (MAUT) with evidence-backed physiological weighting. Normalizes raw physical measurements into utility values [0, 100] and computes weighted domain fit without fabricating athletic success probabilities.",
+    "disclaimer": "This provisional recommendation represents a physical fitness attribute match against documented physiological demands of sports. It is NOT a prediction or probability of athletic success. Technical skill, coaching, tactics, cognitive processing, psychological resilience, and long-term deliberate practice are essential determinants of sports achievement.",
+    "isDataSufficient": true,
+    "hasSessions": true,
+    "readinessScore": 70,
+    "domainScores": {
+      "Strength": 65,
+      "Power": 65,
+      "Agility": 80
+    },
+    "rankedSports": [
+      {
+        "sportId": "hockey",
+        "sportName": "Hockey",
+        "provisionalFitScore": 63,
+        "tier": "General Fitness Baseline",
+        "completeness": 0.25,
+        "testedAttributes": [
+          "lateralMovement"
+        ],
+        "missingEssentialTests": [
+          "fiveTenFiveShuttleRun"
+        ],
+        "missingAttributes": [
+          "fiveTenFiveShuttleRun",
+          "thirtyMeterSprint",
+          "beepTest",
+          "plank"
+        ],
+        "strengths": [
+          "Lateral Movement (42.0 cycles)"
+        ],
+        "contradictions": [
+          "Missing essential assessment(s): 5-10-5 Shuttle Run. Score confidence is discounted."
+        ],
+        "rationale": "Field hockey involves low-crouch acceleration, rapid lateral shuffling, dominant core anti-rotation, and continuous interval aerobic endurance.",
+        "sources": [
+          "SAI / Khelo India Talent Identification Protocols (May 2021) p. 125-127",
+          "International Hockey Federation (FIH) Junior Physical Standards"
+        ],
+        "reviewStatus": "provisional_evidence_based",
+        "subEvents": null,
+        "rawAssessments": {
+          "Lateral Movement": "42.0 cycles"
+        }
+      },
+      {
+        "sportId": "kho-kho",
+        "sportName": "Kho-Kho",
+        "provisionalFitScore": 63,
+        "tier": "General Fitness Baseline",
+        "completeness": 0.25,
+        "testedAttributes": [
+          "lateralMovement"
+        ],
+        "missingEssentialTests": [
+          "thirtyMeterSprint"
+        ],
+        "missingAttributes": [
+          "thirtyMeterSprint",
+          "fiveTenFiveShuttleRun",
+          "standingLongJump",
+          "reactionTest"
+        ],
+        "strengths": [
+          "Lateral Movement (42.0 cycles)"
+        ],
+        "contradictions": [
+          "Missing essential assessment(s): 30m Sprint. Score confidence is discounted."
+        ],
+        "rationale": "Kho-Kho demands explosive zero-to-top speed acceleration, extreme turning agility around poles, low-center-of-gravity dodging, and quick reaction.",
+        "sources": [
+          "SAI / Khelo India Talent Identification Protocols (May 2021) p. 217-219",
+          "Kho Kho Federation of India Physical Assessment Standards"
+        ],
+        "reviewStatus": "provisional_evidence_based",
+        "subEvents": null,
+        "rawAssessments": {
+          "Lateral Movement": "42.0 cycles"
+        }
+      },
+      {
+        "sportId": "badminton",
+        "sportName": "Badminton",
+        "provisionalFitScore": 61,
+        "tier": "General Fitness Baseline",
+        "completeness": 0.4,
+        "testedAttributes": [
+          "lateralMovement",
+          "verticalJump"
+        ],
+        "missingEssentialTests": [
+          "reactionTest"
+        ],
+        "missingAttributes": [
+          "reactionTest",
+          "fiveTenFiveShuttleRun",
+          "shoulderMobility"
+        ],
+        "strengths": [
+          "Lateral Movement (42.0 cycles)"
+        ],
+        "contradictions": [
+          "Missing essential assessment(s): Reaction Test. Score confidence is discounted."
+        ],
+        "rationale": "Badminton is characterized by explosive lunges, rapid court turnaround, split-second visual reaction time, and overhead shoulder mobility for smashes.",
+        "sources": [
+          "SAI / Khelo India Talent Identification Protocols (May 2021) p. 41, 51-52",
+          "Badminton World Federation (BWF) Sports Science Guidelines"
+        ],
+        "reviewStatus": "provisional_evidence_based",
+        "subEvents": null,
+        "rawAssessments": {
+          "Lateral Movement": "42.0 cycles",
+          "Vertical Jump": "30.5 cm"
+        }
+      },
+      {
+        "sportId": "volleyball",
+        "sportName": "Volleyball",
+        "provisionalFitScore": 58,
+        "tier": "General Fitness Baseline",
+        "completeness": 0.5,
+        "testedAttributes": [
+          "verticalJump",
+          "lateralMovement"
+        ],
+        "missingEssentialTests": [
+          "shoulderMobility"
+        ],
+        "missingAttributes": [
+          "standingLongJump",
+          "shoulderMobility",
+          "reactionTest"
+        ],
+        "strengths": [
+          "Lateral Movement (42.0 cycles)"
+        ],
+        "contradictions": [
+          "Missing essential assessment(s): Shoulder Mobility. Score confidence is discounted."
+        ],
+        "rationale": "Volleyball emphasizes maximum approach vertical takeoff for spikes and blocks, glenohumeral flexibility for attack angles, and floor defense lateral quickness.",
+        "sources": [
+          "SAI / Khelo India Talent Identification Protocols (May 2021) p. 223-226",
+          "FIVB Technical Evaluation Manual"
+        ],
+        "reviewStatus": "provisional_evidence_based",
+        "subEvents": null,
+        "rawAssessments": {
+          "Vertical Jump": "30.5 cm",
+          "Lateral Movement": "42.0 cycles"
+        }
+      },
+      {
+        "sportId": "basketball",
+        "sportName": "Basketball",
+        "provisionalFitScore": 52,
+        "tier": "General Fitness Baseline",
+        "completeness": 0.3,
+        "testedAttributes": [
+          "verticalJump"
+        ],
+        "missingEssentialTests": [
+          "fiveTenFiveShuttleRun"
+        ],
+        "missingAttributes": [
+          "fiveTenFiveShuttleRun",
+          "thirtyMeterSprint",
+          "standingLongJump",
+          "beepTest"
+        ],
+        "strengths": [
+          "Baseline Measurement Established"
+        ],
+        "contradictions": [
+          "Missing essential assessment(s): 5-10-5 Shuttle Run. Score confidence is discounted."
+        ],
+        "rationale": "Basketball demands superior vertical jump displacement for rebounding/shooting, multi-directional lateral court defense, and fast-break speed.",
+        "sources": [
+          "SAI / Khelo India Talent Identification Protocols (May 2021) p. 56-58",
+          "NBA Draft Combine Physical Profiling Standards"
+        ],
+        "reviewStatus": "provisional_evidence_based",
+        "subEvents": null,
+        "rawAssessments": {
+          "Vertical Jump": "30.5 cm"
+        }
+      },
+      {
+        "sportId": "wrestling",
+        "sportName": "Wrestling",
+        "provisionalFitScore": 51,
+        "tier": "General Fitness Baseline",
+        "completeness": 0.25,
+        "testedAttributes": [
+          "squats"
+        ],
+        "missingEssentialTests": [
+          "pushUps"
+        ],
+        "missingAttributes": [
+          "pushUps",
+          "plank",
+          "standingLongJump",
+          "sitUps"
+        ],
+        "strengths": [
+          "Baseline Measurement Established"
+        ],
+        "contradictions": [
+          "Missing essential assessment(s): Push-Ups (Boys) / Modified Push-Ups (Girls). Score confidence is discounted."
+        ],
+        "rationale": "Wrestling demands full-body isometric and concentric pressing power, lower-limb drive for takedowns, and dominant abdominal anti-extension under load.",
+        "sources": [
+          "SAI / Khelo India Talent Identification Protocols (May 2021) p. 249-251",
+          "United World Wrestling (UWW) Conditioning Science Guidelines"
+        ],
+        "reviewStatus": "provisional_evidence_based",
+        "subEvents": null,
+        "rawAssessments": {
+          "Squats (30s)": "15.0 reps"
+        }
+      },
+      {
+        "sportId": "cricket",
+        "sportName": "Cricket",
+        "provisionalFitScore": 50,
+        "tier": "General Fitness Baseline",
+        "completeness": 0.15,
+        "testedAttributes": [
+          "verticalJump"
+        ],
+        "missingEssentialTests": [
+          "thirtyMeterSprint"
+        ],
+        "missingAttributes": [
+          "thirtyMeterSprint",
+          "medicineBallThrow",
+          "reactionTest",
+          "fiveTenFiveShuttleRun",
+          "shoulderMobility",
+          "singleLegBalance"
+        ],
+        "strengths": [
+          "Baseline Measurement Established"
+        ],
+        "contradictions": [
+          "Missing essential assessment(s): 30m Sprint. Score confidence is discounted."
+        ],
+        "rationale": "Fast bowling, boundary running, and reflex fielding require high sprint acceleration, explosive shoulder power, multidirectional deceleration, and hand-eye reaction.",
+        "sources": [
+          "SAI / Khelo India Talent Identification Protocols (May 2021) p. 26",
+          "Sports Medicine Australia Cricket Screening Guidelines (2019)"
+        ],
+        "reviewStatus": "provisional_evidence_based",
+        "subEvents": null,
+        "rawAssessments": {
+          "Vertical Jump": "30.5 cm"
+        }
+      },
+      {
+        "sportId": "kabaddi",
+        "sportName": "Kabaddi",
+        "provisionalFitScore": 46,
+        "tier": "General Fitness Baseline",
+        "completeness": 0.2,
+        "testedAttributes": [
+          "squats"
+        ],
+        "missingEssentialTests": [
+          "standingLongJump",
+          "plank"
+        ],
+        "missingAttributes": [
+          "standingLongJump",
+          "plank",
+          "fiveTenFiveShuttleRun",
+          "pushUps"
+        ],
+        "strengths": [
+          "Baseline Measurement Established"
+        ],
+        "contradictions": [
+          "Missing essential assessment(s): Standing Long Jump, Plank. Score confidence is discounted."
+        ],
+        "rationale": "Kabaddi requires sudden horizontal lunging power for ankle/thigh holds, immovable core rigidity during raids, and rapid change of direction.",
+        "sources": [
+          "SAI / Khelo India Talent Identification Protocols (May 2021) p. 152-155",
+          "International Kabaddi Federation (IKF) Conditioning Standards"
+        ],
+        "reviewStatus": "provisional_evidence_based",
+        "subEvents": null,
+        "rawAssessments": {
+          "Squats (30s)": "15.0 reps"
+        }
+      },
+      {
+        "sportId": "athletics",
+        "sportName": "Athletics (Track & Field)",
+        "provisionalFitScore": 46,
+        "tier": "General Fitness Baseline",
+        "completeness": 0.2,
+        "testedAttributes": [
+          "verticalJump"
+        ],
+        "missingEssentialTests": [
+          "thirtyMeterSprint",
+          "standingLongJump"
+        ],
+        "missingAttributes": [
+          "thirtyMeterSprint",
+          "standingLongJump",
+          "endurance1600m",
+          "medicineBallThrow"
+        ],
+        "strengths": [
+          "Baseline Measurement Established"
+        ],
+        "contradictions": [
+          "Missing essential assessment(s): 30m Sprint, Standing Long Jump. Score confidence is discounted."
+        ],
+        "rationale": "Athletics encompasses discrete energetic pathways: ATP-CP for sprinting and jumps, glycolytic for throwing and 800m, and oxidative for distance running.",
+        "sources": [
+          "SAI / Khelo India Talent Identification Protocols (May 2021) p. 5-12",
+          "World Athletics Coaching Guidelines & Scoring Tables"
+        ],
+        "reviewStatus": "provisional_evidence_based",
+        "subEvents": [
+          {
+            "subEventId": "athletics-jumps",
+            "subEventName": "Track & Field (Long Jump & High Jump)",
+            "fitScore": 51,
+            "completeness": 0.3
+          },
+          {
+            "subEventId": "athletics-sprints",
+            "subEventName": "Track & Field (Sprints & Hurdles)",
+            "fitScore": 49,
+            "completeness": 0.2
+          },
+          {
+            "subEventId": "athletics-throwing",
+            "subEventName": "Track & Field (Shot Put & Javelin)",
+            "fitScore": 49,
+            "completeness": 0.2
+          },
+          {
+            "subEventId": "athletics-distance",
+            "subEventName": "Track & Field (Middle & Distance)",
+            "fitScore": 35,
+            "completeness": 0.0
+          }
+        ],
+        "rawAssessments": {
+          "Vertical Jump": "30.5 cm"
+        }
+      },
+      {
+        "sportId": "football",
+        "sportName": "Football",
+        "provisionalFitScore": 46,
+        "tier": "General Fitness Baseline",
+        "completeness": 0.15,
+        "testedAttributes": [
+          "verticalJump"
+        ],
+        "missingEssentialTests": [
+          "thirtyMeterSprint",
+          "fiveTenFiveShuttleRun"
+        ],
+        "missingAttributes": [
+          "thirtyMeterSprint",
+          "fiveTenFiveShuttleRun",
+          "beepTest",
+          "fourByTenShuttle"
+        ],
+        "strengths": [
+          "Baseline Measurement Established"
+        ],
+        "contradictions": [
+          "Missing essential assessment(s): 30m Sprint, 5-10-5 Shuttle Run. Score confidence is discounted."
+        ],
+        "rationale": "Football requires repeat-sprint ability, rapid change of direction in tight spaces, high aerobic recovery (VO2 max), and aerial takeoff power.",
+        "sources": [
+          "SAI / Khelo India Talent Identification Protocols (May 2021) p. 94-96",
+          "FIFA Medical Assessment and Research Centre (F-MARC) Physical Profiling"
+        ],
+        "reviewStatus": "provisional_evidence_based",
+        "subEvents": null,
+        "rawAssessments": {
+          "Vertical Jump": "30.5 cm"
+        }
+      }
+    ],
+    "testedCount": 3,
+    "invalidMeasurements": [
+      {
+        "testKey": "thirtyMeterSprint",
+        "rawScore": -4.5,
+        "reason": "Timed metric must be strictly positive (got -4.5)"
+      },
+      {
+        "testKey": "pushUps",
+        "rawScore": "not_a_number",
+        "reason": "Value \"not_a_number\" is not a finite number"
+      }
+    ]
+  }
+}

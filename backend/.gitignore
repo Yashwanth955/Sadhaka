@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.bak
+media/
+secrets/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
