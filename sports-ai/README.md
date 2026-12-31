@@ -1,74 +1,92 @@
-# Sports AI
+# SADHAKA — Athlete Mobile App (`sports-ai/`)
 
-Sports AI is a React Native mobile application built with Expo. It integrates with Firebase and leverages device features like the camera to deliver an interactive AI-powered sports experience.
+Cross-platform **React Native (`0.86`) / Expo SDK `57`** mobile application for athletes to complete AI-assisted sports talent assessments, store results offline in SQLite, upload trial videos, and view fitness insights and sports recommendations.
 
-## Features
+---
 
-- **React Native & Expo**: Cross-platform mobile development framework.
-- **Firebase Integration**: Secure backend services and authentication.
-- **Expo Camera**: Integrated camera functionality for tracking and analysis.
-- **React Navigation**: Seamless routing and stack management.
-- **Custom Fonts**: Beautiful typography using Google Fonts (Inter & Montserrat).
+## Tech Stack
+- **UI & Navigation:** React Native 0.86, Expo SDK 57, React Navigation 7, Reanimated 4
+- **Camera & Pose:** `react-native-vision-camera` v4, `react-native-mediapipe-posedetection` (`pose_landmarker_lite.task`)
+- **On-Device Analysis:** Biomechanical FSM engines + Pure JS advisory TCN runner (`models/json/tcn_weights.json`)
+- **Auth:** Firebase Authentication + native `@react-native-google-signin/google-signin`
+- **Offline Storage & Sync:** `expo-sqlite`, `AsyncStorage`, `NetInfo`, `XMLHttpRequest` multipart video upload
 
-## Prerequisites
+---
 
-Before you begin, ensure you have the following installed:
-- [Node.js](https://nodejs.org/) (LTS recommended)
-- [Expo CLI](https://docs.expo.dev/get-started/installation/)
-- [Git](https://git-scm.com/)
+## Folder Structure
 
-## Installation
-
-1. Clone the repository:
-   ```bash
-   git clone <your-repository-url>
-   ```
-
-2. Navigate to the project directory:
-   ```bash
-   cd sports-ai
-   ```
-
-3. Install the dependencies:
-   ```bash
-   npm install
-   ```
-   *or if you are using yarn:*
-   ```bash
-   yarn install
-   ```
-
-## Configuration
-
-This project requires a `.env` file for sensitive configuration such as Firebase keys. 
-
-1. Copy the example environment file:
-   ```bash
-   cp .env.example .env
-   ```
-2. Open `.env` and fill in your specific keys and credentials. Note that `.env` is ignored by Git to keep your secrets safe.
-
-## Running the App
-
-Start the Expo development server:
-
-```bash
-npm start
+```text
+sports-ai/
+├── assets/models/      # MediaPipe pose_landmarker_lite.task (bundled in APK)
+├── models/json/        # On-device TCN weights & normalization stats
+├── scripts/            # Sync, TCN, broad-jump, plank, and parity test suites
+└── src/
+    ├── assessment/     # FSM tracker, geometry, postureEvaluator, tcnPureJsRunner
+    ├── components/     # Shared UI components & video preview
+    ├── config/         # apiConfig.js & firebase.js
+    ├── contexts/       # AuthContext (native Google Sign-In & Firebase session)
+    ├── controllers/    # Assessment orchestration
+    ├── data/           # Assessment catalog & sports definitions
+    ├── hooks/          # useNetworkSync & tracking hooks
+    ├── models/         # SQLite models (DatabaseModel, SessionModel, RecommendationModel)
+    ├── pose/           # Frame conversion & orientation correction
+    ├── screens/        # Home, Camera, Results, History, Progress, Profile, Auth
+    ├── services/       # Exercise engines, sessionSync, profileSync, videoUploadSync
+    └── utils/          # SAI norm evaluators & helpers
 ```
 
-This will open the Expo developer tools in your browser. From there, you can run the app on:
-- An iOS simulator (press `i`)
-- An Android emulator (press `a`)
-- A web browser (press `w`)
-- Your physical device using the Expo Go app by scanning the QR code.
+---
 
-## Available Scripts
+## Environment Setup
 
-- `npm start` - Starts the Expo development server.
-- `npm run android` - Starts the app in the Android emulator.
-- `npm run ios` - Starts the app in the iOS simulator.
-- `npm run web` - Starts the app in a web browser.
+Create `sports-ai/.env` (never commit `.env`):
 
-## License
+```env
+# Choose the URL matching how your phone reaches the backend:
+#   Physical phone on same Wi-Fi: http://<PC_LAN_IP>:8000/api/v1
+#   USB cable (adb reverse tcp:8000 tcp:8000): http://127.0.0.1:8000/api/v1
+#   Android Emulator: http://10.0.2.2:8000/api/v1
+EXPO_PUBLIC_BACKEND_API_URL=http://10.0.2.2:8000/api/v1
 
-This project is licensed under the terms provided in the LICENSE file.
+# Firebase web client keys for your project
+EXPO_PUBLIC_FIREBASE_API_KEY=...
+EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN=...
+EXPO_PUBLIC_FIREBASE_PROJECT_ID=...
+EXPO_PUBLIC_FIREBASE_STORAGE_BUCKET=...
+EXPO_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=...
+EXPO_PUBLIC_FIREBASE_APP_ID=...
+```
+
+Place your Firebase Android config at `sports-ai/android/app/google-services.json` (git-ignored).
+
+---
+
+## Run Commands
+
+```powershell
+npm install            # Install dependencies
+npm start              # Start Expo dev-client bundler
+npm run android        # Build & install debug app on Android
+npm run build:apk      # Build standalone release APK (android/gradlew assembleRelease)
+npm run android:release # Build & install release variant
+```
+
+*(A release APK runs standalone without Expo/Metro running, and saves assessments offline even when the backend is stopped.)*
+
+---
+
+## Verification Tests
+
+```powershell
+node scripts/testSessionSyncContract.mjs   # Offline queue, mutex, idempotency (10/10)
+node scripts/testTcnPipeline.mjs           # TCN + FSM pipeline tests
+node scripts/runBroadJumpTests.mjs         # Standing broad jump tests
+node scripts/verifyParity.mjs              # JS vs Python recommendation parity
+```
+
+---
+
+## Runtime AI Note
+- **MediaPipe BlazePose** runs live on-device for 33-landmark pose estimation.
+- **`tcnPureJsRunner.js`** runs real neural forward passes on `pushups`, `situps`, and `lunges` strictly as an **advisory signal** — deterministic biomechanical rules retain 100% authority over final verdicts.
+- `squats`, `jumping_jacks`, `plank`, `verticalJump`, `standingLongJump`, and `runningGait` use dedicated deterministic FSM/physics engines.

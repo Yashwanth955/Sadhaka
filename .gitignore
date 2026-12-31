@@ -77,6 +77,14 @@ inspira-ui/
 coach/stitch_designs/
 admin/stitch_designs/
 
+# === Markdown & Text Docs (keep README.md files & requirements.txt only) ===
+*.md
+!README.md
+!**/README.md
+*.txt
+!requirements.txt
+!**/requirements.txt
+
 # === OS, Temp & Logs ===
 *.log
 *.tmp
